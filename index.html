@@ -4,53 +4,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#101010">
-  <meta name="description" content="MAY RE BAP - offline troll platformer">
+  <meta name="theme-color" content="#080510">
+  <meta name="description" content="MAY RE BAP - Horror Troll Platformer">
   <title>MAY RE BAP</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
     <div class="menu-content">
       <div class="logo-mark">MRB</div>
       <h1 class="game-title">MAY RE BAP</h1>
       <p class="subtitle">THINK YOU CAN SURVIVE?</p>
       <button id="playBtn" class="main-btn">PLAY GAME</button>
-      <button id="levelBtn" class="hidden" style="display:none">LEVEL SELECT</button>
       <p class="version">OFFLINE EDITION · 2.1</p>
     </div>
   </main>
 
-  <section id="modeMenu" class="screen menu-screen hidden">
-    <div class="menu-content">
-      <h1 class="game-title">SELECT MODE</h1>
-      <p class="subtitle">CHOOSE YOUR DIFFICULTY</p>
-      <button class="mode-btn normal" data-mode="normal">
-        NORMAL <small>FOR BEGINNERS</small>
-      </button>
-      <button class="mode-btn hard" data-mode="hard">
-        HARD <small>FOR EXPERIENCED PLAYERS</small>
-      </button>
-      <button class="mode-btn nightmare" data-mode="nightmare">
-        NIGHTMARE <small>THE ULTIMATE CHALLENGE</small>
-      </button>
-      <button id="modeBackBtn" class="secondary-btn">BACK</button>
+  <!-- WORLD MAP -->
+  <section id="modeMenu" class="screen level-screen hidden">
+
+    <header class="menu-header world-header">
+      <div>
+        <h2>MAY RE BAP</h2>
+        <span id="worldName">THE HAUNTED WORLD</span>
+      </div>
+      <div class="world-progress">
+        <span id="progressText">1 / 250 UNLOCKED</span>
+        <span id="pageText">PAGE 1 / 5</span>
+      </div>
+    </header>
+
+    <div class="world-title">
+      <h1 id="pageTitle">THE FORBIDDEN LAND</h1>
+      <p>FIND THE DOORS. SURVIVE THE TRAPS.</p>
     </div>
+
+    <!-- MAP AREA -->
+    <div class="world-map-container">
+
+      <svg
+        id="worldMapSvg"
+        class="world-map-svg"
+        viewBox="0 0 1000 560"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true">
+
+        <defs>
+          <filter id="mapGlow">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Floating world islands -->
+        <path
+          class="map-island island-one"
+          d="M45 170 L110 90 L270 65 L410 100 L470 190 L430 280 L300 320 L150 300 L55 250 Z"/>
+
+        <path
+          class="map-island island-two"
+          d="M390 300 L480 210 L650 195 L770 245 L810 350 L735 430 L560 455 L420 400 Z"/>
+
+        <path
+          class="map-island island-three"
+          d="M690 100 L770 50 L900 75 L970 155 L930 230 L790 220 L700 170 Z"/>
+
+        <!-- Curved connecting roads -->
+        <path class="map-road"
+          d="M110 210 C180 110 250 260 330 180
+             S470 160 490 300
+             S650 400 690 300
+             S830 150 900 145"/>
+
+        <path class="map-road-inner"
+          d="M110 210 C180 110 250 260 330 180
+             S470 160 490 300
+             S650 400 690 300
+             S830 150 900 145"/>
+
+      </svg>
+
+      <!-- JavaScript will create 50 level doors here -->
+      <div id="levelGrid" class="level-grid world-level-grid"></div>
+
+    </div>
+
+    <!-- PAGE NAVIGATION -->
+    <div class="world-navigation">
+      <button id="pagePrevBtn" class="world-arrow" aria-label="Previous page">
+        ◀
+      </button>
+
+      <div class="page-indicator">
+        <span id="currentPageLabel">PAGE 1</span>
+        <small>50 LEVELS</small>
+      </div>
+
+      <button id="pageNextBtn" class="world-arrow" aria-label="Next page">
+        ▶
+      </button>
+    </div>
+
+    <button id="modeBackBtn" class="secondary-btn">BACK TO MENU</button>
+
   </section>
 
+  <!-- OLD LEVEL MENU: kept for compatibility during code migration -->
   <section id="levelMenu" class="screen level-screen hidden">
     <header class="menu-header">
-      <div>
-        <h2 id="levelHeading">SELECT LEVEL</h2>
-        <span id="modeLabel">NORMAL MODE</span>
-      </div>
-      <span id="progressText">1 / 50 UNLOCKED</span>
+      <h2 id="levelHeading">SELECT LEVEL</h2>
+      <span id="modeLabel">WORLD MAP</span>
     </header>
-    <div id="levelGrid" class="level-grid"></div>
+    <div id="oldLevelGrid" class="hidden"></div>
     <button id="backBtn" class="secondary-btn">BACK</button>
   </section>
 
+  <!-- GAME SCREEN -->
   <section id="gameScreen" class="game-screen hidden">
+
     <header class="game-header">
       <button id="homeBtn" class="hud-btn">Ⅱ MENU</button>
       <span id="levelNumber">LEVEL 1</span>
@@ -76,18 +152,21 @@
         <p id="messageText">TRY AGAIN!</p>
         <button id="retryBtn" class="main-btn">RETRY</button>
         <button id="nextBtn" class="secondary-btn hidden">NEXT LEVEL</button>
-        <button id="messageMenuBtn" class="secondary-btn">MAIN MENU</button>
+        <button id="messageMenuBtn" class="secondary-btn">WORLD MAP</button>
       </div>
     </div>
+
   </section>
 
+  <!-- LEVEL INTRO -->
   <div id="introAnimation" class="intro-animation hidden">
     <div class="intro-logo">MAY RE BAP</div>
     <div id="introLevel">LEVEL 1</div>
-    <div id="introMode">NORMAL MODE</div>
+    <div id="introMode">THE HAUNTED WORLD</div>
     <div class="intro-start">GET READY!</div>
   </div>
 
   <script src="game.js"></script>
+
 </body>
 </html>
