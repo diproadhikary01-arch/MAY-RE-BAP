@@ -1,3 +1,7 @@
+/* ==============================
+   MAY RE BAP - HORROR DESIGN
+   VERSION 3.0
+============================== */
 
 * {
   margin: 0;
@@ -6,235 +10,207 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #050505;
+  background: #080510;
   color: #eee;
   font-family: Arial, sans-serif;
   user-select: none;
   touch-action: pan-x pan-y;
 }
 
-body { overscroll-behavior: none; }
-
 button {
-  border: 0;
   font: inherit;
-  font-weight: 800;
+  color: inherit;
+  border: none;
   cursor: pointer;
-  touch-action: manipulation;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
-/* MAIN SCREENS */
+/* ==============================
+   COMMON SCREEN
+============================== */
 
 .screen {
   width: 100%;
-  height: 100%;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: auto;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      #25121f 0%,
+      #0c0812 65%,
+      #050408 100%
+    );
 }
+
+/* ==============================
+   MAIN MENU
+============================== */
 
 .menu-screen {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 45%, #3b0909 0%, transparent 48%),
-    radial-gradient(ellipse at bottom, #190505, #030303 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
-
-.menu-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, #000b, transparent 30%, transparent 70%, #000b);
-  box-shadow: inset 0 0 100px #000;
-}
-
-/* MAIN LOGO */
 
 .menu-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  animation: menuAppear .8s ease both;
+  width: min(92%, 520px);
+  padding: 25px;
 }
 
 .logo-mark {
-  width: 76px;
-  height: 76px;
-  border: 2px solid #a51c1c;
-  color: #ff3030;
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 18px;
+  border: 3px solid #9e233b;
   display: grid;
   place-items: center;
-  font-size: 30px;
-  font-weight: 1000;
   transform: rotate(45deg);
-  margin-bottom: 25px;
-  background: #160505;
-  box-shadow: 0 0 15px #9c0000, inset 0 0 18px #6d1111;
+  font-size: 30px;
+  font-weight: 900;
+  color: #f1d8dc;
+  box-shadow: 0 0 28px #8c193955;
 }
 
 .game-title {
-  font-size: clamp(36px, 8vw, 76px);
-  font-weight: 1000;
-  color: #e52b2b;
-  text-shadow: 0 0 8px #ff0000, 0 0 22px #8c0000, 0 0 45px #510000;
-  letter-spacing: 3px;
+  font-size: clamp(35px, 7vw, 65px);
+  letter-spacing: 5px;
+  color: #f3e7e9;
+  text-shadow: 0 0 18px #a51c39;
+  margin: 20px 0 8px;
 }
 
 .subtitle {
-  color: #a99a9a;
   letter-spacing: 4px;
-  margin: 15px 0 25px;
-  font-size: clamp(10px, 2vw, 15px);
+  color: #b98b93;
+  font-size: 12px;
+  margin-bottom: 35px;
 }
 
-/* BUTTONS */
-
-.main-btn, .secondary-btn {
-  width: 220px;
-  padding: 15px;
-  margin: 8px;
+.main-btn,
+.secondary-btn {
+  display: block;
+  width: min(100%, 290px);
+  margin: 12px auto;
+  padding: 15px 20px;
+  background: linear-gradient(120deg, #8d142e, #4d0c20);
+  border: 1px solid #d34b63;
   border-radius: 5px;
-  transition: .2s ease;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 20px #0008;
 }
 
-.main-btn {
-  background: linear-gradient(135deg, #a50000, #ed2424, #720000);
-  color: white;
-  border: 1px solid #ff5555;
-  box-shadow: 0 0 12px #b00000, 0 4px 0 #420000;
-  letter-spacing: 2px;
+.main-btn:active,
+.secondary-btn:active {
+  transform: scale(.96);
 }
 
 .secondary-btn {
-  background: linear-gradient(135deg, #1c1c1c, #090909);
-  color: #ddd;
-  border: 1px solid #702020;
-}
-
-button:active {
-  transform: scale(.96);
-  filter: brightness(1.3);
+  background: #21151f;
+  border-color: #65404b;
+  color: #d6bdc3;
 }
 
 .version {
-  color: #625454;
+  margin-top: 35px;
+  color: #765d66;
   font-size: 11px;
   letter-spacing: 2px;
-  margin-top: 28px;
 }
 
-/* WORLD MAP SCREEN */
-/* IMPORTANT: Do not hide #modeMenu.
-   It is the actual World Map screen. */
+/* ==============================
+   HEADER
+============================== */
 
 .level-screen {
-  position: relative;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 12px;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 50%, #291010 0%, transparent 65%),
-    linear-gradient(145deg, #100909, #050505 65%, #160707);
-}
-
-.level-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .22;
-  background-image: radial-gradient(#9b2929 1px, transparent 1px);
-  background-size: 22px 22px;
+  padding: 14px 3vw 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .menu-header {
-  position: relative;
-  z-index: 2;
-  width: min(1000px, 100%);
-  min-height: 55px;
+  width: min(1100px, 100%);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  color: #e63a3a;
-  padding: 5px 10px;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #56313d;
+  padding: 8px 4px 13px;
 }
 
 .menu-header h2 {
-  font-size: clamp(18px, 3vw, 27px);
-  letter-spacing: 2px;
-  text-shadow: 0 0 12px #a00000;
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #f2dce1;
 }
 
 .menu-header span {
-  font-size: 12px;
-  color: #c5aaaa;
-}
-
-#worldName {
-  display: block;
-  margin-top: 5px;
+  font-size: 10px;
+  color: #b58b96;
   letter-spacing: 2px;
-  color: #e24b4b;
 }
 
 .world-progress {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+  text-align: right;
+  gap: 7px;
 }
+
+/* ==============================
+   WORLD MAP TITLE
+============================== */
 
 .world-title {
-  position: relative;
-  z-index: 2;
   text-align: center;
-  padding: 4px;
+  padding: 12px 0 8px;
 }
 
-.world-title h1 {
-  color: #e84a4a;
-  font-size: clamp(17px, 3vw, 28px);
-  letter-spacing: 3px;
-  text-shadow: 0 0 12px #9b0000;
+.world-title h1,
+.stage-intro h1 {
+  font-size: clamp(19px, 3vw, 28px);
+  letter-spacing: 4px;
+  color: #e9cbd2;
 }
 
-.world-title p {
-  color: #a99494;
+.world-title p,
+.stage-intro p {
   font-size: 10px;
   letter-spacing: 2px;
-  margin-top: 6px;
+  color: #98727e;
+  margin-top: 5px;
 }
 
-/* WORLD MAP AREA */
+/* ==============================
+   WORLD MAP
+============================== */
 
 .world-map-container {
   position: relative;
-  z-index: 1;
-  width: min(1000px, 100%);
-  flex: 1;
-  min-height: 0;
+  width: min(1100px, 100%);
+  height: min(61vh, 550px);
+  min-height: 300px;
+  border: 1px solid #57303d;
+  border-radius: 10px;
   overflow: hidden;
-  border: 2px solid #542020;
-  border-radius: 12px;
-  background:
-    radial-gradient(ellipse at 20% 20%, #3c1717 0%, transparent 35%),
-    radial-gradient(ellipse at 80% 75%, #281010 0%, transparent 40%),
-    linear-gradient(145deg, #17100d, #090707 55%, #21100e);
-  box-shadow: 0 0 25px #65000055, inset 0 0 50px #000;
+  background: linear-gradient(
+    145deg,
+    #111522,
+    #17101b 60%,
+    #09090e
+  );
+  box-shadow: inset 0 0 70px #000;
 }
 
 .world-map-svg {
@@ -242,255 +218,285 @@ button:active {
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-}
-
-.map-island {
-  fill: #291a17;
-  stroke: #654039;
-  stroke-width: 5;
   opacity: .85;
 }
 
-.island-two { fill: #211513; }
-.island-three { fill: #321b17; }
+.map-island {
+  fill: #252b2d;
+  stroke: #53605a;
+  stroke-width: 5;
+}
+
+.island-two {
+  fill: #282027;
+}
+
+.island-three {
+  fill: #20272a;
+}
 
 .map-road {
   fill: none;
-  stroke: #080606;
-  stroke-width: 38;
+  stroke: #3b202d;
+  stroke-width: 24;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .map-road-inner {
   fill: none;
-  stroke: #795a4b;
-  stroke-width: 25;
+  stroke: #927078;
+  stroke-width: 4;
+  stroke-dasharray: 8 15;
   stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 7 12;
-  opacity: .75;
 }
 
-/* LEVEL DOORS */
+/* ==============================
+   STAGE DOORS
+============================== */
 
 .level-grid {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  overflow: hidden;
+  inset: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 7px;
 }
 
 .world-door {
-  position: absolute;
-  z-index: 2;
-  width: clamp(30px, 5vw, 48px);
-  height: clamp(38px, 6vw, 58px);
-  transform: translate(-50%, -50%);
+  justify-self: center;
+  align-self: center;
+  width: min(100%, 118px);
+  height: 75px;
+  background: #17131a;
+  border: 1px solid #5d4650;
+  border-radius: 7px;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 2px;
-  border: 2px solid #51413a;
-  border-radius: 5px 5px 3px 3px;
-  background: linear-gradient(135deg, #3c302a, #17110f);
-  color: #8b817a;
-  box-shadow: 0 4px 8px #000, inset 0 0 10px #000;
-  transition: .2s ease;
+  justify-content: center;
+  gap: 3px;
+
+  box-shadow: 0 5px 12px #0009;
+  transition: .15s;
+}
+
+.world-door:nth-child(5n+1),
+.world-door:nth-child(5n+3) {
+  transform: translateY(8px);
 }
 
 .world-door .door-icon {
-  font-size: clamp(17px, 3vw, 25px);
-  line-height: 1;
+  font-size: 22px;
+  color: #81717a;
 }
 
-.world-door .door-number {
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.world-door.unlocked {
-  border-color: #d49b51;
-  color: #fff0c5;
-  background: linear-gradient(145deg, #9b5424, #4c1d0c);
-  box-shadow: 0 0 10px #ff9b3155, 0 3px 7px #000,
-    inset 0 0 9px #ffbc5c55;
-}
-
-.world-door.current {
-  border-color: #ff3333;
-  color: #fff;
-  background: linear-gradient(145deg, #b51b1b, #4b0505);
-  box-shadow: 0 0 15px #ff1717, 0 0 28px #990000;
-  animation: doorGlow 1.5s infinite alternate;
-}
-
-.world-door.locked {
-  opacity: .4;
-  filter: grayscale(1) brightness(.55);
-  cursor: not-allowed;
-}
-
-.world-door.hard-door.unlocked {
-  border-color: #ff762e;
-  box-shadow: 0 0 12px #ff4b16;
-}
-
-.world-door.boss-door.unlocked {
-  border-color: #ff2020;
-  background: linear-gradient(145deg, #a80000, #250000);
-  box-shadow: 0 0 18px #ff0000;
-}
-
-.world-door:active {
-  transform: translate(-50%, -50%) scale(.9);
-}
-
-/* PAGE NAVIGATION */
-
-.world-navigation {
-  position: relative;
-  z-index: 3;
-  width: min(1000px, 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  padding: 5px;
-}
-
-.world-arrow {
-  width: 52px;
-  height: 42px;
-  border: 1px solid #a52b2b;
-  border-radius: 7px;
-  background: linear-gradient(145deg, #501010, #160606);
-  color: #fff;
-  font-size: 24px;
-  box-shadow: 0 0 12px #70000066;
-}
-
-.world-arrow:disabled {
-  opacity: .25;
-  filter: grayscale(1);
-}
-
-.page-indicator {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  color: #e9b5a0;
-  font-weight: 900;
-  letter-spacing: 3px;
-  font-size: 14px;
-  text-shadow: 0 0 8px #a00000;
-}
-
-.page-indicator small {
-  color: #a99494;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-#modeBackBtn {
-  position: relative;
-  z-index: 3;
-  width: 150px;
-  padding: 10px;
-}
-
-/* OLD LEVEL MENU */
-
-#levelMenu {
-  background: #080606;
-}
-
-.level-button {
-  aspect-ratio: 1;
-  background: linear-gradient(145deg, #242020, #101010);
-  color: #888;
-  border: 1px solid #493030;
-  border-radius: 5px;
-}
-
-.level-button.unlocked {
-  background: linear-gradient(145deg, #721414, #300808);
-  color: #fff;
-  border-color: #c43b3b;
-  box-shadow: 0 0 9px #700000;
-}
-
-.level-button.current {
-  outline: 2px solid #ff4444;
-  box-shadow: 0 0 15px #b00000;
-}
-
-.level-button:disabled { opacity: .35; }
-
-/* GAME SCREEN */
-
-.game-screen {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  background: #080808;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.game-header {
-  height: 42px;
-  flex: 0 0 42px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 16px;
-  background: linear-gradient(90deg, #090909, #210909, #090909);
-  border-bottom: 1px solid #501010;
-  font-size: 13px;
+.door-number {
+  font-size: 10px;
+  font-weight: bold;
   letter-spacing: 1px;
 }
 
-#levelNumber {
-  color: #ff4848;
-  font-weight: 900;
-  text-shadow: 0 0 8px #a00000;
+.world-door small,
+.stage-level-btn small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #8e7d85;
 }
 
-#deathCount { color: #d0baba; }
+/* UNLOCKED STAGE */
+
+.world-door.unlocked,
+.stage-level-btn.unlocked {
+  background: linear-gradient(
+    145deg,
+    #532031,
+    #25131f
+  );
+
+  border-color: #f05a72;
+  box-shadow: 0 0 18px #e22d4b55;
+}
+
+.world-door.unlocked .door-icon {
+  color: #ffb7c3;
+  text-shadow: 0 0 12px #ff315a;
+}
+
+/* COMPLETED STAGE */
+
+.world-door.completed,
+.stage-level-btn.completed {
+  border-color: #d7b86b;
+}
+
+/* LOCKED STAGE */
+
+.world-door.locked {
+  opacity: .62;
+  filter: brightness(.45);
+  cursor: not-allowed;
+}
+
+.world-door:disabled,
+.stage-level-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* BOSS STAGE */
+
+.world-door.boss-door,
+.stage-level-btn.boss-door {
+  border-color: #c58c38;
+}
+
+/* ==============================
+   WORLD FOOTER
+============================== */
+
+.world-footer {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  color: #987b83;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 10px;
+}
+
+#modeBackBtn {
+  margin: 3px auto 0;
+  padding: 10px;
+}
+
+/* ==============================
+   STAGE SELECT SCREEN
+============================== */
+
+.stage-screen {
+  justify-content: flex-start;
+}
+
+.stage-intro {
+  text-align: center;
+  padding: 30px 0 18px;
+}
+
+.stage-level-grid {
+  width: min(850px, 100%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 25px auto;
+}
+
+/* LEVEL BUTTON */
+
+.stage-level-btn {
+  min-height: 155px;
+  border: 1px solid #59404a;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    145deg,
+    #201923,
+    #100d14
+  );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  transition: .15s;
+}
+
+.stage-level-btn:active {
+  transform: scale(.96);
+}
+
+.stage-level-btn > span {
+  font-size: 34px;
+  color: #8c7a82;
+}
+
+.stage-level-btn b {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.stage-level-btn.unlocked > span {
+  color: #ff9eaf;
+  text-shadow: 0 0 12px #f23b5d;
+}
+
+.stage-level-btn.boss-door {
+  border-color: #bd873b;
+}
+
+.stage-level-btn.locked {
+  opacity: .4;
+  filter: brightness(.5);
+}
+
+.small-back {
+  padding: 9px 12px;
+  background: #24151f;
+  border: 1px solid #70404e;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.boss-note {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c69a61;
+  text-align: center;
+  margin: 8px;
+}
+
+/* ==============================
+   GAME SCREEN
+============================== */
+
+.game-screen {
+  width: 100%;
+  height: 100dvh;
+  background: #08060c;
+  display: flex;
+  flex-direction: column;
+}
+
+/* GAME HEADER */
+
+.game-header {
+  height: 48px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 4px 10px;
+  background: #130d16;
+  border-bottom: 1px solid #633143;
+  gap: 8px;
+}
+
+.game-header span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #e6cbd1;
+}
 
 .hud-btn {
-  padding: 7px 12px;
-  border: 1px solid #842323;
-  border-radius: 5px;
-  background: #180909;
-  color: #ffaaaa;
-  font-size: 12px;
-}
-
-.music-btn {
-  margin-left: auto;
-  white-space: nowrap;
-  min-width: 105px;
-  padding: 7px 10px;
-  color: #e5b5b5;
-  border-color: #812b2b;
-  background: linear-gradient(135deg, #321010, #130707);
-  font-size: 11px;
-  letter-spacing: .5px;
+  padding: 8px 10px;
+  background: #291520;
+  border: 1px solid #704052;
+  border-radius: 4px;
+  font-size: 10px;
 }
 
 /* GAME CANVAS */
@@ -498,32 +504,34 @@ button:active {
 .game-container {
   flex: 1;
   min-height: 0;
-  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #080808;
 }
 
 #gameCanvas {
-  display: block;
   width: 100%;
   height: 100%;
+  max-height: calc(100dvh - 125px);
   object-fit: contain;
-  background: #101015;
+  background: #100d18;
 }
 
-/* MOBILE CONTROLS */
+/* ==============================
+   MOBILE CONTROLS
+============================== */
 
 .mobile-controls {
-  height: 100px;
-  flex: 0 0 100px;
+  height: 76px;
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px clamp(16px, 5vw, 70px);
-  background: linear-gradient(180deg, #171010, #080808);
-  border-top: 1px solid #4c1717;
+
+  padding: 6px 5vw;
+  background: #0d0911;
 }
 
 .movement-controls {
@@ -532,222 +540,214 @@ button:active {
 }
 
 .control-btn {
-  width: 86px;
-  height: 66px;
-  border: 2px solid #8e2929;
+  width: 64px;
+  height: 54px;
   border-radius: 9px;
-  background: linear-gradient(#281313, #100808);
-  color: #ff7777;
-  font-size: 28px;
-  box-shadow: inset 0 0 12px #571313, 0 3px 0 #030303;
+
+  background: #2b1723;
+  border: 1px solid #8d4055;
+
+  font-size: 23px;
+  touch-action: none;
 }
 
-.control-btn:active,
-.control-btn.pressed {
-  background: #781b1b;
-  color: white;
+.control-btn:active {
+  background: #793047;
 }
 
 .jump-button {
-  width: 118px;
-  font-size: 17px;
-  letter-spacing: 1px;
+  width: 100px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
-/* GAME MESSAGE */
+/* ==============================
+   GAME MESSAGE
+============================== */
 
 .game-message {
   position: absolute;
-  inset: 42px 0 100px;
-  background: #000c;
+  inset: 0;
+
   display: grid;
   place-items: center;
+
+  background: #050308c9;
   z-index: 5;
-  animation: messageIn .35s ease both;
 }
 
 .message-card {
-  min-width: min(300px, 85vw);
-  padding: 25px;
-  background: radial-gradient(ellipse at top, #351010, #100909 75%);
-  border: 1px solid #a52b2b;
-  border-radius: 8px;
+  width: min(90%, 380px);
+  padding: 25px 18px;
+
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 0 25px #72000066, inset 0 0 20px #3d0b0b;
+
+  background: #1b111b;
+  border: 1px solid #a13a55;
+  border-radius: 9px;
+
+  box-shadow: 0 0 40px #000;
 }
 
 .message-card h2 {
-  color: #ff3838;
   font-size: 28px;
-  margin-bottom: 10px;
-  text-shadow: 0 0 12px #a00000;
+  color: #f1cbd3;
+  letter-spacing: 3px;
 }
 
 .message-card p {
-  color: #d0baba;
-  margin-bottom: 14px;
+  color: #b99ca4;
+  margin: 12px 0 20px;
 }
 
 .message-card .main-btn,
 .message-card .secondary-btn {
-  margin: 6px;
+  padding: 12px;
+  margin: 9px auto;
 }
 
-/* INTRO ANIMATION */
+/* ==============================
+   INTRO ANIMATION
+============================== */
 
 .intro-animation {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 20;
-  background: radial-gradient(circle at center, #4a0808, #140404 45%, #030303 80%);
+  z-index: 8;
+
+  background: #050308;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  animation: introFade 2.8s ease forwards;
-  pointer-events: none;
+  justify-content: center;
+  gap: 15px;
+
+  animation: introFade .9s forwards;
 }
 
 .intro-logo {
-  color: #ed2929;
-  font-size: clamp(25px, 5vw, 48px);
-  font-weight: 1000;
-  letter-spacing: 5px;
-  text-shadow: 0 0 18px #d00000;
-  animation: levelZoom .7s ease both;
+  font-size: clamp(30px, 7vw, 60px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #edcbd2;
+  text-shadow: 0 0 20px #b21c42;
 }
 
 #introLevel {
-  color: #fff;
-  font-size: clamp(35px, 8vw, 75px);
-  font-weight: 1000;
-  margin-top: 18px;
-  text-shadow: 0 0 18px #ff0000;
-  animation: levelZoom .9s ease both;
+  font-size: 18px;
+  letter-spacing: 3px;
 }
 
 #introMode {
-  color: #d95b5b;
-  margin-top: 12px;
-  letter-spacing: 4px;
-  animation: levelZoom 1.1s ease both;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b58b96;
 }
 
 .intro-start {
-  color: white;
-  margin-top: 35px;
+  font-size: 12px;
   letter-spacing: 5px;
-  animation: blinkText .5s infinite alternate;
-}
-
-/* ANIMATIONS */
-
-@keyframes menuAppear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes levelZoom {
-  from { transform: scale(.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-@keyframes blinkText {
-  from { opacity: .3; }
-  to { opacity: 1; }
+  color: #e14b68;
 }
 
 @keyframes introFade {
-  0%, 75% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-
-@keyframes messageIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes doorGlow {
-  from { filter: brightness(1); }
-  to { filter: brightness(1.5); }
-}
-
-/* LANDSCAPE */
-
-@media (orientation: landscape) {
-  .game-header {
-    height: 8vh;
-    min-height: 32px;
-    max-height: 46px;
-    flex-basis: 8vh;
+  0%, 75% {
+    opacity: 1;
   }
 
-  .mobile-controls {
-    height: 17vh;
-    min-height: 64px;
-    max-height: 104px;
-    flex-basis: 17vh;
-    padding: 5px 5vw;
+  100% {
+    opacity: 0;
+    visibility: hidden;
   }
-
-  .control-btn {
-    height: min(12vh, 76px);
-    width: min(12vw, 112px);
-    min-width: 62px;
-  }
-
-  .jump-button {
-    width: min(16vw, 150px);
-    font-size: clamp(13px, 2vw, 18px);
-  }
-
-  .game-message { inset: 8vh 0 17vh; }
 }
 
-/* PORTRAIT */
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
 
-@media (orientation: portrait) {
-  .game-screen { background: #080808; }
-  .game-container { min-height: 0; }
-  .mobile-controls { padding: 6px 12px; }
-  .control-btn { width: 68px; height: 56px; }
-  .jump-button { width: 100px; }
-}
+@media (max-width: 650px) {
 
-/* SMALL SCREENS */
-
-@media (max-width: 500px) {
-  .game-header {
-    padding: 0 7px;
-    gap: 5px;
-    font-size: 10px;
+  .level-screen {
+    padding: 9px 2vw;
   }
 
-  .music-btn {
-    min-width: auto;
-    padding: 6px 7px;
+  .world-map-container {
+    height: 58vh;
+    min-height: 280px;
+  }
+
+  .level-grid {
+    inset: 7px;
+    gap: 3px;
+  }
+
+  .world-door {
+    height: 58px;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .door-number {
+    font-size: 8px;
+  }
+
+  .world-door .door-icon {
+    font-size: 17px;
+  }
+
+  .world-door small {
+    font-size: 7px;
+  }
+
+  .stage-level-grid {
+    gap: 6px;
+    margin: 18px auto;
+  }
+
+  .stage-level-btn {
+    min-height: 115px;
+  }
+
+  .stage-level-btn > span {
+    font-size: 27px;
+  }
+
+  .stage-level-btn b {
     font-size: 9px;
   }
 
-  .hud-btn {
-    padding: 6px 8px;
-    font-size: 10px;
+  .menu-header h2 {
+    font-size: 15px;
   }
 
-  .level-screen { padding: 7px; gap: 7px; }
-  .world-map-container { min-height: 0; }
-  .world-navigation { gap: 18px; }
-  .world-arrow { width: 45px; height: 38px; }
+  .menu-header span {
+    font-size: 8px;
+  }
 }
 
-/* SHORT LANDSCAPE */
+/* ==============================
+   PORTRAIT PHONE
+============================== */
 
-@media (orientation: landscape) and (max-height: 500px) {
-  .menu-header { min-height: 38px; }
-  .world-title { padding: 1px; }
-  .world-map-container { min-height: 0; }
-  #modeBackBtn { padding: 7px; }
+@media (orientation: portrait) and (max-width: 700px) {
+
+  .game-header {
+    height: 42px;
+  }
+
+  .mobile-controls {
+    height: 70px;
+  }
+
+  .control-btn {
+    height: 48px;
+    width: 58px;
+  }
+
+  .jump-button {
+    width: 88px;
+  }
+
 }
