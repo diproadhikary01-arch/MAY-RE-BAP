@@ -19,14 +19,13 @@ let currentLevel = 1;
 let unlockedLevel = 1;
 let deaths = 0;
 let frame = 0;
-let animationStart = 0;
 
 let player = null;
 let currentData = null;
 let traps = [];
 let platforms = [];
 
-const input = { left:false, right:false };
+const input = { left:false, right:false, jump:false };
 
 const MODES = {
   normal: {
@@ -51,6 +50,205 @@ const MODES = {
     trapExtra:2
   }
 };
+
+/* =================================
+   ORIGINAL GAMING BACKGROUND MUSIC
+================================= */
+
+let audioContext = null;
+let masterVolume = null;
+let musicTimer = null;
+let musicEnabled = true;
+let musicStep = 0;
+
+function setupAudio() {
+  if(audioContext) return;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return;
+
+  audioContext = new AudioCtx();
+
+  masterVolume = audioContext.createGain();
+  masterVolume.gain.value = musicEnabled ? 0.22 : 0;
+
+  masterVolume.connect(audioContext.destination);
+}
+
+function playTone(frequency, duration, type, volume, when) {
+  if(!audioContext || !masterVolume) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, when);
+
+  gain.gain.setValueAtTime(volume, when);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    when + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(masterVolume);
+
+  osc.start(when);
+  osc.stop(when + duration);
+}
+
+function playKick(when) {
+  if(!audioContext) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(130, when);
+  osc.frequency.exponentialRampToValueAtTime(42, when + 0.16);
+
+  gain.gain.setValueAtTime(0.65, when);
+  gain.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+
+  osc.connect(gain);
+  gain.connect(masterVolume);
+
+  osc.start(when);
+  osc.stop(when + 0.19);
+}
+
+function playNoise(when, duration, volume, frequency) {
+  if(!audioContext) return;
+
+  const bufferSize = audioContext.sampleRate * duration;
+  const buffer = audioContext.createBuffer(
+    1,
+    bufferSize,
+    audioContext.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for(let i=0; i<bufferSize; i++) {
+    data[i] = Math.random()*2-1;
+  }
+
+  const source = audioContext.createBufferSource();
+  const filter = audioContext.createBiquadFilter();
+  const gain = audioContext.createGain();
+
+  source.buffer = buffer;
+
+  filter.type = "highpass";
+  filter.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(volume, when);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    when + duration
+  );
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(masterVolume);
+
+  source.start(when);
+  source.stop(when + duration);
+}
+
+function musicBeat() {
+  if(!audioContext || !musicEnabled) return;
+
+  const now = audioContext.currentTime;
+  const step = musicStep % 16;
+
+  // Deep electronic kick
+  if(step % 4 === 0) {
+    playKick(now);
+  }
+
+  // Snare
+  if(step === 4 || step === 12) {
+    playNoise(now, 0.16, 0.19, 900);
+  }
+
+  // Hi-hat
+  if(step % 2 === 0) {
+    playNoise(now, 0.045, 0.045, 6500);
+  }
+
+  // Original dark synth melody
+  const notes = [
+    110, 0, 164.81, 0,
+    146.83, 0, 196, 0,
+    110, 0, 164.81, 0,
+    130.81, 0, 174.61, 0
+  ];
+
+  const note = notes[step];
+
+  if(note > 0) {
+    playTone(note, 0.22, "triangle", 0.10, now);
+    playTone(note/2, 0.30, "sawtooth", 0.045, now);
+  }
+
+  musicStep++;
+}
+
+function startMusic() {
+  if(!musicEnabled) return;
+
+  setupAudio();
+
+  if(!audioContext) return;
+
+  audioContext.resume();
+
+  if(musicTimer) return;
+
+  musicStep = 0;
+  musicBeat();
+
+  musicTimer = setInterval(musicBeat, 250);
+}
+
+function stopMusic() {
+  if(musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+}
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+
+  setupAudio();
+
+  if(masterVolume) {
+    masterVolume.gain.setTargetAtTime(
+      musicEnabled ? 0.22 : 0,
+      audioContext.currentTime,
+      0.08
+    );
+  }
+
+  $("musicBtn").textContent =
+    musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
+
+  if(musicEnabled && state !== "menu" && state !== "modes" && state !== "levels") {
+    startMusic();
+  } else if(!musicEnabled) {
+    stopMusic();
+  }
+}
+
+$("musicBtn").onclick = toggleMusic;
+
+$("musicBtn").textContent = "♫ MUSIC ON";
+
+/* =================================
+   PROGRESS
+================================= */
 
 function getProgress(mode) {
   return Math.max(
@@ -81,6 +279,7 @@ function openLevels(mode) {
   $("levelHeading").textContent = "SELECT LEVEL";
 
   makeLevels();
+
   state = "levels";
   showScreen($("levelMenu"));
 }
@@ -109,6 +308,10 @@ function makeLevels() {
   $("progressText").textContent =
     `${unlockedLevel} / ${TOTAL_LEVELS} UNLOCKED`;
 }
+
+/* =================================
+   LEVEL GENERATION
+================================= */
 
 function createLevel(n, mode) {
   const config = MODES[mode];
@@ -254,9 +457,17 @@ function createLevel(n, mode) {
   };
 }
 
-// Main menu
+/* =================================
+   MENU BUTTONS
+================================= */
+
+// Main Menu: PLAY GAME only
 $("playBtn").onclick = openModes;
-$("levelBtn").onclick = openModes;
+
+// Hidden old button is not used anymore
+if($("levelBtn")) {
+  $("levelBtn").onclick = openModes;
+}
 
 $("modeBackBtn").onclick = () => {
   state = "menu";
@@ -271,17 +482,19 @@ document.querySelectorAll(".mode-btn").forEach(button => {
 
 $("backBtn").onclick = openModes;
 
-$("homeBtn").onclick = () => {
+function goHome() {
   input.left = false;
   input.right = false;
-  state = "menu";
-  showScreen($("mainMenu"));
-};
+  input.jump = false;
 
-$("messageMenuBtn").onclick = () => {
+  stopMusic();
+
   state = "menu";
   showScreen($("mainMenu"));
-};
+}
+
+$("homeBtn").onclick = goHome;
+$("messageMenuBtn").onclick = goHome;
 
 $("retryBtn").onclick = () => startGame(currentLevel);
 
@@ -293,7 +506,10 @@ $("nextBtn").onclick = () => {
   }
 };
 
-// Game start and intro animation
+/* =================================
+   GAME START
+================================= */
+
 function startGame(n) {
   currentLevel = n;
   currentData = createLevel(n,selectedMode);
@@ -304,17 +520,13 @@ function startGame(n) {
 
   player = {
     x:currentData.playerStart.x,
-    y:currentData.playerStart.y,
+    y:currentData.playerStart.y+90,
     w:28,
     h:40,
     vx:0,
     vy:0,
-    grounded:false,
-    entryY:currentData.playerStart.y+90
+    grounded:false
   };
-
-  player.y = player.entryY;
-  player.vy = 0;
 
   traps = currentData.traps.map(t => ({
     ...t,
@@ -342,16 +554,17 @@ function startGame(n) {
   const intro = $("introAnimation");
   intro.classList.remove("hidden");
 
-  // Restart CSS animation
   intro.style.animation = "none";
   void intro.offsetWidth;
   intro.style.animation = "";
 
-  animationStart = performance.now();
   state = "intro";
 
   input.left = false;
   input.right = false;
+  input.jump = false;
+
+  if(musicEnabled) startMusic();
 
   setTimeout(() => {
     if(state === "intro") {
@@ -361,7 +574,10 @@ function startGame(n) {
   },2800);
 }
 
-// Controls
+/* =================================
+   CONTROLS
+================================= */
+
 function bind(id,key) {
   const button = $(id);
 
@@ -421,6 +637,10 @@ document.addEventListener("keyup",event => {
     input.right = false;
 });
 
+/* =================================
+   COLLISION
+================================= */
+
 function hit(a,b) {
   return a.x < b.x+b.width &&
     a.x+a.w > b.x &&
@@ -428,11 +648,15 @@ function hit(a,b) {
     a.y+a.h > b.y;
 }
 
-// Death and win
+/* =================================
+   DEATH AND WIN
+================================= */
+
 function die() {
   if(state!=="playing") return;
 
   state = "dead";
+
   deaths++;
 
   input.left = false;
@@ -484,7 +708,10 @@ function win() {
   $("gameMessage").classList.remove("hidden");
 }
 
-// Physics
+/* =================================
+   PHYSICS
+================================= */
+
 function update() {
   if(state!=="playing") return;
 
@@ -564,7 +791,10 @@ function update() {
   if(hit(player,currentData.exit)) win();
 }
 
-// Drawing
+/* =================================
+   DRAWING
+================================= */
+
 function draw() {
   ctx.clearRect(0,0,W,H);
 
@@ -670,11 +900,13 @@ function draw() {
   );
 }
 
-// Main animation loop
+/* =================================
+   MAIN LOOP
+================================= */
+
 function loop() {
   if(currentData && player) {
     if(state==="intro") {
-      // Player drops into the level during intro
       player.y = Math.min(
         currentData.ground-player.h,
         player.y+5
