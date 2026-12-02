@@ -10,7 +10,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #080808;
+  background: #050505;
   color: #eee;
   font-family: Arial, sans-serif;
   user-select: none;
@@ -24,7 +24,7 @@ button {
   font: inherit;
   font-weight: 800;
   cursor: pointer;
-  touch-action: none;
+  touch-action: manipulation;
 }
 
 .hidden { display: none !important; }
@@ -46,8 +46,8 @@ button {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 45%, #361010 0%, transparent 48%),
-    radial-gradient(ellipse at bottom, #190707, #050505 75%);
+    radial-gradient(ellipse at 50% 45%, #3b0909 0%, transparent 48%),
+    radial-gradient(ellipse at bottom, #190505, #030303 75%);
 }
 
 .menu-screen::before {
@@ -56,8 +56,7 @@ button {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, #0009, transparent 30%, transparent 70%, #0009);
+  background: linear-gradient(90deg, #000b, transparent 30%, transparent 70%, #000b);
   box-shadow: inset 0 0 100px #000;
 }
 
@@ -74,7 +73,7 @@ button {
 .logo-mark {
   width: 76px;
   height: 76px;
-  border: 2px solid #9d2525;
+  border: 2px solid #a51c1c;
   color: #ff3030;
   display: grid;
   place-items: center;
@@ -82,21 +81,15 @@ button {
   font-weight: 1000;
   transform: rotate(45deg);
   margin-bottom: 25px;
-  background: #160707;
-  box-shadow:
-    0 0 12px #8c1010,
-    0 0 35px #4c0808,
-    inset 0 0 18px #6d1111;
+  background: #160505;
+  box-shadow: 0 0 15px #9c0000, inset 0 0 18px #6d1111;
 }
 
 .game-title {
   font-size: clamp(36px, 8vw, 76px);
   font-weight: 1000;
   color: #e52b2b;
-  text-shadow:
-    0 0 8px #ff0000,
-    0 0 22px #8c0000,
-    0 0 45px #510000;
+  text-shadow: 0 0 8px #ff0000, 0 0 22px #8c0000, 0 0 45px #510000;
   letter-spacing: 3px;
 }
 
@@ -121,9 +114,7 @@ button {
   background: linear-gradient(135deg, #a50000, #ed2424, #720000);
   color: white;
   border: 1px solid #ff5555;
-  box-shadow:
-    0 0 12px #b00000,
-    0 4px 0 #420000;
+  box-shadow: 0 0 12px #b00000, 0 4px 0 #420000;
   letter-spacing: 2px;
 }
 
@@ -145,60 +136,59 @@ button:active {
   margin-top: 28px;
 }
 
-/* DIFFICULTY MENU */
+/* HIDE OLD MODE MENU */
 
+#modeMenu,
 .mode-btn {
-  width: min(280px, 80vw);
-  padding: 15px;
-  margin: 7px;
-  border-radius: 5px;
-  color: white;
-  font-size: 20px;
-  font-weight: 900;
-  border: 1px solid #773030;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 0 15px #000;
+  display: none !important;
 }
 
-.mode-btn small {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #ddd;
-}
-
-.normal {
-  background: linear-gradient(120deg, #17251c, #245536);
-}
-
-.hard {
-  background: linear-gradient(120deg, #39220c, #87451b);
-}
-
-.nightmare {
-  background: linear-gradient(120deg, #350710, #a30020);
-  box-shadow: 0 0 16px #760018;
-}
-
-/* LEVEL SELECT */
+/* WORLD MAP SCREEN */
 
 .level-screen {
+  position: relative;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at center, #240b0b, #090909 75%);
-  gap: 16px;
+    radial-gradient(ellipse at 50% 50%, #291010 0%, transparent 65%),
+    linear-gradient(145deg, #100909, #050505 65%, #160707);
+}
+
+.level-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(#9b2929 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 .menu-header {
-  width: min(700px, 100%);
+  position: relative;
+  z-index: 2;
+  width: min(1000px, 100%);
+  min-height: 55px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #c52b2b;
+  color: #e63a3a;
+  padding: 5px 10px;
 }
 
-.menu-header h2 { font-size: 22px; }
-.menu-header span { font-size: 12px; color: #aaa; }
+.menu-header h2 {
+  font-size: clamp(18px, 3vw, 27px);
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px #a00000;
+}
+
+.menu-header span {
+  font-size: 12px;
+  color: #c5aaaa;
+}
 
 #modeLabel {
   display: block;
@@ -207,15 +197,213 @@ button:active {
   color: #e24b4b;
 }
 
+/* WORLD MAP CONTAINER */
+
 .level-grid {
-  width: min(700px, 100%);
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 8px;
-  overflow: auto;
-  padding: 4px;
-  max-height: 70vh;
+  position: relative;
+  z-index: 1;
+  width: min(1000px, 100%);
+  height: min(70vh, 620px);
+  min-height: 300px;
+  flex: 1;
+  overflow: hidden;
+  border: 2px solid #542020;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 20% 20%, #3c1717 0%, transparent 35%),
+    radial-gradient(ellipse at 80% 75%, #281010 0%, transparent 40%),
+    linear-gradient(145deg, #17100d, #090707 55%, #21100e);
+  box-shadow:
+    0 0 25px #65000055,
+    inset 0 0 50px #000;
 }
+
+/* MAP ROAD - SVG */
+
+.world-road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.world-road path {
+  fill: none;
+  stroke: #080606;
+  stroke-width: 38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.world-road .road-light {
+  stroke: #59403a;
+  stroke-width: 25;
+  opacity: .8;
+}
+
+.world-road .road-center {
+  stroke: #a07861;
+  stroke-width: 2;
+  stroke-dasharray: 7 12;
+  opacity: .5;
+}
+
+/* LEVEL DOORS */
+
+.world-door {
+  position: absolute;
+  z-index: 2;
+  width: clamp(30px, 5vw, 48px);
+  height: clamp(38px, 6vw, 58px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border: 2px solid #51413a;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(135deg, #3c302a, #17110f);
+  color: #8b817a;
+  box-shadow: 0 4px 8px #000, inset 0 0 10px #000;
+  transition: .2s ease;
+}
+
+.world-door .door-icon {
+  font-size: clamp(17px, 3vw, 25px);
+  line-height: 1;
+}
+
+.world-door .door-number {
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.world-door.unlocked {
+  border-color: #d49b51;
+  color: #fff0c5;
+  background: linear-gradient(145deg, #9b5424, #4c1d0c);
+  box-shadow:
+    0 0 10px #ff9b3155,
+    0 3px 7px #000,
+    inset 0 0 9px #ffbc5c55;
+}
+
+.world-door.current {
+  border-color: #ff3333;
+  color: #fff;
+  background: linear-gradient(145deg, #b51b1b, #4b0505);
+  box-shadow: 0 0 15px #ff1717, 0 0 28px #990000;
+  animation: doorGlow 1.5s infinite alternate;
+}
+
+.world-door.locked {
+  opacity: .4;
+  filter: grayscale(1) brightness(.55);
+  cursor: not-allowed;
+}
+
+.world-door.hard-door.unlocked {
+  border-color: #ff762e;
+  box-shadow: 0 0 12px #ff4b16;
+}
+
+.world-door.boss-door.unlocked {
+  border-color: #ff2020;
+  background: linear-gradient(145deg, #a80000, #250000);
+  box-shadow: 0 0 18px #ff0000;
+}
+
+.world-door:active {
+  transform: translate(-50%, -50%) scale(.9);
+}
+
+/* PAGE NAVIGATION */
+
+.page-controls {
+  position: relative;
+  z-index: 3;
+  width: min(1000px, 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 5px;
+}
+
+.page-arrow {
+  width: 52px;
+  height: 42px;
+  border: 1px solid #a52b2b;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #501010, #160606);
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 0 12px #70000066;
+}
+
+.page-arrow:disabled {
+  opacity: .25;
+  filter: grayscale(1);
+}
+
+.page-indicator {
+  color: #e9b5a0;
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-size: 14px;
+  text-shadow: 0 0 8px #a00000;
+}
+
+/* MAP LEGEND */
+
+.map-legend {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #bbaaaa;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px;
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a85b2c;
+  box-shadow: 0 0 7px #ff9b31;
+}
+
+.legend-dot.locked {
+  background: #39302c;
+  box-shadow: none;
+}
+
+.legend-dot.boss {
+  background: #e00000;
+  box-shadow: 0 0 7px red;
+}
+
+#backBtn {
+  position: relative;
+  z-index: 3;
+  width: 150px;
+  padding: 10px;
+}
+
+/* OLD LEVEL GRID FALLBACK */
 
 .level-button {
   aspect-ratio: 1;
@@ -223,7 +411,6 @@ button:active {
   color: #888;
   border: 1px solid #493030;
   border-radius: 5px;
-  font-size: clamp(12px, 2vw, 18px);
 }
 
 .level-button.unlocked {
@@ -299,11 +486,6 @@ button:active {
   letter-spacing: .5px;
 }
 
-.music-btn:active {
-  background: #7a1010;
-  color: #fff;
-}
-
 /* GAME CANVAS */
 
 .game-container {
@@ -350,10 +532,7 @@ button:active {
   background: linear-gradient(#281313, #100808);
   color: #ff7777;
   font-size: 28px;
-  box-shadow:
-    inset 0 0 12px #571313,
-    0 3px 0 #030303,
-    0 0 10px #390b0b;
+  box-shadow: inset 0 0 12px #571313, 0 3px 0 #030303;
 }
 
 .control-btn:active,
@@ -383,18 +562,14 @@ button:active {
 .message-card {
   min-width: min(300px, 85vw);
   padding: 25px;
-  background:
-    radial-gradient(ellipse at top, #351010, #100909 75%);
+  background: radial-gradient(ellipse at top, #351010, #100909 75%);
   border: 1px solid #a52b2b;
   border-radius: 8px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow:
-    0 0 25px #72000066,
-    inset 0 0 20px #3d0b0b;
-  animation: cardPop .4s ease both;
+  box-shadow: 0 0 25px #72000066, inset 0 0 20px #3d0b0b;
 }
 
 .message-card h2 {
@@ -420,8 +595,7 @@ button:active {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background:
-    radial-gradient(circle at center, #4a0808, #140404 45%, #030303 80%);
+  background: radial-gradient(circle at center, #4a0808, #140404 45%, #030303 80%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -465,25 +639,13 @@ button:active {
 /* ANIMATIONS */
 
 @keyframes menuAppear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes levelZoom {
-  from {
-    transform: scale(.3);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  from { transform: scale(.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 @keyframes blinkText {
@@ -493,10 +655,7 @@ button:active {
 
 @keyframes introFade {
   0%, 75% { opacity: 1; }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
+  100% { opacity: 0; visibility: hidden; }
 }
 
 @keyframes messageIn {
@@ -505,14 +664,13 @@ button:active {
 }
 
 @keyframes cardPop {
-  from {
-    transform: scale(.75);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  from { transform: scale(.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes doorGlow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.5); }
 }
 
 /* LANDSCAPE */
@@ -555,7 +713,6 @@ button:active {
   .mobile-controls { padding: 6px 12px; }
   .control-btn { width: 68px; height: 56px; }
   .jump-button { width: 100px; }
-  .level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* SMALL SCREENS */
@@ -577,4 +734,18 @@ button:active {
     padding: 6px 8px;
     font-size: 10px;
   }
+
+  .level-screen { padding: 7px; gap: 7px; }
+  .level-grid { min-height: 260px; }
+  .page-controls { gap: 18px; }
+  .page-arrow { width: 45px; height: 38px; }
+}
+
+/* SHORT LANDSCAPE SCREEN */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .menu-header { min-height: 38px; }
+  .level-grid { height: 65vh; min-height: 200px; }
+  #backBtn { padding: 7px; }
+  .map-legend { font-size: 9px; }
 }
