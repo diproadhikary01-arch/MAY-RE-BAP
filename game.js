@@ -1,478 +1,396 @@
 
-// =====================================
-// MAY RE BAP - GAME ENGINE
-// =====================================
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
 
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
+const mainMenu=$("mainMenu");
+const levelMenu=$("levelMenu");
+const gameScreen=$("gameScreen");
+const levelGrid=$("levelGrid");
+const levelNumber=$("levelNumber");
+const deathCount=$("deathCount");
+const gameMessage=$("gameMessage");
+const messageTitle=$("messageTitle");
+const messageText=$("messageText");
 
-const mainMenu = document.getElementById("mainMenu");
-const levelMenu = document.getElementById("levelMenu");
-const gameScreen = document.getElementById("gameScreen");
-const levelGrid = document.getElementById("levelGrid");
+const W=960,H=540;
 
-const levelNumber = document.getElementById("levelNumber");
-const deathCount = document.getElementById("deathCount");
-const gameMessage = document.getElementById("gameMessage");
-const messageTitle = document.getElementById("messageTitle");
-const messageText = document.getElementById("messageText");
+let currentLevel=1;
+let deaths=0;
+let unlockedLevel=Math.max(1,Number(localStorage.getItem("mrbUnlocked")||1));
+let player=null;
+let currentData=null;
+let traps=[];
+let platforms=[];
+let state="menu";
+let frame=0;
 
-const WIDTH = 900;
-const HEIGHT = 500;
+const input={left:false,right:false};
 
-let currentLevel = 1;
-let deaths = 0;
-let unlockedLevel = Number(localStorage.getItem("mrbUnlocked") || 1);
+const GRAVITY=.62;
+const SPEED=4.5;
+const JUMP=-13.2;
 
-let player;
-let currentData;
-let traps = [];
-let platforms = [];
-
-let cameraTime = 0;
-let gameState = "menu";
-
-const input = {
-  left: false,
-  right: false,
-  jump: false
-};
-
-const GRAVITY = 0.65;
-const SPEED = 4.5;
-const JUMP_POWER = -13;
-
-// =====================================
-// MENU SYSTEM
-// =====================================
-
-function showScreen(screen) {
-  mainMenu.classList.add("hidden");
-  levelMenu.classList.add("hidden");
-  gameScreen.classList.add("hidden");
-
+function showScreen(screen){
+  [mainMenu,levelMenu,gameScreen].forEach(s=>s.classList.add("hidden"));
   screen.classList.remove("hidden");
 }
 
-function openLevels() {
-  showScreen(levelMenu);
-  gameState = "levels";
-  createLevelButtons();
-}
+function makeLevels(){
+  levelGrid.innerHTML="";
 
-function createLevelButtons() {
-  levelGrid.innerHTML = "";
+  for(let i=1;i<=TOTAL_LEVELS;i++){
+    const b=document.createElement("button");
+    b.className="level-button";
+    b.textContent=i;
+    b.disabled=i>unlockedLevel;
 
-  for (let i = 1; i <= TOTAL_LEVELS; i++) {
-    const btn = document.createElement("button");
+    if(!b.disabled)b.classList.add("unlocked");
+    if(i===unlockedLevel)b.classList.add("current");
 
-    btn.className = "level-button";
-    btn.textContent = i;
-
-    if (i <= unlockedLevel) {
-      btn.classList.add("unlocked");
-      btn.disabled = false;
-
-      btn.onclick = () => startGame(i);
-    } else {
-      btn.disabled = true;
-    }
-
-    levelGrid.appendChild(btn);
+    b.onclick=()=>startGame(i);
+    levelGrid.appendChild(b);
   }
+
+  $("progressText").textContent=
+    `${unlockedLevel} / ${TOTAL_LEVELS} UNLOCKED`;
 }
 
-document.getElementById("playBtn").onclick = () => {
-  startGame(unlockedLevel);
+$("playBtn").onclick=()=>startGame(unlockedLevel);
+
+$("levelBtn").onclick=()=>{
+  state="levels";
+  makeLevels();
+  showScreen(levelMenu);
 };
 
-document.getElementById("levelBtn").onclick = openLevels;
-
-document.getElementById("backBtn").onclick = () => {
-  gameState = "menu";
+$("backBtn").onclick=()=>{
+  state="menu";
   showScreen(mainMenu);
 };
 
-document.getElementById("homeBtn").onclick = () => {
-  gameState = "menu";
+$("homeBtn").onclick=()=>{
+  state="menu";
   showScreen(mainMenu);
 };
 
-document.getElementById("retryBtn").onclick = () => {
-  startGame(currentLevel);
-};
+$("retryBtn").onclick=()=>startGame(currentLevel);
 
-document.getElementById("nextBtn").onclick = () => {
-  if (currentLevel < TOTAL_LEVELS) {
-    startGame(currentLevel + 1);
-  } else {
-    gameState = "menu";
+$("nextBtn").onclick=()=>{
+  if(currentLevel<TOTAL_LEVELS){
+    startGame(currentLevel+1);
+  }else{
+    state="menu";
     showScreen(mainMenu);
   }
 };
 
-// =====================================
-// PLAYER
-// =====================================
+function startGame(n){
+  currentLevel=n;
+  currentData=levels[n-1];
+  deaths=0;
+  frame=0;
 
-function createPlayer() {
-  return {
-    x: currentData.playerStart.x,
-    y: currentData.playerStart.y,
-    w: 30,
-    h: 40,
-    vx: 0,
-    vy: 0,
-    grounded: false
+  player={
+    x:currentData.playerStart.x,
+    y:currentData.playerStart.y,
+    w:28,
+    h:40,
+    vx:0,
+    vy:0,
+    grounded:false
   };
-}
 
-// =====================================
-// START GAME
-// =====================================
-
-function startGame(level) {
-  currentLevel = level;
-
-  currentData = levels[level - 1];
-
-  player = createPlayer();
-
-  traps = currentData.traps.map(t => ({
+  traps=currentData.traps.map(t=>({
     ...t,
-    active: t.type === "hiddenSpike" ? false : true
+    active:t.active!==false,
+    originX:t.x,
+    originY:t.y
   }));
 
-  platforms = currentData.platforms.map(p => ({ ...p }));
+  platforms=currentData.platforms.map(p=>({...p}));
 
-  deaths = 0;
-  cameraTime = 0;
-  gameState = "playing";
-
-  levelNumber.textContent = "LEVEL " + level;
-  deathCount.textContent = "DEATHS: 0";
+  levelNumber.textContent=`LEVEL ${n}`;
+  deathCount.textContent="DEATHS: 0";
 
   gameMessage.classList.add("hidden");
-  document.getElementById("nextBtn").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").textContent="NEXT LEVEL";
 
+  state="playing";
   showScreen(gameScreen);
 }
 
-// =====================================
-// INPUT CONTROLS
-// =====================================
+function bind(id,key){
+  const b=$(id);
 
-function bindButton(id, action) {
-  const button = document.getElementById(id);
-
-  button.addEventListener("pointerdown", e => {
+  const down=e=>{
     e.preventDefault();
-    input[action] = true;
+    input[key]=true;
+    b.classList.add("pressed");
 
-    if (action === "jump") {
-      jump();
-    }
-
-    button.setPointerCapture(e.pointerId);
-  });
-
-  const release = () => {
-    input[action] = false;
+    if(key==="jump")jump();
   };
 
-  button.addEventListener("pointerup", release);
-  button.addEventListener("pointercancel", release);
-  button.addEventListener("lostpointercapture", release);
+  const up=e=>{
+    if(e)e.preventDefault();
+    input[key]=false;
+    b.classList.remove("pressed");
+  };
+
+  b.addEventListener("pointerdown",down);
+
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>{
+    b.addEventListener(ev,up);
+  });
 }
 
-bindButton("leftBtn", "left");
-bindButton("rightBtn", "right");
-bindButton("jumpBtn", "jump");
+bind("leftBtn","left");
+bind("rightBtn","right");
+bind("jumpBtn","jump");
 
-document.addEventListener("keydown", e => {
-  if (e.code === "ArrowLeft" || e.code === "KeyA") {
-    input.left = true;
-    e.preventDefault();
-  }
-
-  if (e.code === "ArrowRight" || e.code === "KeyD") {
-    input.right = true;
-    e.preventDefault();
-  }
-
-  if (e.code === "Space" || e.code === "ArrowUp") {
-    if (!input.jump) jump();
-    input.jump = true;
-    e.preventDefault();
-  }
-});
-
-document.addEventListener("keyup", e => {
-  if (["ArrowLeft", "KeyA"].includes(e.code)) {
-    input.left = false;
-  }
-
-  if (["ArrowRight", "KeyD"].includes(e.code)) {
-    input.right = false;
-  }
-
-  if (["Space", "ArrowUp"].includes(e.code)) {
-    input.jump = false;
-  }
-});
-
-function jump() {
-  if (gameState === "playing" && player.grounded) {
-    player.vy = JUMP_POWER;
-    player.grounded = false;
+function jump(){
+  if(state==="playing"&&player.grounded){
+    player.vy=JUMP;
+    player.grounded=false;
   }
 }
 
-// =====================================
-// COLLISION
-// =====================================
+document.addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","Space"].includes(e.code))
+    e.preventDefault();
 
-function overlap(a, b) {
-  return (
-    a.x < b.x + b.width &&
-    a.x + a.w > b.x &&
-    a.y < b.y + b.height &&
-    a.y + a.h > b.y
+  if(e.code==="ArrowLeft"||e.code==="KeyA")
+    input.left=true;
+
+  if(e.code==="ArrowRight"||e.code==="KeyD")
+    input.right=true;
+
+  if((e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW")&&!e.repeat)
+    jump();
+});
+
+document.addEventListener("keyup",e=>{
+  if(e.code==="ArrowLeft"||e.code==="KeyA")
+    input.left=false;
+
+  if(e.code==="ArrowRight"||e.code==="KeyD")
+    input.right=false;
+});
+
+function hit(a,b){
+  return a.x<b.x+b.width &&
+    a.x+a.w>b.x &&
+    a.y<b.y+b.height &&
+    a.y+a.h>b.y;
+}
+
+function die(){
+  if(state!=="playing")return;
+
+  state="dead";
+  deaths++;
+
+  deathCount.textContent=`DEATHS: ${deaths}`;
+  messageTitle.textContent="OH NO!";
+  messageText.textContent="THAT TRAP GOT YOU!";
+
+  $("nextBtn").classList.add("hidden");
+  gameMessage.classList.remove("hidden");
+}
+
+function win(){
+  if(state!=="playing")return;
+
+  state="won";
+
+  if(currentLevel<TOTAL_LEVELS){
+    unlockedLevel=Math.max(unlockedLevel,currentLevel+1);
+    localStorage.setItem("mrbUnlocked",String(unlockedLevel));
+  }
+
+  messageTitle.textContent=
+    currentLevel===TOTAL_LEVELS?"YOU BEAT THE GAME!":"LEVEL COMPLETE!";
+
+  messageText.textContent=
+    currentLevel===TOTAL_LEVELS
+    ?"ALL 50 LEVELS CLEARED!"
+    :"YOU SURVIVED THIS ONE.";
+
+  $("nextBtn").classList.remove("hidden");
+
+  if(currentLevel===TOTAL_LEVELS)
+    $("nextBtn").textContent="MAIN MENU";
+
+  gameMessage.classList.remove("hidden");
+}
+
+function update(){
+  if(state!=="playing")return;
+
+  frame++;
+
+  player.vx=
+    (input.right?SPEED:0)-
+    (input.left?SPEED:0);
+
+  player.x=Math.max(
+    0,
+    Math.min(W-player.w,player.x+player.vx)
   );
-}
 
-// =====================================
-// UPDATE GAME
-// =====================================
+  const oldBottom=player.y+player.h;
 
-function update() {
-  if (gameState !== "playing") return;
+  player.vy=Math.min(16,player.vy+GRAVITY);
+  player.y+=player.vy;
+  player.grounded=false;
 
-  cameraTime++;
-
-  player.vx = 0;
-
-  if (input.left) player.vx = -SPEED;
-  if (input.right) player.vx = SPEED;
-
-  // Horizontal movement
-  player.x += player.vx;
-  player.x = Math.max(0, Math.min(WIDTH - player.w, player.x));
-
-  // Gravity
-  const previousBottom = player.y + player.h;
-
-  player.vy += GRAVITY;
-  player.y += player.vy;
-
-  player.grounded = false;
-
-  // Ground collision
-  if (
-    player.y + player.h >= currentData.ground &&
-    previousBottom <= currentData.ground + 5
-  ) {
-    player.y = currentData.ground - player.h;
-    player.vy = 0;
-    player.grounded = true;
+  if(
+    player.vy>=0 &&
+    oldBottom<=currentData.ground &&
+    player.y+player.h>=currentData.ground
+  ){
+    player.y=currentData.ground-player.h;
+    player.vy=0;
+    player.grounded=true;
   }
 
-  // Platform collision
-  platforms.forEach(p => {
-    if (
-      player.x + player.w > p.x &&
-      player.x < p.x + p.width &&
-      previousBottom <= p.y + 8 &&
-      player.y + player.h >= p.y &&
-      player.vy >= 0
-    ) {
-      player.y = p.y - player.h;
-      player.vy = 0;
-      player.grounded = true;
+  platforms.forEach(p=>{
+    if(
+      player.vy>=0 &&
+      oldBottom<=p.y+8 &&
+      player.x+player.w>p.x &&
+      player.x<p.x+p.width &&
+      player.y+player.h>=p.y
+    ){
+      player.y=p.y-player.h;
+      player.vy=0;
+      player.grounded=true;
     }
   });
 
-  // Hidden troll traps
-  traps.forEach(t => {
-    if (
-      t.type === "hiddenSpike" &&
-      Math.abs(player.x - t.x) < 100
-    ) {
-      t.active = true;
+  traps.forEach(t=>{
+    if(t.type==="hiddenSpike"&&player.x>t.x-85)
+      t.active=true;
+
+    if(t.type==="movingSpike"){
+      t.x=t.originX+
+        Math.sin(frame*t.speed/35)*(t.range||70);
     }
 
-    if (t.active && overlap(player, {
-      x: t.x,
-      y: t.y,
-      width: t.width,
-      height: t.height
-    })) {
+    if(t.type==="fallingBlock"&&player.x>t.triggerX){
+      t.y=Math.min(
+        currentData.ground-t.height,
+        t.y+4
+      );
+    }
+
+    if(
+      t.active &&
+      hit(player,{
+        x:t.x,
+        y:t.y,
+        width:t.width,
+        height:t.height
+      })
+    ){
       die();
     }
   });
 
-  // Fall detection
-  if (player.y > HEIGHT + 50) {
-    die();
-  }
+  if(player.y>H+30)die();
 
-  // Exit collision
-  if (overlap(player, {
-    x: currentData.exit.x,
-    y: currentData.exit.y,
-    width: currentData.exit.width,
-    height: currentData.exit.height
-  })) {
-    win();
-  }
+  if(hit(player,currentData.exit))win();
 }
 
-// =====================================
-// DRAW GAME
-// =====================================
+function draw(){
+  ctx.clearRect(0,0,W,H);
 
-function draw() {
-  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,"#202a38");
+  grad.addColorStop(1,"#45404a");
 
-  // Background
-  ctx.fillStyle = "#171717";
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,W,H);
 
-  // Background decoration
-  ctx.fillStyle = "#222";
+  ctx.fillStyle="#ffffff12";
 
-  for (let i = 0; i < 15; i++) {
-    ctx.fillRect(i * 80, 60 + (i % 3) * 35, 3, 3);
+  for(let i=0;i<28;i++){
+    let x=(i*137)%W;
+    let y=45+(i*71)%300;
+    ctx.fillRect(x,y,3,3);
   }
 
-  // Ground
-  ctx.fillStyle = "#666";
-  ctx.fillRect(
-    0,
-    currentData.ground,
-    WIDTH,
-    HEIGHT - currentData.ground
-  );
+  ctx.fillStyle="#28252a";
+  ctx.fillRect(0,currentData.ground,W,H-currentData.ground);
 
-  ctx.fillStyle = "#999";
-  ctx.fillRect(0, currentData.ground, WIDTH, 5);
+  ctx.fillStyle="#d4a34e";
+  ctx.fillRect(0,currentData.ground,W,6);
 
-  // Platforms
-  platforms.forEach(p => {
-    ctx.fillStyle = "#888";
-    ctx.fillRect(p.x, p.y, p.width, p.height);
+  platforms.forEach(p=>{
+    ctx.fillStyle="#766b61";
+    ctx.fillRect(p.x,p.y,p.width,p.height);
 
-    ctx.fillStyle = "#bbb";
-    ctx.fillRect(p.x, p.y, p.width, 4);
+    ctx.fillStyle="#d2b27a";
+    ctx.fillRect(p.x,p.y,p.width,4);
   });
 
-  // Traps
-  traps.forEach(t => {
-    if (!t.active) return;
+  traps.forEach(t=>{
+    if(!t.active)return;
 
-    ctx.fillStyle = "#ff2929";
+    ctx.fillStyle=
+      t.type==="fallingBlock"?"#b58c46":"#e33b42";
 
-    ctx.beginPath();
-    ctx.moveTo(t.x, t.y + t.height);
-    ctx.lineTo(t.x + t.width / 2, t.y);
-    ctx.lineTo(t.x + t.width, t.y + t.height);
-    ctx.closePath();
-    ctx.fill();
+    if(t.type==="fallingBlock"){
+      ctx.fillRect(t.x,t.y,t.width,t.height);
+    }else{
+      ctx.beginPath();
+      ctx.moveTo(t.x,t.y+t.height);
+      ctx.lineTo(t.x+t.width/2,t.y);
+      ctx.lineTo(t.x+t.width,t.y+t.height);
+      ctx.closePath();
+      ctx.fill();
+    }
   });
 
-  // Exit door
-  const door = currentData.exit;
+  const d=currentData.exit;
 
-  ctx.fillStyle = "#16a34a";
-  ctx.fillRect(door.x, door.y, door.width, door.height);
+  ctx.fillStyle="#258b55";
+  ctx.fillRect(d.x,d.y,d.width,d.height);
 
-  ctx.fillStyle = "#a7f3d0";
-  ctx.fillRect(door.x + 6, door.y + 7, door.width - 12, 15);
+  ctx.fillStyle="#a7e6bd";
+  ctx.fillRect(d.x+6,d.y+8,d.width-12,18);
 
-  ctx.fillStyle = "#111";
+  ctx.fillStyle="#171717";
   ctx.beginPath();
-  ctx.arc(door.x + 34, door.y + 43, 3, 0, Math.PI * 2);
+  ctx.arc(d.x+d.width-9,d.y+53,3,0,Math.PI*2);
   ctx.fill();
 
-  // Player
-  if (player) {
-    ctx.fillStyle = "#00d9ff";
-    ctx.fillRect(player.x, player.y, player.w, player.h);
+  if(player){
+    ctx.fillStyle="#20c9e8";
+    ctx.fillRect(player.x,player.y,player.w,player.h);
 
-    // Eyes
-    ctx.fillStyle = "#111";
-    ctx.fillRect(player.x + 18, player.y + 8, 5, 5);
+    ctx.fillStyle="#10232a";
+    ctx.fillRect(player.x+17,player.y+8,5,5);
+    ctx.fillRect(player.x+7,player.y+8,5,5);
   }
 
-  // Level label
-  ctx.fillStyle = "white";
-  ctx.font = "bold 18px Arial";
-  ctx.fillText("MAY RE BAP", 20, 35);
+  ctx.fillStyle="#fff";
+  ctx.font="bold 18px Arial";
+  ctx.fillText(
+    `MAY RE BAP  ·  ${currentData.theme}`,
+    18,30
+  );
 }
 
-// =====================================
-// GAME OVER
-// =====================================
-
-function die() {
-  if (gameState !== "playing") return;
-
-  gameState = "dead";
-  deaths++;
-
-  deathCount.textContent = "DEATHS: " + deaths;
-
-  messageTitle.textContent = "MAY RE BAP!";
-  messageText.textContent = "TRAPPED! TRY AGAIN.";
-
-  document.getElementById("nextBtn").classList.add("hidden");
-
-  gameMessage.classList.remove("hidden");
-}
-
-// =====================================
-// LEVEL COMPLETE
-// =====================================
-
-function win() {
-  if (gameState !== "playing") return;
-
-  gameState = "won";
-
-  if (currentLevel < TOTAL_LEVELS) {
-    unlockedLevel = Math.max(unlockedLevel, currentLevel + 1);
-    localStorage.setItem("mrbUnlocked", unlockedLevel);
-  }
-
-  messageTitle.textContent = "LEVEL COMPLETE!";
-  messageText.textContent = "YOU SURVIVED!";
-
-  document.getElementById("nextBtn").classList.remove("hidden");
-
-  if (currentLevel === TOTAL_LEVELS) {
-    messageText.textContent = "YOU BEAT ALL 50 LEVELS!";
-    document.getElementById("nextBtn").textContent = "MAIN MENU";
-  } else {
-    document.getElementById("nextBtn").textContent = "NEXT LEVEL";
-  }
-
-  gameMessage.classList.remove("hidden");
-}
-
-// =====================================
-// MAIN LOOP
-// =====================================
-
-function gameLoop() {
-  if (currentData && player) {
+function loop(){
+  if(currentData&&player){
     update();
     draw();
   }
 
-  requestAnimationFrame(gameLoop);
+  requestAnimationFrame(loop);
 }
 
-gameLoop();
-
-// Initial menu
 showScreen(mainMenu);
+loop();
