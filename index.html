@@ -1,30 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+
   <meta name="theme-color" content="#080510">
   <meta name="description" content="MAY RE BAP - Horror Troll Platformer">
+
   <title>MAY RE BAP</title>
+
+  <!-- Main CSS -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Cinematic Animation CSS -->
+  <link rel="stylesheet" href="cinematic-bg.css">
+
 </head>
+
 <body>
 
   <!-- MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
+
     <div class="menu-content">
+
       <div class="logo-mark">MRB</div>
+
       <h1 class="game-title">MAY RE BAP</h1>
+
       <p class="subtitle">THINK YOU CAN SURVIVE?</p>
-      <button id="playBtn" class="main-btn">PLAY GAME</button>
+
+      <button id="playBtn" class="main-btn">
+        PLAY GAME
+      </button>
+
       <p class="version">OFFLINE EDITION · 3.0</p>
+
     </div>
+
   </main>
+
 
   <!-- WORLD MAP -->
   <section id="modeMenu" class="screen level-screen hidden">
 
     <header class="menu-header world-header">
+
       <div>
         <h2>MAY RE BAP</h2>
         <span>THE HAUNTED WORLD</span>
@@ -34,6 +56,7 @@
         <span id="progressText">1 / 125 UNLOCKED</span>
         <span id="pageText">25 STAGES</span>
       </div>
+
     </header>
 
     <div class="world-title">
@@ -90,6 +113,7 @@
 
   </section>
 
+
   <!-- STAGE LEVEL SELECT -->
   <section id="stageMenu"
            class="screen level-screen stage-screen hidden">
@@ -122,6 +146,7 @@
 
   </section>
 
+
   <!-- GAME SCREEN -->
   <section id="gameScreen" class="game-screen hidden">
 
@@ -142,9 +167,11 @@
     </header>
 
     <div class="game-container">
+
       <canvas id="gameCanvas"
               width="960"
               height="540"></canvas>
+
     </div>
 
     <div class="mobile-controls">
@@ -187,6 +214,7 @@
 
   </section>
 
+
   <!-- INTRO ANIMATION -->
   <div id="introAnimation" class="intro-animation hidden">
 
@@ -199,6 +227,7 @@
     <div class="intro-start">GET READY!</div>
 
   </div>
+
 
   <!-- JAVASCRIPT -->
   <script src="levels.js"></script>
