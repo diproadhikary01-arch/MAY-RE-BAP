@@ -196,6 +196,7 @@ button:active {
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:8px;
   padding:0 16px;
   background:#151515;
   font-size:13px;
@@ -212,6 +213,24 @@ button:active {
   background:#24201a;
   color:#f4d28e;
   font-size:12px;
+}
+
+/* MUSIC BUTTON - TOP RIGHT */
+.music-btn {
+  margin-left:auto;
+  white-space:nowrap;
+  min-width:105px;
+  padding:7px 10px;
+  color:#7fffc1;
+  border-color:#269b68;
+  background:linear-gradient(135deg,#153c2c,#10251d);
+  font-size:11px;
+  letter-spacing:.5px;
+}
+
+.music-btn:active {
+  background:#24764f;
+  color:#fff;
 }
 
 .game-container {
@@ -408,4 +427,23 @@ button:active {
   .control-btn { width:68px; height:56px; }
   .jump-button { width:100px; }
   .level-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+
+@media (max-width:500px) {
+  .game-header {
+    padding:0 7px;
+    gap:5px;
+    font-size:10px;
+  }
+
+  .music-btn {
+    min-width:auto;
+    padding:6px 7px;
+    font-size:9px;
+  }
+
+  .hud-btn {
+    padding:6px 8px;
+    font-size:10px;
+  }
 }
