@@ -61,9 +61,14 @@ const jumpBtn = $("jumpBtn");
    PROGRESS
 ===================================== */
 
-let unlockedLevel = Number(localStorage.getItem("mrb_unlocked") || 1);
+let unlockedLevel = Number(
+  localStorage.getItem("mrb_unlocked") || 1
+);
 
-unlockedLevel = Math.max(1, Math.min(TOTAL_LEVELS, unlockedLevel));
+unlockedLevel = Math.max(
+  1,
+  Math.min(TOTAL_LEVELS, unlockedLevel)
+);
 
 let currentPage = 1;
 let currentLevel = 1;
@@ -82,7 +87,9 @@ function getPageEnd(page) {
 }
 
 function isPageUnlocked(page) {
-  return getPageStart(page) <= unlockedLevel;
+  return page >= 1 &&
+    page <= TOTAL_PAGES &&
+    getPageStart(page) <= unlockedLevel;
 }
 
 function getWorldName(page) {
@@ -94,7 +101,7 @@ function getWorldName(page) {
     "THE FINAL NIGHTMARE"
   ];
 
-  return names[page - 1];
+  return names[page - 1] || "UNKNOWN WORLD";
 }
 
 /* =====================================
@@ -109,7 +116,9 @@ function hideAllScreens() {
 }
 
 function showMainMenu() {
+  gameRunning = false;
   stopMusic();
+
   gameMessage.classList.add("hidden");
   introAnimation.classList.add("hidden");
 
@@ -118,7 +127,13 @@ function showMainMenu() {
 }
 
 function openWorldMap(page = 1) {
-  currentPage = Math.max(1, Math.min(TOTAL_PAGES, page));
+  currentPage = Math.max(
+    1,
+    Math.min(TOTAL_PAGES, page)
+  );
+
+  gameRunning = false;
+  stopMusic();
 
   hideAllScreens();
   worldMenu.classList.remove("hidden");
@@ -127,39 +142,38 @@ function openWorldMap(page = 1) {
 }
 
 /* =====================================
-   WORLD MAP
+   WORLD MAP POSITION
+   50 DOORS / 5 ROWS / 10 COLUMNS
 ===================================== */
 
 function getDoorPosition(index) {
-  const points = [
-    [10, 55],
-    [17, 34],
-    [25, 47],
-    [33, 25],
-    [42, 37],
-    [49, 58],
-    [57, 43],
-    [65, 62],
-    [73, 43],
-    [81, 26],
-    [90, 29]
-  ];
+  const row = Math.floor(index / 10);
+  const column = index % 10;
 
-  const segment = Math.floor(index / 5);
-  const local = index % 5;
+  // Alternate direction on each row
+  const actualColumn = row % 2 === 0
+    ? column
+    : 9 - column;
 
-  const a = points[Math.min(segment, points.length - 2)];
-  const b = points[Math.min(segment + 1, points.length - 1)];
+  const x = 7 + actualColumn * 9.5;
 
-  const t = local / 5;
+  // Five winding rows
+  const rowY = [13, 31, 50, 69, 87];
 
-  const curve = Math.sin(t * Math.PI) * 8;
+  // Small curve along each row
+  const curve = Math.sin(
+    (actualColumn / 9) * Math.PI
+  ) * 3;
 
   return {
-    x: a[0] + (b[0] - a[0]) * t,
-    y: a[1] + (b[1] - a[1]) * t + curve
+    x,
+    y: rowY[row] + curve
   };
 }
+
+/* =====================================
+   WORLD MAP RENDER
+===================================== */
 
 function renderWorldMap() {
   if (!levelGrid) return;
@@ -169,11 +183,15 @@ function renderWorldMap() {
   const start = getPageStart(currentPage);
   const end = getPageEnd(currentPage);
 
-  const title = $("pageTitle");
   const worldName = $("worldName");
 
-  if (title) title.textContent = getWorldName(currentPage);
-  if (worldName) worldName.textContent = "WORLD " + currentPage;
+  if (pageTitle) {
+    pageTitle.textContent = getWorldName(currentPage);
+  }
+
+  if (worldName) {
+    worldName.textContent = "WORLD " + currentPage;
+  }
 
   if (progressText) {
     progressText.textContent =
@@ -186,7 +204,8 @@ function renderWorldMap() {
   }
 
   if (currentPageLabel) {
-    currentPageLabel.textContent = "PAGE " + currentPage;
+    currentPageLabel.textContent =
+      "PAGE " + currentPage;
   }
 
   if (pagePrevBtn) {
@@ -199,9 +218,12 @@ function renderWorldMap() {
       !isPageUnlocked(currentPage + 1);
   }
 
+  // Ensure doors are positioned relative to the map
+  levelGrid.style.position = "relative";
+
   for (let level = start; level <= end; level++) {
-    const localIndex = level - start;
-    const pos = getDoorPosition(localIndex);
+    const index = level - start;
+    const pos = getDoorPosition(index);
 
     const unlocked = level <= unlockedLevel;
     const current = level === unlockedLevel;
@@ -211,23 +233,32 @@ function renderWorldMap() {
 
     const door = document.createElement("button");
 
+    door.type = "button";
     door.className = "world-door";
 
-    if (unlocked) door.classList.add("unlocked");
-    else door.classList.add("locked");
+    door.classList.add(
+      unlocked ? "unlocked" : "locked"
+    );
 
     if (current) door.classList.add("current");
     if (isHard) door.classList.add("hard-door");
     if (isBoss) door.classList.add("boss-door");
 
+    door.style.position = "absolute";
     door.style.left = pos.x + "%";
     door.style.top = pos.y + "%";
+    door.style.transform = "translate(-50%, -50%)";
+    door.style.zIndex = "2";
 
     let icon = "🚪";
 
-    if (isBoss) icon = "💀";
-    else if (isHard) icon = "🔥";
-    else if (!unlocked) icon = "🔒";
+    if (isBoss) {
+      icon = "💀";
+    } else if (isHard) {
+      icon = "🔥";
+    } else if (!unlocked) {
+      icon = "🔒";
+    }
 
     door.innerHTML = `
       <span class="door-icon">${icon}</span>
@@ -236,11 +267,14 @@ function renderWorldMap() {
 
     door.setAttribute(
       "aria-label",
-      "Level " + level + (unlocked ? " unlocked" : " locked")
+      "Level " + level +
+      (unlocked ? " unlocked" : " locked")
     );
 
     if (unlocked) {
-      door.addEventListener("click", () => startGame(level));
+      door.addEventListener("click", () => {
+        startGame(level);
+      });
     } else {
       door.disabled = true;
     }
@@ -254,7 +288,9 @@ function renderWorldMap() {
 ===================================== */
 
 if (playBtn) {
-  playBtn.addEventListener("click", () => openWorldMap(1));
+  playBtn.addEventListener("click", () => {
+    openWorldMap(1);
+  });
 }
 
 if (modeBackBtn) {
@@ -262,22 +298,25 @@ if (modeBackBtn) {
 }
 
 if (backBtn) {
-  backBtn.addEventListener("click", () => openWorldMap(currentPage));
+  backBtn.addEventListener("click", () => {
+    openWorldMap(currentPage);
+  });
 }
 
 if (pagePrevBtn) {
   pagePrevBtn.addEventListener("click", () => {
-    if (currentPage > 1) openWorldMap(currentPage - 1);
+    if (currentPage > 1) {
+      openWorldMap(currentPage - 1);
+    }
   });
 }
 
 if (pageNextBtn) {
   pageNextBtn.addEventListener("click", () => {
-    if (
-      currentPage < TOTAL_PAGES &&
-      isPageUnlocked(currentPage + 1)
-    ) {
-      openWorldMap(currentPage + 1);
+    const nextPage = currentPage + 1;
+
+    if (isPageUnlocked(nextPage)) {
+      openWorldMap(nextPage);
     }
   });
 }
@@ -286,21 +325,19 @@ if (pageNextBtn) {
    GAME CONFIGURATION
 ===================================== */
 
-let player;
+let player = null;
 let platforms = [];
 let traps = [];
-let exitDoor;
-let particles = [];
+let exitDoor = null;
 
 let gameRunning = false;
 let animationId = null;
-
 let cameraX = 0;
+let worldWidth = 2600;
 
 const keys = {
   left: false,
-  right: false,
-  jump: false
+  right: false
 };
 
 let jumpPressed = false;
@@ -308,6 +345,7 @@ let jumpPressed = false;
 function getDifficulty(level) {
   if (level % 50 === 0) return "BOSS";
   if (level % 10 === 0) return "HARD CHALLENGE";
+
   return "NORMAL";
 }
 
@@ -318,26 +356,24 @@ function getDifficulty(level) {
 function createLevel(level) {
   platforms = [];
   traps = [];
-  particles = [];
-
-  const difficulty = getDifficulty(level);
 
   const groundY = 465;
-  const worldWidth = 2600 + level * 12;
+  const width = 2600 + level * 12;
 
   platforms.push({
     x: 0,
     y: groundY,
-    w: worldWidth,
+    w: width,
     h: 100,
     type: "ground"
   });
+
+  const difficulty = getDifficulty(level);
 
   const obstacleCount = 7 + Math.floor(level / 4);
 
   for (let i = 0; i < obstacleCount; i++) {
     const x = 300 + i * 230 + Math.random() * 50;
-
     const type = Math.floor(Math.random() * 4);
 
     if (type === 0) {
@@ -378,9 +414,10 @@ function createLevel(level) {
     }
   }
 
-  if (level % 10 === 0) {
+  // Boss obstacle only on boss levels
+  if (difficulty === "BOSS") {
     traps.push({
-      x: worldWidth - 450,
+      x: width - 450,
       y: groundY - 90,
       w: 80,
       h: 90,
@@ -391,35 +428,39 @@ function createLevel(level) {
 
   if (level % 5 === 0) {
     traps.push({
-      x: worldWidth - 750,
+      x: width - 750,
       y: groundY - 35,
       w: 65,
       h: 35,
       type: "moving",
       active: true,
-      startX: worldWidth - 750,
+      startX: width - 750,
       direction: 1
     });
   }
 
   exitDoor = {
-    x: worldWidth - 140,
+    x: width - 140,
     y: groundY - 95,
     w: 55,
     h: 95
   };
 
-  return worldWidth;
+  return width;
 }
 
 /* =====================================
    START GAME
 ===================================== */
 
-let worldWidth = 2600;
-
 function startGame(level) {
-  if (level > unlockedLevel || level > TOTAL_LEVELS) return;
+  if (
+    level < 1 ||
+    level > unlockedLevel ||
+    level > TOTAL_LEVELS
+  ) {
+    return;
+  }
 
   currentLevel = level;
   deaths = 0;
@@ -469,6 +510,7 @@ function startGame(level) {
   if (introAnimation) {
     introLevel.textContent = "LEVEL " + level;
     introMode.textContent = difficulty;
+
     introAnimation.classList.remove("hidden");
 
     setTimeout(() => {
@@ -476,11 +518,12 @@ function startGame(level) {
     }, 2500);
   }
 
-  startMusic();
+  if (animationId) {
+    cancelAnimationFrame(animationId);
+  }
+
   gameRunning = true;
-
-  if (animationId) cancelAnimationFrame(animationId);
-
+  startMusic();
   gameLoop();
 }
 
@@ -492,35 +535,29 @@ function drawBackground() {
   const gradient = ctx.createLinearGradient(0, 0, 0, H);
 
   gradient.addColorStop(0, "#090713");
-  gradient.addColorStop(.6, "#1b080d");
+  gradient.addColorStop(0.6, "#1b080d");
   gradient.addColorStop(1, "#080505");
 
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, W, H);
 
-  // Moon
+  // Red moon
   ctx.fillStyle = "#a52c36";
   ctx.shadowColor = "#a00022";
   ctx.shadowBlur = 35;
 
   ctx.beginPath();
-  ctx.arc(760 - cameraX * .08, 105, 45, 0, Math.PI * 2);
+  ctx.arc(760 - cameraX * 0.08, 105, 45, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.shadowBlur = 0;
 
   // Distant buildings
   for (let i = 0; i < 12; i++) {
-    const x = i * 140 - (cameraX * .25 % 140);
+    const x = i * 140 - (cameraX * 0.25 % 140);
 
     ctx.fillStyle = "#100b13";
-
-    ctx.fillRect(
-      x,
-      250 + (i % 3) * 30,
-      75,
-      220
-    );
+    ctx.fillRect(x, 250 + (i % 3) * 30, 75, 220);
 
     ctx.fillStyle = "#6d171c";
 
@@ -549,16 +586,16 @@ function drawWorld() {
   ctx.save();
   ctx.translate(-cameraX, 0);
 
-  // Platforms
   platforms.forEach(p => {
-    ctx.fillStyle = p.type === "ground" ? "#211414" : "#594044";
+    ctx.fillStyle =
+      p.type === "ground" ? "#211414" : "#594044";
+
     ctx.fillRect(p.x, p.y, p.w, p.h);
 
     ctx.fillStyle = "#a12b31";
     ctx.fillRect(p.x, p.y, p.w, 4);
   });
 
-  // Traps
   traps.forEach(t => {
     if (!t.active) return;
 
@@ -587,7 +624,9 @@ function drawWorld() {
     }
 
     if (t.type === "moving" || t.type === "boss") {
-      ctx.fillStyle = t.type === "boss" ? "#bd101b" : "#7c171c";
+      ctx.fillStyle =
+        t.type === "boss" ? "#bd101b" : "#7c171c";
+
       ctx.fillRect(t.x, t.y, t.w, t.h);
 
       ctx.fillStyle = "#fff";
@@ -596,7 +635,7 @@ function drawWorld() {
     }
   });
 
-  // Exit
+  // Exit door
   ctx.fillStyle = "#3d0b0b";
   ctx.fillRect(exitDoor.x, exitDoor.y, exitDoor.w, exitDoor.h);
 
@@ -608,7 +647,6 @@ function drawWorld() {
   ctx.font = "bold 15px Arial";
   ctx.fillText("EXIT", exitDoor.x + 7, exitDoor.y + 55);
 
-  // Player
   drawPlayer();
 
   ctx.restore();
@@ -643,7 +681,7 @@ function drawPlayer() {
 function updateGame() {
   if (!player || !player.alive) return;
 
-  const gravity = .55;
+  const gravity = 0.55;
 
   player.vx = 0;
 
@@ -659,10 +697,10 @@ function updateGame() {
 
   player.x += player.vx;
 
-  if (player.x < 0) player.x = 0;
-  if (player.x > worldWidth - player.w) {
-    player.x = worldWidth - player.w;
-  }
+  player.x = Math.max(
+    0,
+    Math.min(worldWidth - player.w, player.x)
+  );
 
   player.vy += gravity;
   player.y += player.vy;
@@ -685,7 +723,6 @@ function updateGame() {
     }
   });
 
-  // Moving traps
   traps.forEach(t => {
     if (t.type === "moving" && t.active) {
       t.x += t.direction * 2;
@@ -713,12 +750,11 @@ function updateGame() {
     }
   });
 
-  // Fall
   if (player.y > H + 100) {
     die();
+    return;
   }
 
-  // Exit
   const exitHit =
     player.x + player.w > exitDoor.x &&
     player.x < exitDoor.x + exitDoor.w &&
@@ -727,11 +763,12 @@ function updateGame() {
 
   if (exitHit) {
     winLevel();
+    return;
   }
 
   cameraX = Math.max(
     0,
-    Math.min(worldWidth - W, player.x - W * .35)
+    Math.min(worldWidth - W, player.x - W * 0.35)
   );
 }
 
@@ -743,6 +780,9 @@ function gameLoop() {
   if (!gameRunning) return;
 
   updateGame();
+
+  if (!gameRunning) return;
+
   drawWorld();
 
   animationId = requestAnimationFrame(gameLoop);
@@ -753,7 +793,7 @@ function gameLoop() {
 ===================================== */
 
 function die() {
-  if (!gameRunning || !player.alive) return;
+  if (!gameRunning || !player || !player.alive) return;
 
   player.alive = false;
   gameRunning = false;
@@ -789,8 +829,6 @@ function winLevel() {
       unlockedLevel,
       currentLevel + 1
     );
-  } else {
-    unlockedLevel = TOTAL_LEVELS;
   }
 
   saveProgress();
@@ -822,33 +860,41 @@ function winLevel() {
    MESSAGE BUTTONS
 ===================================== */
 
-retryBtn.addEventListener("click", () => {
-  startGame(currentLevel);
-});
+if (retryBtn) {
+  retryBtn.addEventListener("click", () => {
+    startGame(currentLevel);
+  });
+}
 
-nextBtn.addEventListener("click", () => {
-  if (currentLevel < TOTAL_LEVELS) {
-    startGame(currentLevel + 1);
-  }
-});
+if (nextBtn) {
+  nextBtn.addEventListener("click", () => {
+    if (currentLevel < TOTAL_LEVELS) {
+      startGame(currentLevel + 1);
+    }
+  });
+}
 
-messageMenuBtn.addEventListener("click", () => {
-  stopMusic();
-  gameMessage.classList.add("hidden");
+if (messageMenuBtn) {
+  messageMenuBtn.addEventListener("click", () => {
+    const page = Math.ceil(
+      currentLevel / LEVELS_PER_PAGE
+    );
 
-  const page = Math.ceil(currentLevel / LEVELS_PER_PAGE);
+    openWorldMap(page);
+  });
+}
 
-  openWorldMap(page);
-});
+if (homeBtn) {
+  homeBtn.addEventListener("click", () => {
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+    }
 
-homeBtn.addEventListener("click", () => {
-  gameRunning = false;
-
-  if (animationId) cancelAnimationFrame(animationId);
-
-  stopMusic();
-  openWorldMap(Math.ceil(currentLevel / LEVELS_PER_PAGE));
-});
+    openWorldMap(
+      Math.ceil(currentLevel / LEVELS_PER_PAGE)
+    );
+  });
+}
 
 /* =====================================
    MOBILE CONTROLS
@@ -859,12 +905,14 @@ function holdButton(button, key) {
 
   button.addEventListener("pointerdown", e => {
     e.preventDefault();
+
     keys[key] = true;
     button.classList.add("pressed");
   });
 
   const release = e => {
     e.preventDefault();
+
     keys[key] = false;
     button.classList.remove("pressed");
   };
@@ -880,6 +928,7 @@ holdButton(rightBtn, "right");
 if (jumpBtn) {
   jumpBtn.addEventListener("pointerdown", e => {
     e.preventDefault();
+
     jumpPressed = true;
     jumpBtn.classList.add("pressed");
   });
@@ -894,7 +943,7 @@ if (jumpBtn) {
 }
 
 /* =====================================
-   KEYBOARD
+   KEYBOARD CONTROLS
 ===================================== */
 
 document.addEventListener("keydown", e => {
@@ -967,7 +1016,7 @@ function playTone(frequency, duration, volume) {
     );
 
     gain.gain.exponentialRampToValueAtTime(
-      .001,
+      0.001,
       audioContext.currentTime + duration
     );
 
@@ -975,7 +1024,9 @@ function playTone(frequency, duration, volume) {
     gain.connect(audioContext.destination);
 
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
+    oscillator.stop(
+      audioContext.currentTime + duration
+    );
   } catch (error) {
     console.log("Audio unavailable");
   }
@@ -986,12 +1037,19 @@ function startMusic() {
 
   if (!musicEnabled) return;
 
-  const notes = [110, 130, 98, 146, 110, 87, 123, 98];
+  const notes = [
+    110, 130, 98, 146, 110, 87, 123, 98
+  ];
 
   musicTimer = setInterval(() => {
     if (!gameRunning) return;
 
-    playTone(notes[musicStep % notes.length], .35, .035);
+    playTone(
+      notes[musicStep % notes.length],
+      0.35,
+      0.035
+    );
+
     musicStep++;
   }, 450);
 
@@ -1035,7 +1093,6 @@ if (musicBtn) {
 
 renderWorldMap();
 updateMusicButton();
-
 showMainMenu();
 
 console.log("MAY RE BAP loaded successfully.");
