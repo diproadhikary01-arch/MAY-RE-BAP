@@ -17,13 +17,33 @@
       <p class="subtitle">THINK YOU CAN SURVIVE?</p>
       <button id="playBtn" class="main-btn">PLAY GAME</button>
       <button id="levelBtn" class="secondary-btn">LEVEL SELECT</button>
-      <p class="version">OFFLINE EDITION · 1.1</p>
+      <p class="version">OFFLINE EDITION · 2.0</p>
     </div>
   </main>
 
+  <section id="modeMenu" class="screen menu-screen hidden">
+    <div class="menu-content">
+      <h1 class="game-title">SELECT MODE</h1>
+      <p class="subtitle">CHOOSE YOUR DIFFICULTY</p>
+      <button class="mode-btn normal" data-mode="normal">
+        NORMAL <small>FOR BEGINNERS</small>
+      </button>
+      <button class="mode-btn hard" data-mode="hard">
+        HARD <small>FOR EXPERIENCED PLAYERS</small>
+      </button>
+      <button class="mode-btn nightmare" data-mode="nightmare">
+        NIGHTMARE <small>THE ULTIMATE CHALLENGE</small>
+      </button>
+      <button id="modeBackBtn" class="secondary-btn">BACK</button>
+    </div>
+  </section>
+
   <section id="levelMenu" class="screen level-screen hidden">
     <header class="menu-header">
-      <h2>SELECT LEVEL</h2>
+      <div>
+        <h2 id="levelHeading">SELECT LEVEL</h2>
+        <span id="modeLabel">NORMAL MODE</span>
+      </div>
       <span id="progressText">1 / 50 UNLOCKED</span>
     </header>
     <div id="levelGrid" class="level-grid"></div>
@@ -55,11 +75,18 @@
         <p id="messageText">TRY AGAIN!</p>
         <button id="retryBtn" class="main-btn">RETRY</button>
         <button id="nextBtn" class="secondary-btn hidden">NEXT LEVEL</button>
+        <button id="messageMenuBtn" class="secondary-btn">MAIN MENU</button>
       </div>
     </div>
   </section>
 
-  <script src="levels.js"></script>
+  <div id="introAnimation" class="intro-animation hidden">
+    <div class="intro-logo">MAY RE BAP</div>
+    <div id="introLevel">LEVEL 1</div>
+    <div id="introMode">NORMAL MODE</div>
+    <div class="intro-start">GET READY!</div>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
