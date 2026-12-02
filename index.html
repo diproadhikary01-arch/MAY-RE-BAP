@@ -12,23 +12,15 @@
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- Cinematic Animation CSS -->
-  <link rel="stylesheet" href="cinematic-bg.css">
-
 </head>
 
 <body>
 
   <!-- MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
-
     <div class="menu-content">
-
       <div class="logo-mark">MRB</div>
-
       <h1 class="game-title">MAY RE BAP</h1>
-
       <p class="subtitle">THINK YOU CAN SURVIVE?</p>
 
       <button id="playBtn" class="main-btn">
@@ -36,17 +28,12 @@
       </button>
 
       <p class="version">OFFLINE EDITION · 3.0</p>
-
     </div>
-
   </main>
-
 
   <!-- WORLD MAP -->
   <section id="modeMenu" class="screen level-screen hidden">
-
     <header class="menu-header world-header">
-
       <div>
         <h2>MAY RE BAP</h2>
         <span>THE HAUNTED WORLD</span>
@@ -56,7 +43,6 @@
         <span id="progressText">1 / 125 UNLOCKED</span>
         <span id="pageText">25 STAGES</span>
       </div>
-
     </header>
 
     <div class="world-title">
@@ -65,7 +51,6 @@
     </div>
 
     <div class="world-map-container">
-
       <svg class="world-map-svg"
            viewBox="0 0 1000 560"
            preserveAspectRatio="none"
@@ -95,11 +80,9 @@
 
         <path class="map-road-inner"
           d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
-
       </svg>
 
       <div id="levelGrid" class="level-grid world-level-grid"></div>
-
     </div>
 
     <div class="world-footer">
@@ -110,16 +93,13 @@
     <button id="modeBackBtn" class="secondary-btn">
       BACK TO MENU
     </button>
-
   </section>
-
 
   <!-- STAGE LEVEL SELECT -->
   <section id="stageMenu"
            class="screen level-screen stage-screen hidden">
 
     <header class="menu-header">
-
       <button id="stageBackBtn" class="small-back">
         ◀ MAP
       </button>
@@ -130,7 +110,6 @@
       </div>
 
       <span id="stageProgress">0 / 5 CLEARED</span>
-
     </header>
 
     <div class="stage-intro">
@@ -143,39 +122,27 @@
     <p class="boss-note">
       ⚠ EVERY 5TH STAGE ENDS WITH A BOSS
     </p>
-
   </section>
-
 
   <!-- GAME SCREEN -->
   <section id="gameScreen" class="game-screen hidden">
-
     <header class="game-header">
-
-      <button id="homeBtn" class="hud-btn">
-        Ⅱ MAP
-      </button>
-
+      <button id="homeBtn" class="hud-btn">Ⅱ MAP</button>
       <span id="levelNumber">LEVEL 1</span>
-
       <span id="deathCount">DEATHS: 0</span>
 
       <button id="musicBtn" class="hud-btn music-btn">
         ♫ MUSIC ON
       </button>
-
     </header>
 
     <div class="game-container">
-
       <canvas id="gameCanvas"
               width="960"
               height="540"></canvas>
-
     </div>
 
     <div class="mobile-controls">
-
       <div class="movement-controls">
         <button id="leftBtn" class="control-btn">◀</button>
         <button id="rightBtn" class="control-btn">▶</button>
@@ -184,21 +151,15 @@
       <button id="jumpBtn" class="control-btn jump-button">
         JUMP
       </button>
-
     </div>
 
     <!-- GAME MESSAGE -->
     <div id="gameMessage" class="game-message hidden">
-
       <div class="message-card">
-
         <h2 id="messageTitle">YOU DIED!</h2>
-
         <p id="messageText">TRY AGAIN!</p>
 
-        <button id="retryBtn" class="main-btn">
-          RETRY
-        </button>
+        <button id="retryBtn" class="main-btn">RETRY</button>
 
         <button id="nextBtn" class="secondary-btn hidden">
           NEXT LEVEL
@@ -207,27 +168,17 @@
         <button id="messageMenuBtn" class="secondary-btn">
           STAGE MAP
         </button>
-
       </div>
-
     </div>
-
   </section>
-
 
   <!-- INTRO ANIMATION -->
   <div id="introAnimation" class="intro-animation hidden">
-
     <div class="intro-logo">MAY RE BAP</div>
-
     <div id="introLevel">LEVEL 1</div>
-
     <div id="introMode">THE HAUNTED WORLD</div>
-
     <div class="intro-start">GET READY!</div>
-
   </div>
-
 
   <!-- JAVASCRIPT -->
   <script src="levels.js"></script>
