@@ -33,26 +33,26 @@ const MODES = {
     speed:4.5,
     jump:-13.2,
     gravity:.62,
-    trapExtra:0
+    extra:0
   },
   hard: {
     label:"HARD",
     speed:4.9,
     jump:-13.5,
     gravity:.68,
-    trapExtra:1
+    extra:1
   },
   nightmare: {
     label:"NIGHTMARE",
     speed:5.2,
     jump:-13.8,
     gravity:.73,
-    trapExtra:2
+    extra:2
   }
 };
 
 /* =================================
-   ORIGINAL GAMING BACKGROUND MUSIC
+   ORIGINAL GAMING MUSIC
 ================================= */
 
 let audioContext = null;
@@ -71,30 +71,26 @@ function setupAudio() {
 
   masterVolume = audioContext.createGain();
   masterVolume.gain.value = musicEnabled ? 0.22 : 0;
-
   masterVolume.connect(audioContext.destination);
 }
 
-function playTone(frequency, duration, type, volume, when) {
+function playTone(frequency,duration,type,volume,when) {
   if(!audioContext || !masterVolume) return;
 
   const osc = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
   osc.type = type;
-  osc.frequency.setValueAtTime(frequency, when);
+  osc.frequency.setValueAtTime(frequency,when);
 
-  gain.gain.setValueAtTime(volume, when);
-  gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    when + duration
-  );
+  gain.gain.setValueAtTime(volume,when);
+  gain.gain.exponentialRampToValueAtTime(.001,when+duration);
 
   osc.connect(gain);
   gain.connect(masterVolume);
 
   osc.start(when);
-  osc.stop(when + duration);
+  osc.stop(when+duration);
 }
 
 function playKick(when) {
@@ -104,32 +100,30 @@ function playKick(when) {
   const gain = audioContext.createGain();
 
   osc.type = "sine";
-  osc.frequency.setValueAtTime(130, when);
-  osc.frequency.exponentialRampToValueAtTime(42, when + 0.16);
+  osc.frequency.setValueAtTime(130,when);
+  osc.frequency.exponentialRampToValueAtTime(42,when+.16);
 
-  gain.gain.setValueAtTime(0.65, when);
-  gain.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+  gain.gain.setValueAtTime(.65,when);
+  gain.gain.exponentialRampToValueAtTime(.001,when+.18);
 
   osc.connect(gain);
   gain.connect(masterVolume);
 
   osc.start(when);
-  osc.stop(when + 0.19);
+  osc.stop(when+.19);
 }
 
-function playNoise(when, duration, volume, frequency) {
+function playNoise(when,duration,volume,frequency) {
   if(!audioContext) return;
 
-  const bufferSize = audioContext.sampleRate * duration;
+  const size = audioContext.sampleRate*duration;
   const buffer = audioContext.createBuffer(
-    1,
-    bufferSize,
-    audioContext.sampleRate
+    1,size,audioContext.sampleRate
   );
 
   const data = buffer.getChannelData(0);
 
-  for(let i=0; i<bufferSize; i++) {
+  for(let i=0;i<size;i++) {
     data[i] = Math.random()*2-1;
   }
 
@@ -138,58 +132,46 @@ function playNoise(when, duration, volume, frequency) {
   const gain = audioContext.createGain();
 
   source.buffer = buffer;
-
   filter.type = "highpass";
   filter.frequency.value = frequency;
 
-  gain.gain.setValueAtTime(volume, when);
-  gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    when + duration
-  );
+  gain.gain.setValueAtTime(volume,when);
+  gain.gain.exponentialRampToValueAtTime(.001,when+duration);
 
   source.connect(filter);
   filter.connect(gain);
   gain.connect(masterVolume);
 
   source.start(when);
-  source.stop(when + duration);
+  source.stop(when+duration);
 }
 
 function musicBeat() {
   if(!audioContext || !musicEnabled) return;
 
   const now = audioContext.currentTime;
-  const step = musicStep % 16;
+  const step = musicStep%16;
 
-  // Deep electronic kick
-  if(step % 4 === 0) {
-    playKick(now);
-  }
+  if(step%4===0) playKick(now);
 
-  // Snare
-  if(step === 4 || step === 12) {
-    playNoise(now, 0.16, 0.19, 900);
-  }
+  if(step===4 || step===12)
+    playNoise(now,.16,.19,900);
 
-  // Hi-hat
-  if(step % 2 === 0) {
-    playNoise(now, 0.045, 0.045, 6500);
-  }
+  if(step%2===0)
+    playNoise(now,.045,.045,6500);
 
-  // Original dark synth melody
   const notes = [
-    110, 0, 164.81, 0,
-    146.83, 0, 196, 0,
-    110, 0, 164.81, 0,
-    130.81, 0, 174.61, 0
+    110,0,164.81,0,
+    146.83,0,196,0,
+    110,0,164.81,0,
+    130.81,0,174.61,0
   ];
 
   const note = notes[step];
 
-  if(note > 0) {
-    playTone(note, 0.22, "triangle", 0.10, now);
-    playTone(note/2, 0.30, "sawtooth", 0.045, now);
+  if(note>0) {
+    playTone(note,.22,"triangle",.10,now);
+    playTone(note/2,.30,"sawtooth",.045,now);
   }
 
   musicStep++;
@@ -199,7 +181,6 @@ function startMusic() {
   if(!musicEnabled) return;
 
   setupAudio();
-
   if(!audioContext) return;
 
   audioContext.resume();
@@ -209,7 +190,7 @@ function startMusic() {
   musicStep = 0;
   musicBeat();
 
-  musicTimer = setInterval(musicBeat, 250);
+  musicTimer = setInterval(musicBeat,250);
 }
 
 function stopMusic() {
@@ -221,21 +202,21 @@ function stopMusic() {
 
 function toggleMusic() {
   musicEnabled = !musicEnabled;
-
   setupAudio();
 
   if(masterVolume) {
     masterVolume.gain.setTargetAtTime(
-      musicEnabled ? 0.22 : 0,
+      musicEnabled ? .22 : 0,
       audioContext.currentTime,
-      0.08
+      .08
     );
   }
 
   $("musicBtn").textContent =
     musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
 
-  if(musicEnabled && state !== "menu" && state !== "modes" && state !== "levels") {
+  if(musicEnabled && state!=="menu" &&
+     state!=="modes" && state!=="levels") {
     startMusic();
   } else if(!musicEnabled) {
     stopMusic();
@@ -243,7 +224,6 @@ function toggleMusic() {
 }
 
 $("musicBtn").onclick = toggleMusic;
-
 $("musicBtn").textContent = "♫ MUSIC ON";
 
 /* =================================
@@ -275,7 +255,7 @@ function openLevels(mode) {
 
   unlockedLevel = getProgress(selectedMode);
 
-  $("modeLabel").textContent = MODES[selectedMode].label + " MODE";
+  $("modeLabel").textContent = MODES[selectedMode].label+" MODE";
   $("levelHeading").textContent = "SELECT LEVEL";
 
   makeLevels();
@@ -290,18 +270,17 @@ function makeLevels() {
 
   unlockedLevel = getProgress(selectedMode);
 
-  for(let i=1; i<=TOTAL_LEVELS; i++) {
+  for(let i=1;i<=TOTAL_LEVELS;i++) {
     const button = document.createElement("button");
 
     button.className = "level-button";
     button.textContent = i;
-    button.disabled = i > unlockedLevel;
+    button.disabled = i>unlockedLevel;
 
     if(!button.disabled) button.classList.add("unlocked");
-    if(i === unlockedLevel) button.classList.add("current");
+    if(i===unlockedLevel) button.classList.add("current");
 
     button.onclick = () => startGame(i);
-
     grid.appendChild(button);
   }
 
@@ -310,145 +289,171 @@ function makeLevels() {
 }
 
 /* =================================
-   LEVEL GENERATION
+   50 DIFFERENT LEVEL DESIGNS
 ================================= */
 
-function createLevel(n, mode) {
-  const config = MODES[mode];
+function createLevel(n,mode) {
   const ground = 470;
-  const pattern = (n-1)%10;
-  const difficulty = Math.floor((n-1)/10)+1;
-  const platforms = [];
-  const traps = [];
 
-  function spike(x,width=44,hidden=false) {
+  // Each level has its own layout.
+  // s = normal spikes, h = hidden spikes
+  // m = moving spikes, b = falling blocks
+  // p = platforms
+
+  const L = [
+    {s:[[280,45]],p:[[160,390,100],[430,350,100]]},
+    {s:[[220,45],[590,50]],h:[[430,45]],p:[[310,390,110]]},
+    {s:[[350,60],[700,45]],p:[[170,380,100],[480,340,100]]},
+    {s:[[180,45],[480,45],[740,45]],p:[[300,390,120],[570,370,100]]},
+    {s:[[300,50]],h:[[560,45]],p:[[180,370,100],[410,340,100],[680,390,100]]},
+    {s:[[230,45],[650,55]],m:[[450,48]],p:[[330,380,110]]},
+    {s:[[400,60],[700,45]],b:[[550,390,450]],p:[[180,380,100],[610,350,100]]},
+    {s:[[200,45],[500,50]],h:[[700,45]],p:[[330,360,130],[590,390,90]]},
+    {s:[[360,45]],p:[[180,360,100],[430,400,100],[650,345,100]]},
+    {s:[[230,48],[430,48]],h:[[680,48]],p:[[330,370,100]]},
+
+    {s:[[250,45],[600,45]],m:[[430,50]],p:[[150,380,100],[350,340,100],[650,380,100]]},
+    {s:[[180,45],[420,45],[700,45]],b:[[500,390,380]],p:[[280,370,110]]},
+    {s:[[300,55],[720,45]],h:[[500,45]],m:[[600,48]],p:[[170,390,100],[400,350,100]]},
+    {s:[[220,45],[480,55],[750,45]],p:[[330,360,100],[570,390,100]]},
+    {s:[[350,45],[650,55]],b:[[420,390,350],[700,390,650]],p:[[180,370,100],[520,340,100]]},
+    {s:[[200,45],[400,45],[680,50]],m:[[520,48]],h:[[780,45]],p:[[290,380,100],[570,350,100]]},
+    {s:[[300,50],[560,50],[760,45]],b:[[460,390,400]],p:[[170,360,100],[620,380,100]]},
+    {s:[[220,45],[500,45]],h:[[350,45],[700,45]],p:[[270,370,100],[570,340,100]]},
+    {s:[[180,45],[380,45],[600,45],[780,45]],m:[[480,48]],p:[[280,380,100],[650,350,100]]},
+    {s:[[300,55],[700,55]],b:[[520,390,450]],h:[[450,45]],p:[[170,380,100],[580,350,100]]},
+
+    {s:[[200,50],[420,50],[680,50]],h:[[550,45]],p:[[300,370,100],[570,340,100]]},
+    {s:[[280,45],[500,55],[740,45]],m:[[400,48],[650,48]],p:[[170,390,100],[550,370,100]]},
+    {s:[[180,45],[350,45],[570,45],[760,45]],b:[[650,390,450]],p:[[260,360,100],[480,330,100]]},
+    {s:[[250,55],[650,55]],h:[[420,45],[750,45]],p:[[160,380,100],[350,350,100],[570,380,100]]},
+    {s:[[350,45],[650,55]],m:[[550,48]],b:[[350,390,300]],p:[[280,360,100],[610,340,100]]},
+    {s:[[200,45],[400,50],[680,50]],h:[[220,45]],m:[[620,48]],p:[[290,350,100],[570,380,100]]},
+    {s:[[180,45],[380,45],[600,50],[780,45]],b:[[500,390,420]],p:[[270,360,100],[570,330,100]]},
+    {s:[[280,55],[520,55],[760,55]],h:[[400,45],[650,45]],m:[[480,48]],p:[[170,390,100],[350,350,100]]},
+    {s:[[200,45],[400,50],[620,45],[780,45]],b:[[550,390,450]],p:[[300,370,100],[650,340,100]]},
+    {s:[[280,55],[480,55],[700,55]],h:[[580,45]],m:[[380,48],[650,48]],p:[[160,380,100],[420,340,100],[650,380,90]]},
+
+    {s:[[180,50],[350,50],[550,50],[760,50]],h:[[650,45]],p:[[260,360,100],[470,330,100]]},
+    {s:[[250,50],[500,50],[730,50]],m:[[400,48],[650,48]],b:[[580,390,450]],p:[[160,380,100],[550,350,100]]},
+    {s:[[200,45],[420,55],[650,50],[780,45]],h:[[320,45],[570,45]],p:[[280,370,100],[600,340,100]]},
+    {s:[[300,55],[520,55],[740,55]],b:[[400,390,350],[700,390,600]],m:[[600,48]],p:[[170,370,100],[500,330,100]]},
+    {s:[[180,50],[380,50],[580,50],[780,50]],m:[[300,48],[700,48]],h:[[480,45]],p:[[270,350,100],[550,370,100]]},
+    {s:[[250,55],[450,55],[680,55]],b:[[350,390,300]],h:[[600,45],[780,45]],p:[[160,380,100],[490,340,100]]},
+    {s:[[200,45],[400,45],[600,45],[780,45]],m:[[350,48],[650,48]],b:[[500,390,420]],p:[[280,360,100],[570,330,100]]},
+    {s:[[280,55],[520,55],[760,55]],h:[[400,45],[650,45]],b:[[600,390,500]],p:[[170,370,100],[470,340,100]]},
+    {s:[[180,50],[350,50],[550,50],[750,50]],m:[[450,48]],h:[[620,45]],p:[[260,350,100],[500,370,100]]},
+    {s:[[220,55],[430,55],[650,55],[790,45]],b:[[350,390,300],[650,390,550]],m:[[550,48]],p:[[280,360,100],[570,330,100]]},
+
+    {s:[[180,55],[360,55],[550,55],[740,55]],h:[[450,45],[650,45]],m:[[300,48]],p:[[260,350,100],[520,330,100]]},
+    {s:[[250,55],[480,55],[700,55]],b:[[380,390,330],[680,390,600]],m:[[550,48]],p:[[160,370,100],[500,340,100]]},
+    {s:[[180,50],[380,50],[580,50],[780,50]],h:[[280,45],[680,45]],m:[[450,48],[700,48]],p:[[280,350,100],[550,330,100]]},
+    {s:[[220,55],[430,55],[650,55],[790,45]],b:[[350,390,300],[600,390,500]],h:[[520,45]],p:[[280,360,100],[570,330,100]]},
+    {s:[[180,55],[350,55],[530,55],[710,55]],m:[[430,48],[680,48]],h:[[600,45]],p:[[260,350,100],[500,330,100]]},
+    {s:[[250,55],[470,55],[690,55]],b:[[350,390,300],[650,390,550]],h:[[400,45],[750,45]],m:[[550,48]],p:[[170,370,100],[500,340,100]]},
+    {s:[[180,55],[380,55],[580,55],[780,55]],m:[[300,48],[500,48],[700,48]],h:[[450,45]],p:[[270,350,100],[550,330,100]]},
+    {s:[[220,55],[420,55],[620,55],[790,45]],b:[[350,390,300],[600,390,500]],h:[[300,45],[700,45]],p:[[280,360,100],[570,330,100]]},
+    {s:[[180,55],[360,55],[540,55],[720,55]],m:[[280,48],[480,48],[680,48]],h:[[420,45],[760,45]],p:[[260,350,100],[520,330,100]]},
+    {s:[[200,55],[380,55],[560,55],[740,55]],b:[[300,390,250],[500,390,450],[700,390,650]],h:[[450,45],[650,45]],m:[[350,48],[600,48]],p:[[270,350,100],[550,330,100]]}
+  ];
+
+  const layout = L[n-1];
+  const traps = [];
+  const platforms = [];
+
+  function addSpike(item,hidden=false) {
     traps.push({
       type:hidden ? "hiddenSpike" : "spike",
-      x,
+      x:item[0],
       y:ground-28,
-      width,
+      width:item[1],
       height:28,
       active:!hidden
     });
   }
 
-  function platform(x,y,width=110) {
-    platforms.push({
-      x,y,width,height:16
+  (layout.s || []).forEach(item => addSpike(item));
+  (layout.h || []).forEach(item => addSpike(item,true));
+
+  (layout.m || []).forEach(item => {
+    traps.push({
+      type:"movingSpike",
+      x:item[0],
+      y:ground-28,
+      width:item[1],
+      height:28,
+      active:true,
+      range:75,
+      speed:1.2+Math.floor((n-1)/10)*.25
     });
-  }
+  });
 
-  switch(pattern) {
-    case 0:
-      spike(300+difficulty*15);
-      platform(170,390);
-      platform(470,350);
-      break;
-
-    case 1:
-      spike(220);
-      spike(570,48,true);
-      platform(350,390,130);
-      break;
-
-    case 2:
-      spike(390,55);
-      platform(180,390);
-      platform(330,340);
-      platform(560,390);
-      break;
-
-    case 3:
-      spike(260,50,true);
-      spike(650,55);
-      platform(390,370,140);
-      break;
-
-    case 4:
-      spike(180);
-      spike(420);
-      platform(260,380);
-      platform(540,350);
-      break;
-
-    case 5:
-      spike(330,55);
-      spike(720,45,true);
-      platform(180,370);
-      platform(500,390);
-      break;
-
-    case 6:
-      spike(250,45,true);
-      platform(160,390);
-      platform(330,350);
-      platform(510,310);
-      break;
-
-    case 7:
-      spike(200);
-      spike(500,60,true);
-      platform(330,390,160);
-      platform(650,370);
-      break;
-
-    case 8:
-      spike(360);
-      platform(180,360);
-      platform(430,400);
-      platform(650,345);
-      break;
-
-    case 9:
-      spike(230,48,true);
-      spike(430,48);
-      spike(680,48,true);
-      platform(330,370);
-      break;
-  }
-
-  const extra = difficulty + config.trapExtra;
-
-  if(extra >= 3 && n%3===0)
-    spike(760-(n%4)*20,40,n%2===0);
-
-  if(extra >= 4 && n%2===0)
-    platform(700,400-(n%3)*22,75);
-
-  if(extra >= 5 && n%4===0) {
+  (layout.b || []).forEach(item => {
     traps.push({
       type:"fallingBlock",
-      x:480,
-      y:90,
+      x:item[0],
+      y:80,
       width:48,
       height:48,
       active:true,
-      triggerX:390
+      triggerX:item[2]
     });
+  });
+
+  (layout.p || []).forEach(item => {
+    platforms.push({
+      x:item[0],
+      y:item[1],
+      width:item[2],
+      height:16
+    });
+  });
+
+  // Hard mode extra traps
+  if(mode==="hard") {
+    addSpike([820,42],n%2===0);
+    if(n%3===0) {
+      traps.push({
+        type:"movingSpike",
+        x:700,y:ground-28,
+        width:48,height:28,
+        active:true,range:90,speed:1.8
+      });
+    }
   }
 
-  if(extra >= 6 && n%2===1) {
+  // Nightmare mode extra traps
+  if(mode==="nightmare") {
+    addSpike([820,42],n%2===0);
+
     traps.push({
       type:"movingSpike",
-      x:480,
-      y:ground-28,
-      width:48,
-      height:28,
-      active:true,
-      range:100,
-      speed:1.2+extra*.15
+      x:760,y:ground-28,
+      width:48,height:28,
+      active:true,range:100,speed:2.2
     });
+
+    if(n%2===0) {
+      traps.push({
+        type:"fallingBlock",
+        x:620,y:80,
+        width:48,height:48,
+        active:true,triggerX:500
+      });
+    }
   }
 
-  if(mode==="nightmare" && n%3===0) {
-    spike(540,45,true);
-  }
+  const themes = [
+    "TRAP TRAINING",
+    "MOVING DEATH",
+    "HIDDEN DANGER",
+    "FALLING BLOCKS",
+    "SPIKE MAZE"
+  ];
 
   return {
     id:n,
-    theme:["RUSTY RUINS","SPIKE HALL","FAKE FLOOR","MOVING MAZE","LAST CHANCE"][
-      Math.floor((n-1)/10)
-    ],
+    theme:themes[Math.floor((n-1)/10)],
     ground,
     playerStart:{x:45,y:ground-42},
     exit:{x:890,y:ground-92,width:38,height:92},
@@ -461,10 +466,8 @@ function createLevel(n, mode) {
    MENU BUTTONS
 ================================= */
 
-// Main Menu: PLAY GAME only
 $("playBtn").onclick = openModes;
 
-// Hidden old button is not used anymore
 if($("levelBtn")) {
   $("levelBtn").onclick = openModes;
 }
@@ -475,7 +478,7 @@ $("modeBackBtn").onclick = () => {
 };
 
 document.querySelectorAll(".mode-btn").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     openLevels(button.dataset.mode);
   });
 });
@@ -499,7 +502,7 @@ $("messageMenuBtn").onclick = goHome;
 $("retryBtn").onclick = () => startGame(currentLevel);
 
 $("nextBtn").onclick = () => {
-  if(currentLevel < TOTAL_LEVELS) {
+  if(currentLevel<TOTAL_LEVELS) {
     startGame(currentLevel+1);
   } else {
     openLevels(selectedMode);
@@ -567,7 +570,7 @@ function startGame(n) {
   if(musicEnabled) startMusic();
 
   setTimeout(() => {
-    if(state === "intro") {
+    if(state==="intro") {
       intro.classList.add("hidden");
       state = "playing";
     }
@@ -586,7 +589,7 @@ function bind(id,key) {
     input[key] = true;
     button.classList.add("pressed");
 
-    if(key === "jump") jump();
+    if(key==="jump") jump();
   };
 
   const up = event => {
@@ -642,10 +645,10 @@ document.addEventListener("keyup",event => {
 ================================= */
 
 function hit(a,b) {
-  return a.x < b.x+b.width &&
-    a.x+a.w > b.x &&
-    a.y < b.y+b.height &&
-    a.y+a.h > b.y;
+  return a.x<b.x+b.width &&
+    a.x+a.w>b.x &&
+    a.y<b.y+b.height &&
+    a.y+a.h>b.y;
 }
 
 /* =================================
@@ -656,7 +659,6 @@ function die() {
   if(state!=="playing") return;
 
   state = "dead";
-
   deaths++;
 
   input.left = false;
@@ -678,7 +680,7 @@ function win() {
   input.left = false;
   input.right = false;
 
-  if(currentLevel < TOTAL_LEVELS) {
+  if(currentLevel<TOTAL_LEVELS) {
     const newUnlock = Math.max(
       getProgress(selectedMode),
       currentLevel+1
@@ -730,11 +732,7 @@ function update() {
 
   const oldBottom = player.y+player.h;
 
-  player.vy = Math.min(
-    16,
-    player.vy+config.gravity
-  );
-
+  player.vy = Math.min(16,player.vy+config.gravity);
   player.y += player.vy;
   player.grounded = false;
 
@@ -863,7 +861,7 @@ function draw() {
   ctx.arc(d.x+d.width-9,d.y+53,3,0,Math.PI*2);
   ctx.fill();
 
-  // Animated player
+  // Player
   if(player) {
     const bob = state==="playing" && player.grounded
       ? Math.sin(frame*.2)*1.5
@@ -894,6 +892,7 @@ function draw() {
   // Level title
   ctx.fillStyle = "#fff";
   ctx.font = "bold 18px Arial";
+
   ctx.fillText(
     `MAY RE BAP · ${currentData.theme} · ${MODES[selectedMode].label}`,
     18,30
