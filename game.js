@@ -4,7 +4,7 @@
    HORROR PLATFORMER - VERSION 3.2
    25 STAGES / 125 LEVELS
    SHADOW STALKER REMOVED
-   MOBILE FRIENDLY HORROR MUSIC
+   MP3 BACKGROUND MUSIC
 ===================================== */
 
 (() => {
@@ -86,13 +86,16 @@ const gravity = 0.62;
 
 
 /* ==============================
-   MUSIC VARIABLES
+   MP3 MUSIC VARIABLES
 ============================== */
 
 let musicOn = false;
-let audio = null;
-let musicNodes = [];
-let musicMaster = null;
+
+const funnyMusic = new Audio("funny.mp3");
+
+funnyMusic.loop = true;
+funnyMusic.volume = 0.65;
+funnyMusic.preload = "auto";
 
 
 /* ==============================
@@ -870,154 +873,32 @@ function gameLoop(now) {
 
 
 /* ==============================
-   HORROR BACKGROUND MUSIC
-   MOBILE FRIENDLY SYNTH
+   FUNNY MP3 BACKGROUND MUSIC
 ============================== */
 
 async function startMusic() {
   try {
-    const AudioContextClass =
-      window.AudioContext ||
-      window.webkitAudioContext;
-
-    if (!AudioContextClass) {
-      console.log("Audio not supported");
-      return;
-    }
-
-    if (!audio) {
-      audio = new AudioContextClass();
-    }
-
-    // Resume audio after the button is pressed
-    if (audio.state !== "running") {
-      await audio.resume();
-    }
-
-    // Do not create duplicate music
-    if (musicNodes.length > 0) {
-      musicOn = true;
-      $("musicBtn").textContent = "♫ MUSIC ON";
-      return;
-    }
-
-    const master = audio.createGain();
-
-    master.gain.setValueAtTime(
-      0.0001,
-      audio.currentTime
-    );
-
-    master.gain.linearRampToValueAtTime(
-      0.12,
-      audio.currentTime + 1.5
-    );
-
-    const filter = audio.createBiquadFilter();
-
-    filter.type = "lowpass";
-    filter.frequency.value = 1000;
-    filter.Q.value = 1;
-
-    filter.connect(master);
-    master.connect(audio.destination);
-
-    musicMaster = master;
-
-    // Clearer horror sound layers
-    const notes = [
-      { frequency: 110, volume: 0.40, type: "sine" },
-      { frequency: 146.83, volume: 0.22, type: "triangle" },
-      { frequency: 220, volume: 0.13, type: "sine" },
-      { frequency: 293.66, volume: 0.08, type: "triangle" }
-    ];
-
-    notes.forEach(note => {
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-
-      oscillator.type = note.type;
-      oscillator.frequency.value = note.frequency;
-
-      gain.gain.value = note.volume;
-
-      oscillator.connect(gain);
-      gain.connect(filter);
-
-      oscillator.start();
-
-      musicNodes.push(oscillator);
-      musicNodes.push(gain);
-    });
-
-    // Slow atmospheric movement
-    const lfo = audio.createOscillator();
-    const lfoGain = audio.createGain();
-
-    lfo.frequency.value = 0.18;
-    lfoGain.gain.value = 180;
-
-    lfo.connect(lfoGain);
-    lfoGain.connect(filter.frequency);
-
-    lfo.start();
-
-    musicNodes.push(lfo);
-    musicNodes.push(lfoGain);
-    musicNodes.push(filter);
-    musicNodes.push(master);
+    // Play the uploaded MP3 file
+    await funnyMusic.play();
 
     musicOn = true;
     $("musicBtn").textContent = "♫ MUSIC ON";
 
   } catch (error) {
-    console.error("Music error:", error);
+    console.error("MP3 playback error:", error);
 
     musicOn = false;
-    $("musicBtn").textContent = "♫ MUSIC OFF";
+    $("musicBtn").textContent = "♫ TAP TO PLAY";
   }
 }
 
 
 function stopMusic() {
-  if (musicMaster && audio) {
-    try {
-      musicMaster.gain.cancelScheduledValues(
-        audio.currentTime
-      );
+  funnyMusic.pause();
+  funnyMusic.currentTime = 0;
 
-      musicMaster.gain.setTargetAtTime(
-        0,
-        audio.currentTime,
-        0.08
-      );
-    } catch (error) {
-      console.log("Music fade error:", error);
-    }
-  }
-
-  const oldNodes = [...musicNodes];
-
-  musicNodes = [];
-  musicMaster = null;
   musicOn = false;
-
   $("musicBtn").textContent = "♫ MUSIC OFF";
-
-  // Stop sound after a short fade
-  setTimeout(() => {
-    oldNodes.forEach(node => {
-      try {
-        if (typeof node.stop === "function") {
-          node.stop();
-        }
-
-        node.disconnect();
-      } catch (error) {
-        // Node already stopped
-      }
-    });
-  }, 400);
 }
 
 
