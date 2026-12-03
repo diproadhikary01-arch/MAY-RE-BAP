@@ -274,7 +274,7 @@ button {
   margin-top: 5px;
 }
 
-/* WORLD MAP - FIXED BACKGROUND */
+/* WORLD MAP */
 
 .world-map-container {
   position: relative;
@@ -322,29 +322,23 @@ button {
   stroke-linecap: round;
 }
 
-/* STAGE DOORS - ONLY THIS AREA SCROLLS */
+/* WORLD MAP DOORS - SCROLLABLE AREA */
 
 .level-grid {
   position: absolute;
   inset: 12px;
-
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: none;
   grid-auto-rows: 100px;
   gap: 12px 7px;
-
   align-content: start;
-
   overflow-y: auto;
   overflow-x: hidden;
-
   padding: 5px 3px 15px;
-
   touch-action: pan-y;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-
   scrollbar-width: thin;
   scrollbar-color: #8d4055 transparent;
 }
@@ -461,7 +455,7 @@ button {
 .stage-level-grid {
   width: min(850px, 100%);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin: 25px auto;
 }
@@ -699,7 +693,7 @@ button {
   }
 }
 
-/* UPDATE NOTICE - VERSION 3.1 */
+/* UPDATE NOTICE */
 
 .update-notice {
   position: fixed;
@@ -905,4 +899,64 @@ button {
   }
 
   .jump-button { width: 88px; }
+}
+
+/* =================================
+   LEVEL SELECT - FIXED SCREEN
+   NO VERTICAL SCROLL
+================================= */
+
+#stageMenu {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+#stageMenu .menu-header {
+  flex-shrink: 0;
+}
+
+#stageMenu .stage-intro {
+  flex-shrink: 0;
+  padding: 20px 0 10px;
+}
+
+#stageMenu .stage-level-grid {
+  flex-shrink: 0;
+  overflow: hidden !important;
+  margin: 12px auto;
+}
+
+#stageMenu .stage-level-btn {
+  min-height: clamp(80px, 18vh, 155px);
+}
+
+#stageMenu .boss-note {
+  flex-shrink: 0;
+  margin: 5px;
+}
+
+/* MOBILE LEVEL SELECT FIX */
+
+@media (max-width: 650px) {
+  #stageMenu {
+    padding: 9px 2vw;
+  }
+
+  #stageMenu .stage-intro {
+    padding: 16px 0 8px;
+  }
+
+  #stageMenu .stage-level-grid {
+    gap: 6px;
+    margin: 10px auto;
+  }
+
+  #stageMenu .stage-level-btn {
+    min-height: clamp(75px, 16vh, 115px);
+  }
 }
