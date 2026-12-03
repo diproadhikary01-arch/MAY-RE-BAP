@@ -419,8 +419,6 @@ function win() {
 function moveTraps(dt) {
   for (const trap of world.traps) {
 
-    // MOVING SPIKE
-
     if (trap.type === "movingSpike") {
       trap.x += trap.speed * trap.direction * dt;
 
@@ -435,9 +433,6 @@ function moveTraps(dt) {
       }
     }
 
-
-    // FALLING BLOCK
-
     if (
       trap.type === "fallingBlock" &&
       player.x > trap.triggerX
@@ -449,9 +444,6 @@ function moveTraps(dt) {
 
       trap.y += trap.vy * dt;
     }
-
-
-    // BOSS MOVEMENT
 
     if (trap.type === "boss") {
       trap.x =
@@ -489,18 +481,12 @@ function update(dt) {
 
   player.x += player.vx * dt;
 
-
-  // JUMP
-
   if (jumpQueued && player.onGround) {
     player.vy = -12.5;
     player.onGround = false;
   }
 
   jumpQueued = false;
-
-
-  // GRAVITY
 
   player.vy = Math.min(
     14,
@@ -512,9 +498,6 @@ function update(dt) {
   player.y += player.vy * dt;
   player.onGround = false;
 
-
-  // GROUND COLLISION
-
   if (
     player.vy >= 0 &&
     player.y + player.h >= world.ground &&
@@ -524,9 +507,6 @@ function update(dt) {
     player.vy = 0;
     player.onGround = true;
   }
-
-
-  // PLATFORM COLLISION
 
   for (const platform of world.platforms) {
     if (
@@ -542,13 +522,7 @@ function update(dt) {
     }
   }
 
-
-  // UPDATE TRAPS
-
   moveTraps(dt);
-
-
-  // TRAP COLLISION
 
   for (const trap of world.traps) {
 
@@ -584,9 +558,6 @@ function update(dt) {
     }
   }
 
-
-  // WORLD BOUNDARIES
-
   player.x = Math.max(
     0,
     Math.min(
@@ -595,24 +566,15 @@ function update(dt) {
     )
   );
 
-
-  // FALLING OUT OF WORLD
-
   if (player.y > canvas.height + 100) {
     die();
     return;
   }
 
-
-  // EXIT DOOR
-
   if (player.x + player.w > world.exit.x) {
     win();
     return;
   }
-
-
-  // CAMERA
 
   cameraX = Math.max(
     0,
@@ -729,9 +691,6 @@ function drawTraps() {
         ? "#a20e2b"
         : "#d33b4c";
 
-
-    // SPIKES
-
     if (
       trap.type === "spike" ||
       trap.type === "hiddenSpike" ||
@@ -758,9 +717,6 @@ function drawTraps() {
       ctx.fill();
     }
 
-
-    // BOSS
-
     else if (trap.type === "boss") {
       ctx.fillRect(
         x,
@@ -785,9 +741,6 @@ function drawTraps() {
         10
       );
     }
-
-
-    // FALLING BLOCK
 
     else {
       ctx.fillRect(
@@ -936,8 +889,6 @@ function startMusic() {
       audio.resume();
     }
 
-    // Avoid duplicate music
-
     if (musicNodes.length > 0) return;
 
     const master = audio.createGain();
@@ -1028,7 +979,6 @@ $("playBtn").addEventListener(
   showWorld
 );
 
-
 $("modeBackBtn").addEventListener(
   "click",
   () => {
@@ -1036,12 +986,10 @@ $("modeBackBtn").addEventListener(
   }
 );
 
-
 $("stageBackBtn").addEventListener(
   "click",
   showWorld
 );
-
 
 $("homeBtn").addEventListener(
   "click",
@@ -1051,14 +999,12 @@ $("homeBtn").addEventListener(
   }
 );
 
-
 $("retryBtn").addEventListener(
   "click",
   () => {
     startGame(currentLevel);
   }
 );
-
 
 $("nextBtn").addEventListener(
   "click",
@@ -1069,7 +1015,6 @@ $("nextBtn").addEventListener(
   }
 );
 
-
 $("messageMenuBtn").addEventListener(
   "click",
   () => {
@@ -1077,7 +1022,6 @@ $("messageMenuBtn").addEventListener(
     openStage(currentStage);
   }
 );
-
 
 $("musicBtn").addEventListener(
   "click",
@@ -1116,10 +1060,8 @@ function bindHold(id, key) {
   });
 }
 
-
 bindHold("leftBtn", "left");
 bindHold("rightBtn", "right");
-
 
 $("jumpBtn").addEventListener(
   "pointerdown",
@@ -1158,7 +1100,6 @@ window.addEventListener(
   }
 );
 
-
 window.addEventListener(
   "keyup",
   event => {
@@ -1179,11 +1120,47 @@ window.addEventListener(
 
 
 /* ==============================
+   UPDATE NOTICE - VERSION 3.1
+============================== */
+
+const UPDATE_VERSION = "3.1";
+const UPDATE_SAVE_KEY = "mrb_seen_update_version";
+
+function showUpdateNotice() {
+  const notice = $("updateNotice");
+
+  if (!notice) return;
+
+  const seenVersion =
+    localStorage.getItem(UPDATE_SAVE_KEY);
+
+  if (seenVersion !== UPDATE_VERSION) {
+    notice.classList.remove("hidden");
+  }
+}
+
+const updateGotIt = $("updateGotIt");
+
+if (updateGotIt) {
+  updateGotIt.addEventListener("click", () => {
+    localStorage.setItem(
+      UPDATE_SAVE_KEY,
+      UPDATE_VERSION
+    );
+
+    $("updateNotice").classList.add("hidden");
+  });
+}
+
+
+/* ==============================
    GAME INITIALIZATION
 ============================== */
 
 renderWorld();
 
 showScreen("main");
+
+showUpdateNotice();
 
 })();
