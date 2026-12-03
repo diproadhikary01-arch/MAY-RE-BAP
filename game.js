@@ -4,7 +4,7 @@
    HORROR PLATFORMER - VERSION 3.2
    25 STAGES / 125 LEVELS
    SHADOW STALKER REMOVED
-   HORROR MUSIC IMPROVED
+   MOBILE FRIENDLY HORROR MUSIC
 ===================================== */
 
 (() => {
@@ -871,28 +871,30 @@ function gameLoop(now) {
 
 /* ==============================
    HORROR BACKGROUND MUSIC
-   SYNTHESIZED AMBIENCE
+   MOBILE FRIENDLY SYNTH
 ============================== */
 
-function startMusic() {
+async function startMusic() {
   try {
-    const AudioContext =
+    const AudioContextClass =
       window.AudioContext ||
       window.webkitAudioContext;
 
-    if (!AudioContext) {
+    if (!AudioContextClass) {
       console.log("Audio not supported");
       return;
     }
 
     if (!audio) {
-      audio = new AudioContext();
+      audio = new AudioContextClass();
     }
 
-    if (audio.state === "suspended") {
-      audio.resume();
+    // Resume audio after the button is pressed
+    if (audio.state !== "running") {
+      await audio.resume();
     }
 
+    // Do not create duplicate music
     if (musicNodes.length > 0) {
       musicOn = true;
       $("musicBtn").textContent = "♫ MUSIC ON";
@@ -900,34 +902,44 @@ function startMusic() {
     }
 
     const master = audio.createGain();
-    master.gain.value = 0.045;
+
+    master.gain.setValueAtTime(
+      0.0001,
+      audio.currentTime
+    );
+
+    master.gain.linearRampToValueAtTime(
+      0.12,
+      audio.currentTime + 1.5
+    );
 
     const filter = audio.createBiquadFilter();
+
     filter.type = "lowpass";
-    filter.frequency.value = 280;
-    filter.Q.value = 2;
+    filter.frequency.value = 1000;
+    filter.Q.value = 1;
 
     filter.connect(master);
     master.connect(audio.destination);
 
     musicMaster = master;
 
-    // Deep horror drone
-    const notes = [55, 55.5, 82.41, 110];
+    // Clearer horror sound layers
+    const notes = [
+      { frequency: 110, volume: 0.40, type: "sine" },
+      { frequency: 146.83, volume: 0.22, type: "triangle" },
+      { frequency: 220, volume: 0.13, type: "sine" },
+      { frequency: 293.66, volume: 0.08, type: "triangle" }
+    ];
 
-    notes.forEach((frequency, index) => {
+    notes.forEach(note => {
       const oscillator = audio.createOscillator();
       const gain = audio.createGain();
 
-      oscillator.type =
-        index === 2 ? "triangle" : "sine";
+      oscillator.type = note.type;
+      oscillator.frequency.value = note.frequency;
 
-      oscillator.frequency.value = frequency;
-
-      gain.gain.value =
-        index === 0 ? 0.55 :
-        index === 1 ? 0.18 :
-        index === 2 ? 0.12 : 0.08;
+      gain.gain.value = note.volume;
 
       oscillator.connect(gain);
       gain.connect(filter);
@@ -938,12 +950,12 @@ function startMusic() {
       musicNodes.push(gain);
     });
 
-    // Slow atmospheric pulse
+    // Slow atmospheric movement
     const lfo = audio.createOscillator();
     const lfoGain = audio.createGain();
 
-    lfo.frequency.value = 0.12;
-    lfoGain.gain.value = 12;
+    lfo.frequency.value = 0.18;
+    lfoGain.gain.value = 180;
 
     lfo.connect(lfoGain);
     lfoGain.connect(filter.frequency);
@@ -959,38 +971,61 @@ function startMusic() {
     $("musicBtn").textContent = "♫ MUSIC ON";
 
   } catch (error) {
-    console.log("Music error:", error);
+    console.error("Music error:", error);
+
     musicOn = false;
+    $("musicBtn").textContent = "♫ MUSIC OFF";
   }
 }
 
 
 function stopMusic() {
-  musicNodes.forEach(node => {
+  if (musicMaster && audio) {
     try {
-      if (node.stop) {
-        node.stop();
-      }
+      musicMaster.gain.cancelScheduledValues(
+        audio.currentTime
+      );
 
-      node.disconnect();
+      musicMaster.gain.setTargetAtTime(
+        0,
+        audio.currentTime,
+        0.08
+      );
     } catch (error) {
-      // Already stopped
+      console.log("Music fade error:", error);
     }
-  });
+  }
+
+  const oldNodes = [...musicNodes];
 
   musicNodes = [];
   musicMaster = null;
   musicOn = false;
 
   $("musicBtn").textContent = "♫ MUSIC OFF";
+
+  // Stop sound after a short fade
+  setTimeout(() => {
+    oldNodes.forEach(node => {
+      try {
+        if (typeof node.stop === "function") {
+          node.stop();
+        }
+
+        node.disconnect();
+      } catch (error) {
+        // Node already stopped
+      }
+    });
+  }, 400);
 }
 
 
-function toggleMusic() {
+async function toggleMusic() {
   if (musicOn) {
     stopMusic();
   } else {
-    startMusic();
+    await startMusic();
   }
 }
 
