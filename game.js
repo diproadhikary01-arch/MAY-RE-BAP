@@ -1,6 +1,7 @@
+
 /* =====================================
    MAY RE BAP
-   HORROR PLATFORMER - VERSION 3.0
+   HORROR PLATFORMER - VERSION 3.1
    25 STAGES / 125 LEVELS
 ===================================== */
 
@@ -76,9 +77,6 @@ let keys = {
 
 let jumpQueued = false;
 
-let musicOn = true;
-let audio = null;
-
 let lastTime = 0;
 let introToken = 0;
 
@@ -86,17 +84,25 @@ const gravity = 0.62;
 
 
 /* ==============================
+   MUSIC VARIABLES
+============================== */
+
+let musicOn = false;
+let audio = null;
+let musicNodes = [];
+let musicMaster = null;
+
+
+/* ==============================
    SCREEN MANAGEMENT
 ============================== */
 
 function showScreen(name) {
-
   Object.values(screens).forEach(screen => {
     screen.classList.add("hidden");
   });
 
   screens[name].classList.remove("hidden");
-
 }
 
 
@@ -105,14 +111,11 @@ function showScreen(name) {
 ============================== */
 
 function stageFor(level) {
-
   return Math.ceil(level / LEVELS_PER_STAGE);
-
 }
 
 
 function saveProgress() {
-
   unlocked = Math.max(
     unlocked,
     Math.min(TOTAL_LEVELS, currentLevel + 1)
@@ -122,7 +125,6 @@ function saveProgress() {
     SAVE_KEY,
     String(unlocked)
   );
-
 }
 
 
@@ -131,7 +133,6 @@ function saveProgress() {
 ============================== */
 
 function renderWorld() {
-
   $("progressText").textContent =
     `${unlocked} / ${TOTAL_LEVELS} UNLOCKED`;
 
@@ -139,22 +140,15 @@ function renderWorld() {
     `${TOTAL_STAGES} STAGES`;
 
   const grid = $("levelGrid");
-
   grid.innerHTML = "";
 
   for (let stage = 1; stage <= TOTAL_STAGES; stage++) {
-
     const firstLevel =
       (stage - 1) * LEVELS_PER_STAGE + 1;
 
-    const isUnlocked =
-      firstLevel <= unlocked;
-
-    const isCompleted =
-      unlocked > firstLevel + 4;
-
-    const isBossStage =
-      stage % 5 === 0;
+    const isUnlocked = firstLevel <= unlocked;
+    const isCompleted = unlocked > firstLevel + 4;
+    const isBossStage = stage % 5 === 0;
 
     const button = document.createElement("button");
 
@@ -165,7 +159,6 @@ function renderWorld() {
       (isBossStage ? "boss-door" : "");
 
     button.innerHTML = `
-
       <span class="door-icon">
         ${isBossStage ? "♛" : "▣"}
       </span>
@@ -183,21 +176,16 @@ function renderWorld() {
               : "LOCKED"
         }
       </small>
-
     `;
 
     button.disabled = !isUnlocked;
 
     button.addEventListener("click", () => {
-
       openStage(stage);
-
     });
 
     grid.appendChild(button);
-
   }
-
 }
 
 
@@ -206,7 +194,6 @@ function renderWorld() {
 ============================== */
 
 function openStage(stage) {
-
   currentStage = stage;
 
   $("stageHeading").textContent =
@@ -227,15 +214,12 @@ function openStage(stage) {
     `${cleared} / 5 CLEARED`;
 
   const grid = $("stageLevelGrid");
-
   grid.innerHTML = "";
 
   for (let i = 1; i <= LEVELS_PER_STAGE; i++) {
-
     const levelId = firstLevel + i - 1;
 
     const isUnlocked = levelId <= unlocked;
-
     const isCompleted = levelId < unlocked;
 
     const isBoss =
@@ -250,7 +234,6 @@ function openStage(stage) {
       (isBoss ? "boss-door" : "");
 
     button.innerHTML = `
-
       <span>
         ${isBoss ? "♛" : String(i).padStart(2, "0")}
       </span>
@@ -268,32 +251,24 @@ function openStage(stage) {
               : "LOCKED"
         }
       </small>
-
     `;
 
     button.disabled = !isUnlocked;
 
     button.addEventListener("click", () => {
-
       startGame(levelId);
-
     });
 
     grid.appendChild(button);
-
   }
 
   showScreen("stage");
-
 }
 
 
 function showWorld() {
-
   renderWorld();
-
   showScreen("world");
-
 }
 
 
@@ -302,58 +277,48 @@ function showWorld() {
 ============================== */
 
 function startGame(id) {
-
   if (id < 1 || id > TOTAL_LEVELS) return;
-
   if (id > unlocked) return;
 
   if (!levels[id - 1]) {
-
     console.error("Level data missing:", id);
-
     return;
-
   }
 
-  currentLevel = id;
+  running = false;
 
+  currentLevel = id;
   currentStage = stageFor(id);
 
   deaths = 0;
-
   cameraX = 0;
 
   world = JSON.parse(
     JSON.stringify(levels[id - 1])
   );
 
+  world.traps = world.traps || [];
+  world.platforms = world.platforms || [];
+
   player = {
-
     x: world.playerStart.x,
-
     y: world.playerStart.y,
-
     vx: 0,
     vy: 0,
-
     w: 30,
     h: 42,
-
     onGround: false
-
   };
 
   keys.left = false;
   keys.right = false;
-
   jumpQueued = false;
 
   $("levelNumber").textContent =
     `STAGE ${currentStage} · LEVEL ${world.inStage}` +
     (world.isBoss ? " · BOSS" : "");
 
-  $("deathCount").textContent =
-    "DEATHS: 0";
+  $("deathCount").textContent = "DEATHS: 0";
 
   $("gameMessage").classList.add("hidden");
 
@@ -366,25 +331,19 @@ function startGame(id) {
   $("introLevel").textContent =
     `STAGE ${currentStage} · LEVEL ${world.inStage}`;
 
-  $("introMode").textContent =
-    world.theme;
+  $("introMode").textContent = world.theme;
 
   $("introAnimation").classList.remove("hidden");
 
   setTimeout(() => {
-
     if (token === introToken) {
-
       $("introAnimation").classList.add("hidden");
-
     }
-
   }, 900);
 
   lastTime = performance.now();
 
   requestAnimationFrame(gameLoop);
-
 }
 
 
@@ -393,31 +352,25 @@ function startGame(id) {
 ============================== */
 
 function die() {
-
   if (!running) return;
 
   running = false;
-
   deaths++;
 
   $("deathCount").textContent =
     `DEATHS: ${deaths}`;
 
-  $("messageTitle").textContent =
-    "YOU DIED!";
+  $("messageTitle").textContent = "YOU DIED!";
 
   $("messageText").textContent =
     "THE TRAPS WON. TRY AGAIN.";
 
   $("retryBtn").classList.remove("hidden");
-
   $("nextBtn").classList.add("hidden");
 
-  $("messageMenuBtn").textContent =
-    "STAGE MAP";
+  $("messageMenuBtn").textContent = "STAGE MAP";
 
   $("gameMessage").classList.remove("hidden");
-
 }
 
 
@@ -426,20 +379,16 @@ function die() {
 ============================== */
 
 function win() {
-
   if (!running) return;
 
   running = false;
 
   saveProgress();
 
-  const stageComplete =
-    world.inStage === 5;
+  const stageComplete = world.inStage === 5;
 
   $("messageTitle").textContent =
-    world.isBoss
-      ? "BOSS DEFEATED!"
-      : "LEVEL CLEARED!";
+    world.isBoss ? "BOSS DEFEATED!" : "LEVEL CLEARED!";
 
   $("messageText").textContent =
     stageComplete
@@ -449,23 +398,17 @@ function win() {
   $("retryBtn").classList.add("hidden");
 
   if (currentLevel < TOTAL_LEVELS) {
-
     $("nextBtn").classList.remove("hidden");
-
   } else {
-
     $("nextBtn").classList.add("hidden");
 
     $("messageText").textContent =
       "YOU COMPLETED ALL 125 LEVELS!";
-
   }
 
-  $("messageMenuBtn").textContent =
-    "STAGE MAP";
+  $("messageMenuBtn").textContent = "STAGE MAP";
 
   $("gameMessage").classList.remove("hidden");
-
 }
 
 
@@ -474,25 +417,22 @@ function win() {
 ============================== */
 
 function moveTraps(dt) {
-
   for (const trap of world.traps) {
 
     // MOVING SPIKE
 
     if (trap.type === "movingSpike") {
+      trap.x += trap.speed * trap.direction * dt;
 
-      trap.x +=
-        trap.speed * trap.direction * dt;
+      const distance = trap.x - trap.originX;
 
-      if (
-        Math.abs(trap.x - trap.originX) >
-        trap.range
-      ) {
+      if (Math.abs(distance) >= trap.range) {
+        trap.x =
+          trap.originX +
+          Math.sign(distance) * trap.range;
 
         trap.direction *= -1;
-
       }
-
     }
 
 
@@ -502,29 +442,23 @@ function moveTraps(dt) {
       trap.type === "fallingBlock" &&
       player.x > trap.triggerX
     ) {
-
       trap.vy = Math.min(
         9,
         (trap.vy || 0) + 0.25 * dt
       );
 
       trap.y += trap.vy * dt;
-
     }
 
 
     // BOSS MOVEMENT
 
     if (trap.type === "boss") {
-
       trap.x =
         trap.originX +
         Math.sin(performance.now() / 450) * 70;
-
     }
-
   }
-
 }
 
 
@@ -533,16 +467,12 @@ function moveTraps(dt) {
 ============================== */
 
 function rectHit(a, b) {
-
   return (
-
     a.x < b.x + b.width &&
     a.x + a.w > b.x &&
     a.y < b.y + b.height &&
     a.y + a.h > b.y
-
   );
-
 }
 
 
@@ -551,10 +481,7 @@ function rectHit(a, b) {
 ============================== */
 
 function update(dt) {
-
   const speed = 4.2;
-
-  // MOVEMENT
 
   player.vx =
     (keys.right ? speed : 0) -
@@ -566,11 +493,8 @@ function update(dt) {
   // JUMP
 
   if (jumpQueued && player.onGround) {
-
     player.vy = -12.5;
-
     player.onGround = false;
-
   }
 
   jumpQueued = false;
@@ -586,54 +510,36 @@ function update(dt) {
   const oldY = player.y;
 
   player.y += player.vy * dt;
-
   player.onGround = false;
 
 
   // GROUND COLLISION
 
   if (
+    player.vy >= 0 &&
     player.y + player.h >= world.ground &&
     oldY + player.h <= world.ground + 20
   ) {
-
-    player.y =
-      world.ground - player.h;
-
+    player.y = world.ground - player.h;
     player.vy = 0;
-
     player.onGround = true;
-
   }
 
 
   // PLATFORM COLLISION
 
   for (const platform of world.platforms) {
-
     if (
-
       player.vy >= 0 &&
-
       player.x + player.w > platform.x &&
-
       player.x < platform.x + platform.width &&
-
       oldY + player.h <= platform.y + 8 &&
-
       player.y + player.h >= platform.y
-
     ) {
-
-      player.y =
-        platform.y - player.h;
-
+      player.y = platform.y - player.h;
       player.vy = 0;
-
       player.onGround = true;
-
     }
-
   }
 
 
@@ -646,47 +552,36 @@ function update(dt) {
 
   for (const trap of world.traps) {
 
-    // HIDDEN SPIKE REVEAL
-
     if (
       trap.type === "hiddenSpike" &&
       Math.abs(player.x - trap.x) < 65
     ) {
-
       trap.revealed = true;
-
     }
 
+    const dangerousTypes = [
+      "spike",
+      "hiddenSpike",
+      "movingSpike",
+      "fallingBlock",
+      "boss"
+    ];
 
-    // CHECK COLLISION
+    if (!dangerousTypes.includes(trap.type)) {
+      continue;
+    }
 
     if (
-
-      trap.type === "spike" ||
-      trap.type === "hiddenSpike" ||
-      trap.type === "movingSpike" ||
-      trap.type === "fallingBlock" ||
-      trap.type === "boss"
-
+      trap.type === "hiddenSpike" &&
+      !trap.revealed
     ) {
-
-      if (
-        trap.type !== "hiddenSpike" ||
-        trap.revealed
-      ) {
-
-        if (rectHit(player, trap)) {
-
-          die();
-
-          return;
-
-        }
-
-      }
-
+      continue;
     }
 
+    if (rectHit(player, trap)) {
+      die();
+      return;
+    }
   }
 
 
@@ -704,25 +599,16 @@ function update(dt) {
   // FALLING OUT OF WORLD
 
   if (player.y > canvas.height + 100) {
-
     die();
-
     return;
-
   }
 
 
   // EXIT DOOR
 
-  if (
-    player.x + player.w >
-    world.exit.x
-  ) {
-
+  if (player.x + player.w > world.exit.x) {
     win();
-
     return;
-
   }
 
 
@@ -735,7 +621,6 @@ function update(dt) {
       player.x - canvas.width * 0.35
     )
   );
-
 }
 
 
@@ -744,26 +629,19 @@ function update(dt) {
 ============================== */
 
 function drawBackground() {
-
   const gradient = ctx.createLinearGradient(
     0, 0, 0, 540
   );
 
   gradient.addColorStop(0, "#100d20");
-
   gradient.addColorStop(1, "#211019");
 
   ctx.fillStyle = gradient;
-
   ctx.fillRect(0, 0, 960, 540);
-
-
-  // DARK BUILDINGS
 
   ctx.fillStyle = "#241b2a";
 
   for (let i = 0; i < 14; i++) {
-
     const x =
       ((i * 113 - cameraX * 0.25) % 1100 + 1100) % 1100;
 
@@ -773,9 +651,7 @@ function drawBackground() {
       35,
       300
     );
-
   }
-
 }
 
 
@@ -784,7 +660,6 @@ function drawBackground() {
 ============================== */
 
 function drawGround() {
-
   ctx.fillStyle = "#080709";
 
   ctx.fillRect(
@@ -795,17 +670,12 @@ function drawGround() {
   );
 
   ctx.strokeStyle = "#6b303b";
-
   ctx.lineWidth = 4;
 
   ctx.beginPath();
-
   ctx.moveTo(0, world.ground);
-
   ctx.lineTo(960, world.ground);
-
   ctx.stroke();
-
 }
 
 
@@ -814,9 +684,7 @@ function drawGround() {
 ============================== */
 
 function drawPlatforms() {
-
   for (const platform of world.platforms) {
-
     const x = platform.x - cameraX;
 
     ctx.fillStyle = "#6c4a50";
@@ -836,9 +704,7 @@ function drawPlatforms() {
       platform.width,
       4
     );
-
   }
-
 }
 
 
@@ -847,16 +713,13 @@ function drawPlatforms() {
 ============================== */
 
 function drawTraps() {
-
   for (const trap of world.traps) {
 
     if (
       trap.type === "hiddenSpike" &&
       !trap.revealed
     ) {
-
       continue;
-
     }
 
     const x = trap.x - cameraX;
@@ -870,13 +733,10 @@ function drawTraps() {
     // SPIKES
 
     if (
-
       trap.type === "spike" ||
       trap.type === "hiddenSpike" ||
       trap.type === "movingSpike"
-
     ) {
-
       ctx.beginPath();
 
       ctx.moveTo(
@@ -895,24 +755,19 @@ function drawTraps() {
       );
 
       ctx.closePath();
-
       ctx.fill();
-
     }
 
 
     // BOSS
 
     else if (trap.type === "boss") {
-
       ctx.fillRect(
         x,
         trap.y,
         trap.width,
         trap.height
       );
-
-      // BOSS EYES
 
       ctx.fillStyle = "#f3d9d9";
 
@@ -929,25 +784,20 @@ function drawTraps() {
         10,
         10
       );
-
     }
 
 
     // FALLING BLOCK
 
     else {
-
       ctx.fillRect(
         x,
         trap.y,
         trap.width,
         trap.height
       );
-
     }
-
   }
-
 }
 
 
@@ -956,7 +806,6 @@ function drawTraps() {
 ============================== */
 
 function drawExit() {
-
   const x = world.exit.x - cameraX;
 
   ctx.fillStyle = "#f0d2a1";
@@ -976,7 +825,6 @@ function drawExit() {
     26,
     82
   );
-
 }
 
 
@@ -985,7 +833,6 @@ function drawExit() {
 ============================== */
 
 function drawPlayer() {
-
   const x = player.x - cameraX;
 
   ctx.fillStyle = "#f2eeee";
@@ -996,8 +843,6 @@ function drawPlayer() {
     player.w,
     player.h
   );
-
-  // EYES
 
   ctx.fillStyle = "#a31331";
 
@@ -1014,7 +859,6 @@ function drawPlayer() {
     6,
     6
   );
-
 }
 
 
@@ -1023,7 +867,6 @@ function drawPlayer() {
 ============================== */
 
 function draw() {
-
   ctx.clearRect(
     0,
     0,
@@ -1032,22 +875,13 @@ function draw() {
   );
 
   drawBackground();
-
   drawGround();
-
   drawPlatforms();
-
   drawTraps();
-
   drawExit();
-
   drawPlayer();
 
-
-  // LEVEL THEME
-
   ctx.fillStyle = "#ddd";
-
   ctx.font = "16px Arial";
 
   ctx.fillText(
@@ -1055,7 +889,6 @@ function draw() {
     20,
     28
   );
-
 }
 
 
@@ -1064,7 +897,6 @@ function draw() {
 ============================== */
 
 function gameLoop(now) {
-
   if (!running) return;
 
   const dt = Math.min(
@@ -1075,78 +907,115 @@ function gameLoop(now) {
   lastTime = now;
 
   update(dt);
-
   draw();
 
   if (running) {
-
     requestAnimationFrame(gameLoop);
-
   }
-
 }
 
 
 /* ==============================
-   MUSIC
+   HORROR BACKGROUND MUSIC
 ============================== */
 
-function beep() {
-
+function startMusic() {
   try {
+    const AudioContext =
+      window.AudioContext ||
+      window.webkitAudioContext;
 
-    audio = audio ||
-      new (
-        window.AudioContext ||
-        window.webkitAudioContext
-      )();
+    if (!AudioContext) {
+      console.log("Audio not supported");
+      return;
+    }
 
-    const oscillator =
-      audio.createOscillator();
+    audio = audio || new AudioContext();
 
-    const gain =
-      audio.createGain();
+    if (audio.state === "suspended") {
+      audio.resume();
+    }
 
-    oscillator.type = "sine";
+    // Avoid duplicate music
 
-    oscillator.frequency.value = 95;
+    if (musicNodes.length > 0) return;
 
-    gain.gain.value = 0.025;
+    const master = audio.createGain();
+    master.gain.value = 0.035;
 
-    oscillator.connect(gain);
+    const filter = audio.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 350;
 
-    gain.connect(audio.destination);
+    filter.connect(master);
+    master.connect(audio.destination);
 
-    oscillator.start();
+    musicMaster = master;
 
-    oscillator.stop(
-      audio.currentTime + 0.08
-    );
+    const notes = [55, 82.41, 110, 164.81];
+
+    notes.forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type =
+        index === 1 ? "triangle" : "sine";
+
+      oscillator.frequency.value = frequency;
+
+      gain.gain.value =
+        index === 0 ? 0.45 :
+        index === 1 ? 0.20 :
+        index === 2 ? 0.12 : 0.06;
+
+      oscillator.connect(gain);
+      gain.connect(filter);
+
+      oscillator.start();
+
+      musicNodes.push(oscillator);
+      musicNodes.push(gain);
+    });
+
+    musicNodes.push(filter);
+    musicNodes.push(master);
+
+    $("musicBtn").textContent = "♫ MUSIC ON";
 
   } catch (error) {
-
-    console.log("Audio unavailable");
-
+    console.log("Music error:", error);
   }
+}
 
+
+function stopMusic() {
+  musicNodes.forEach(node => {
+    try {
+      if (node.stop) {
+        node.stop();
+      }
+
+      node.disconnect();
+    } catch (error) {
+      // Already stopped
+    }
+  });
+
+  musicNodes = [];
+  musicMaster = null;
+
+  $("musicBtn").textContent = "♫ MUSIC OFF";
 }
 
 
 function toggleMusic() {
-
   musicOn = !musicOn;
 
-  $("musicBtn").textContent =
-    musicOn
-      ? "♫ MUSIC ON"
-      : "♫ MUSIC OFF";
-
   if (musicOn) {
-
-    beep();
-
+    startMusic();
+  } else {
+    stopMusic();
   }
-
 }
 
 
@@ -1163,9 +1032,7 @@ $("playBtn").addEventListener(
 $("modeBackBtn").addEventListener(
   "click",
   () => {
-
     showScreen("main");
-
   }
 );
 
@@ -1179,11 +1046,8 @@ $("stageBackBtn").addEventListener(
 $("homeBtn").addEventListener(
   "click",
   () => {
-
     running = false;
-
     showWorld();
-
   }
 );
 
@@ -1191,9 +1055,7 @@ $("homeBtn").addEventListener(
 $("retryBtn").addEventListener(
   "click",
   () => {
-
     startGame(currentLevel);
-
   }
 );
 
@@ -1201,13 +1063,9 @@ $("retryBtn").addEventListener(
 $("nextBtn").addEventListener(
   "click",
   () => {
-
     if (currentLevel < TOTAL_LEVELS) {
-
       startGame(currentLevel + 1);
-
     }
-
   }
 );
 
@@ -1215,11 +1073,8 @@ $("nextBtn").addEventListener(
 $("messageMenuBtn").addEventListener(
   "click",
   () => {
-
     running = false;
-
     openStage(currentStage);
-
   }
 );
 
@@ -1229,23 +1084,21 @@ $("musicBtn").addEventListener(
   toggleMusic
 );
 
+$("musicBtn").textContent = "♫ MUSIC OFF";
+
 
 /* ==============================
    MOBILE MOVEMENT
 ============================== */
 
 function bindHold(id, key) {
-
   const element = $(id);
 
   element.addEventListener(
     "pointerdown",
     event => {
-
       event.preventDefault();
-
       keys[key] = true;
-
     }
   );
 
@@ -1254,34 +1107,25 @@ function bindHold(id, key) {
     "pointerleave",
     "pointercancel"
   ].forEach(eventName => {
-
     element.addEventListener(
       eventName,
       () => {
-
         keys[key] = false;
-
       }
     );
-
   });
-
 }
 
 
 bindHold("leftBtn", "left");
-
 bindHold("rightBtn", "right");
 
 
 $("jumpBtn").addEventListener(
   "pointerdown",
   event => {
-
     event.preventDefault();
-
     jumpQueued = true;
-
   }
 );
 
@@ -1297,27 +1141,20 @@ window.addEventListener(
     if (
       ["ArrowLeft", "a", "A"].includes(event.key)
     ) {
-
       keys.left = true;
-
     }
 
     if (
       ["ArrowRight", "d", "D"].includes(event.key)
     ) {
-
       keys.right = true;
-
     }
 
     if (
       [" ", "ArrowUp", "w", "W"].includes(event.key)
     ) {
-
       jumpQueued = true;
-
     }
-
   }
 );
 
@@ -1329,19 +1166,14 @@ window.addEventListener(
     if (
       ["ArrowLeft", "a", "A"].includes(event.key)
     ) {
-
       keys.left = false;
-
     }
 
     if (
       ["ArrowRight", "d", "D"].includes(event.key)
     ) {
-
       keys.right = false;
-
     }
-
   }
 );
 
