@@ -23,7 +23,7 @@
         PLAY GAME
       </button>
 
-      <p class="version">OFFLINE EDITION · 3.0</p>
+      <p class="version">OFFLINE EDITION · 3.1</p>
     </div>
   </main>
 
@@ -31,7 +31,6 @@
   <section id="modeMenu" class="screen level-screen hidden">
 
     <header class="menu-header world-header">
-
       <div>
         <h2>MAY RE BAP</h2>
         <span>THE HAUNTED WORLD</span>
@@ -42,11 +41,9 @@
         <span id="pageText">25 STAGES</span>
       </div>
 
-      <!-- BACK BUTTON -->
       <button id="modeBackBtn" class="back-menu-btn">
         BACK
       </button>
-
     </header>
 
     <div class="world-title">
@@ -55,7 +52,6 @@
     </div>
 
     <div class="world-map-container">
-
       <svg class="world-map-svg"
            viewBox="0 0 1000 560"
            preserveAspectRatio="none"
@@ -85,18 +81,15 @@
 
         <path class="map-road-inner"
           d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
-
       </svg>
 
       <div id="levelGrid" class="level-grid world-level-grid"></div>
-
     </div>
 
     <div class="world-footer">
       <span>BRIGHT = UNLOCKED</span>
       <span>DARK = LOCKED</span>
     </div>
-
   </section>
 
   <!-- STAGE LEVEL SELECT -->
@@ -104,7 +97,6 @@
            class="screen level-screen stage-screen hidden">
 
     <header class="menu-header">
-
       <button id="stageBackBtn" class="small-back">
         ◀ MAP
       </button>
@@ -115,7 +107,6 @@
       </div>
 
       <span id="stageProgress">0 / 5 CLEARED</span>
-
     </header>
 
     <div class="stage-intro">
@@ -128,7 +119,6 @@
     <p class="boss-note">
       ⚠ EVERY 5TH STAGE ENDS WITH A BOSS
     </p>
-
   </section>
 
   <!-- GAME SCREEN -->
@@ -151,7 +141,6 @@
     </div>
 
     <div class="mobile-controls">
-
       <div class="movement-controls">
         <button id="leftBtn" class="control-btn">◀</button>
         <button id="rightBtn" class="control-btn">▶</button>
@@ -160,14 +149,11 @@
       <button id="jumpBtn" class="control-btn jump-button">
         JUMP
       </button>
-
     </div>
 
     <!-- GAME MESSAGE -->
     <div id="gameMessage" class="game-message hidden">
-
       <div class="message-card">
-
         <h2 id="messageTitle">YOU DIED!</h2>
         <p id="messageText">TRY AGAIN!</p>
 
@@ -180,11 +166,8 @@
         <button id="messageMenuBtn" class="secondary-btn">
           STAGE MAP
         </button>
-
       </div>
-
     </div>
-
   </section>
 
   <!-- INTRO ANIMATION -->
@@ -193,6 +176,31 @@
     <div id="introLevel">LEVEL 1</div>
     <div id="introMode">THE HAUNTED WORLD</div>
     <div class="intro-start">GET READY!</div>
+  </div>
+
+  <!-- UPDATE NOTICE -->
+  <div id="updateNotice" class="update-notice hidden">
+    <div class="update-card">
+
+      <div class="update-icon">↻</div>
+
+      <p class="update-label">NEW UPDATE AVAILABLE</p>
+      <h2>UPDATE 3.1</h2>
+      <p class="update-subtitle">WHAT'S NEW?</p>
+
+      <div class="update-list">
+        <div>♫ <span>Horror Background Music</span></div>
+        <div>⚙ <span>Improved Game Controls</span></div>
+        <div>✦ <span>Moving Spike Improvements</span></div>
+        <div>◆ <span>Better Gameplay Experience</span></div>
+      </div>
+
+      <button id="updateGotIt" class="main-btn">
+        GOT IT
+      </button>
+
+      <p class="update-footer">THANK YOU FOR PLAYING MAY RE BAP</p>
+    </div>
   </div>
 
   <!-- JAVASCRIPT -->
