@@ -1,7 +1,7 @@
 
 /* ==============================
    MAY RE BAP - HORROR DESIGN
-   VERSION 3.0
+   VERSION 3.1
 ============================== */
 
 * {
@@ -74,8 +74,6 @@ button {
   overflow: hidden;
 }
 
-/* Moving cinematic background */
-
 #mainMenu::before {
   content: "";
   position: absolute;
@@ -109,12 +107,8 @@ button {
     );
 
   background-size: 200% 200%;
-
-  animation:
-    premiumCinematic 12s ease-in-out infinite alternate;
+  animation: premiumCinematic 12s ease-in-out infinite alternate;
 }
-
-/* Moving red light */
 
 #mainMenu::after {
   content: "";
@@ -132,19 +126,13 @@ button {
     );
 
   background-size: 250% 100%;
-
-  animation:
-    premiumLight 7s linear infinite;
+  animation: premiumLight 7s linear infinite;
 }
-
-/* Menu content above animation */
 
 #mainMenu .menu-content {
   position: relative;
   z-index: 1;
 }
-
-/* Cinematic movement */
 
 @keyframes premiumCinematic {
   0% {
@@ -157,8 +145,6 @@ button {
     transform: scale(1.08);
   }
 }
-
-/* Light sweep */
 
 @keyframes premiumLight {
   0% {
@@ -278,6 +264,42 @@ button {
   flex-direction: column;
   text-align: right;
   gap: 7px;
+}
+
+/* ==============================
+   WORLD MAP HEADER & BACK BUTTON
+============================== */
+
+.world-header {
+  position: relative;
+  padding-right: 120px;
+}
+
+.back-menu-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  width: 100px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #321923, #170e18);
+  border: 1px solid #925064;
+  border-radius: 7px;
+
+  color: #f2dce4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.back-menu-btn:active {
+  background: #71364c;
 }
 
 /* ==============================
@@ -474,11 +496,6 @@ button {
   color: #987b83;
   font-size: 9px;
   letter-spacing: 2px;
-  padding: 10px;
-}
-
-#modeBackBtn {
-  margin: 3px auto 0;
   padding: 10px;
 }
 
@@ -837,6 +854,17 @@ button {
   .menu-header span {
     font-size: 8px;
   }
+
+  .world-header {
+    padding-right: 105px;
+  }
+
+  .back-menu-btn {
+    right: 5px;
+    width: 88px;
+    height: 36px;
+    font-size: 10px;
+  }
 }
 
 /* ==============================
@@ -861,5 +889,4 @@ button {
   .jump-button {
     width: 88px;
   }
-
 }
