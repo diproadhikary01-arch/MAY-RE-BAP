@@ -4,6 +4,7 @@
    25 STAGES / 125 LEVELS
    UNIQUE TROLL EVENT SYSTEM
    MP3 BACKGROUND MUSIC
+   FAKE EXIT REMOVED
 ===================================== */
 
 (() => {
@@ -175,9 +176,10 @@ function startGame(id){
  world.traps=world.traps||[];
  world.platforms=world.platforms||[];
 
+ // FAKE EXIT REMOVED
  world.trollEvent=world.trollEvent||{
   id:`MRB-TROLL-${id}`,
-  type:"fakeExit",
+  type:"none",
   triggerX:850,
   amount:120,
   duration:120
@@ -300,9 +302,9 @@ function triggerTroll(){
 
  switch(e.type){
 
+  // FAKE EXIT REMOVED
   case "fakeExit":
-   world.exit.x+=a;
-   sayTroll("HAHA! YOU THOUGHT YOU WON? 😂");
+  case "none":
    break;
 
   case "vanishExit":
@@ -482,9 +484,8 @@ function triggerTroll(){
    sayTroll("THE BOSS HAS ONE LAST TRICK! 👑");
    break;
 
+  // UNKNOWN EVENTS DO NOTHING
   default:
-   world.exit.x+=a;
-   sayTroll("NOT SO FAST!");
    break;
  }
 
