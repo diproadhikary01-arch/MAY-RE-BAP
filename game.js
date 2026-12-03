@@ -4,6 +4,7 @@
    HORROR PLATFORMER - VERSION 3.2
    25 STAGES / 125 LEVELS
    SHADOW STALKER REMOVED
+   HORROR MUSIC IMPROVED
 ===================================== */
 
 (() => {
@@ -870,6 +871,7 @@ function gameLoop(now) {
 
 /* ==============================
    HORROR BACKGROUND MUSIC
+   SYNTHESIZED AMBIENCE
 ============================== */
 
 function startMusic() {
@@ -883,41 +885,49 @@ function startMusic() {
       return;
     }
 
-    audio = audio || new AudioContext();
+    if (!audio) {
+      audio = new AudioContext();
+    }
 
     if (audio.state === "suspended") {
       audio.resume();
     }
 
-    if (musicNodes.length > 0) return;
+    if (musicNodes.length > 0) {
+      musicOn = true;
+      $("musicBtn").textContent = "♫ MUSIC ON";
+      return;
+    }
 
     const master = audio.createGain();
-    master.gain.value = 0.035;
+    master.gain.value = 0.045;
 
     const filter = audio.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = 350;
+    filter.frequency.value = 280;
+    filter.Q.value = 2;
 
     filter.connect(master);
     master.connect(audio.destination);
 
     musicMaster = master;
 
-    const notes = [55, 82.41, 110, 164.81];
+    // Deep horror drone
+    const notes = [55, 55.5, 82.41, 110];
 
     notes.forEach((frequency, index) => {
       const oscillator = audio.createOscillator();
       const gain = audio.createGain();
 
       oscillator.type =
-        index === 1 ? "triangle" : "sine";
+        index === 2 ? "triangle" : "sine";
 
       oscillator.frequency.value = frequency;
 
       gain.gain.value =
-        index === 0 ? 0.45 :
-        index === 1 ? 0.20 :
-        index === 2 ? 0.12 : 0.06;
+        index === 0 ? 0.55 :
+        index === 1 ? 0.18 :
+        index === 2 ? 0.12 : 0.08;
 
       oscillator.connect(gain);
       gain.connect(filter);
@@ -928,13 +938,29 @@ function startMusic() {
       musicNodes.push(gain);
     });
 
+    // Slow atmospheric pulse
+    const lfo = audio.createOscillator();
+    const lfoGain = audio.createGain();
+
+    lfo.frequency.value = 0.12;
+    lfoGain.gain.value = 12;
+
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+
+    lfo.start();
+
+    musicNodes.push(lfo);
+    musicNodes.push(lfoGain);
     musicNodes.push(filter);
     musicNodes.push(master);
 
+    musicOn = true;
     $("musicBtn").textContent = "♫ MUSIC ON";
 
   } catch (error) {
     console.log("Music error:", error);
+    musicOn = false;
   }
 }
 
@@ -954,18 +980,17 @@ function stopMusic() {
 
   musicNodes = [];
   musicMaster = null;
+  musicOn = false;
 
   $("musicBtn").textContent = "♫ MUSIC OFF";
 }
 
 
 function toggleMusic() {
-  musicOn = !musicOn;
-
   if (musicOn) {
-    startMusic();
-  } else {
     stopMusic();
+  } else {
+    startMusic();
   }
 }
 
