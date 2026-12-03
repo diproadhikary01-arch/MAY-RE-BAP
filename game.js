@@ -3,7 +3,7 @@
    MAY RE BAP
    HORROR PLATFORMER - VERSION 3.2
    25 STAGES / 125 LEVELS
-   NEW: SHADOW STALKER
+   SHADOW STALKER REMOVED
 ===================================== */
 
 (() => {
@@ -48,7 +48,10 @@ if (!Number.isFinite(unlocked) || unlocked < 1) {
   );
 }
 
-unlocked = Math.max(1, Math.min(TOTAL_LEVELS, unlocked));
+unlocked = Math.max(
+  1,
+  Math.min(TOTAL_LEVELS, unlocked)
+);
 
 localStorage.setItem(SAVE_KEY, String(unlocked));
 
@@ -65,6 +68,7 @@ let cameraX = 0;
 
 let player = null;
 let world = null;
+
 let running = false;
 
 let keys = {
@@ -78,164 +82,6 @@ let lastTime = 0;
 let introToken = 0;
 
 const gravity = 0.62;
-
-
-/* ==============================
-   SHADOW STALKER
-============================== */
-
-let shadow = null;
-let shadowWarning = 0;
-
-const SHADOW_START_DELAY = 180;
-const SHADOW_SPEED = 1.35;
-const SHADOW_START_DISTANCE = 280;
-const SHADOW_HIT_DISTANCE = 34;
-
-function createShadow() {
-  shadow = {
-    x: Math.max(0, player.x - SHADOW_START_DISTANCE),
-    y: world.ground - 68,
-    active: false,
-    timer: 0,
-    pulse: 0
-  };
-
-  shadowWarning = 0;
-}
-
-function updateShadow(dt) {
-  if (!shadow || !player || !running) return;
-
-  shadow.timer += dt;
-
-  if (shadow.timer < SHADOW_START_DELAY) return;
-
-  shadow.active = true;
-
-  // Shadow follows the player
-  const targetX = player.x - 12;
-  const distance = targetX - shadow.x;
-
-  if (Math.abs(distance) > 3) {
-    shadow.x += Math.sign(distance) * SHADOW_SPEED * dt;
-  }
-
-  // Keep shadow inside the world
-  shadow.x = Math.max(
-    0,
-    Math.min(world.worldWidth - 30, shadow.x)
-  );
-
-  shadow.y = world.ground - 68;
-
-  shadow.pulse += dt;
-
-  const gap = Math.abs(player.x - shadow.x);
-
-  shadowWarning = Math.max(
-    0,
-    Math.min(1, 1 - gap / 250)
-  );
-
-  // Shadow catches player
-  if (gap < SHADOW_HIT_DISTANCE) {
-    die();
-  }
-}
-
-function drawShadow() {
-  if (!shadow || !shadow.active) return;
-
-  const x = shadow.x - cameraX;
-  const y = shadow.y;
-
-  if (x < -100 || x > canvas.width + 100) return;
-
-  const pulse = Math.sin(shadow.pulse * 0.08) * 3;
-
-  ctx.save();
-
-  // Shadow glow
-  ctx.shadowColor = "#a00028";
-  ctx.shadowBlur = 18 + shadowWarning * 22;
-
-  // Body
-  ctx.fillStyle = "rgba(0, 0, 0, 0.94)";
-
-  ctx.beginPath();
-  ctx.ellipse(
-    x + 15,
-    y + 17,
-    17 + pulse,
-    24,
-    0,
-    0,
-    Math.PI * 2
-  );
-  ctx.fill();
-
-  // Head
-  ctx.beginPath();
-  ctx.arc(x + 15, y - 5, 13, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Arms
-  ctx.strokeStyle = "#050307";
-  ctx.lineWidth = 8;
-  ctx.lineCap = "round";
-
-  ctx.beginPath();
-  ctx.moveTo(x + 4, y + 10);
-  ctx.lineTo(x - 5, y + 38);
-  ctx.moveTo(x + 26, y + 10);
-  ctx.lineTo(x + 35, y + 38);
-  ctx.stroke();
-
-  // Legs
-  ctx.beginPath();
-  ctx.moveTo(x + 9, y + 34);
-  ctx.lineTo(x + 5, y + 61);
-  ctx.moveTo(x + 21, y + 34);
-  ctx.lineTo(x + 25, y + 61);
-  ctx.stroke();
-
-  // Red eyes
-  ctx.shadowColor = "#ff001e";
-  ctx.shadowBlur = 15;
-
-  ctx.fillStyle = "#ff1738";
-
-  ctx.fillRect(x + 8, y - 8, 4, 4);
-  ctx.fillRect(x + 19, y - 8, 4, 4);
-
-  ctx.restore();
-}
-
-function drawShadowWarning() {
-  if (!shadow || !shadow.active || shadowWarning <= 0) return;
-
-  const alpha = shadowWarning * 0.17;
-
-  ctx.save();
-
-  ctx.fillStyle = `rgba(180, 0, 25, ${alpha})`;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  if (shadowWarning > 0.45) {
-    ctx.fillStyle = "#ff3048";
-    ctx.font = "bold 17px Arial";
-    ctx.textAlign = "center";
-
-    ctx.fillText(
-      "SOMETHING IS FOLLOWING YOU...",
-      canvas.width / 2,
-      65
-    );
-  }
-
-  ctx.restore();
-}
 
 
 /* ==============================
@@ -275,7 +121,10 @@ function saveProgress() {
     Math.min(TOTAL_LEVELS, currentLevel + 1)
   );
 
-  localStorage.setItem(SAVE_KEY, String(unlocked));
+  localStorage.setItem(
+    SAVE_KEY,
+    String(unlocked)
+  );
 }
 
 
@@ -347,7 +196,9 @@ function renderWorld() {
 function openStage(stage) {
   currentStage = stage;
 
-  $("stageHeading").textContent = `STAGE ${stage}`;
+  $("stageHeading").textContent =
+    `STAGE ${stage}`;
+
   $("stageTheme").textContent =
     themes[stage - 1] || "THE UNKNOWN";
 
@@ -371,7 +222,8 @@ function openStage(stage) {
     const isUnlocked = levelId <= unlocked;
     const isCompleted = levelId < unlocked;
 
-    const isBoss = stage % 5 === 0 && i === 5;
+    const isBoss =
+      stage % 5 === 0 && i === 5;
 
     const button = document.createElement("button");
 
@@ -412,6 +264,7 @@ function openStage(stage) {
 
   showScreen("stage");
 }
+
 
 function showWorld() {
   renderWorld();
@@ -461,8 +314,6 @@ function startGame(id) {
   keys.right = false;
   jumpQueued = false;
 
-  createShadow();
-
   $("levelNumber").textContent =
     `STAGE ${currentStage} · LEVEL ${world.inStage}` +
     (world.isBoss ? " · BOSS" : "");
@@ -506,15 +357,13 @@ function die() {
   running = false;
   deaths++;
 
-  $("deathCount").textContent = `DEATHS: ${deaths}`;
+  $("deathCount").textContent =
+    `DEATHS: ${deaths}`;
 
   $("messageTitle").textContent = "YOU DIED!";
 
   $("messageText").textContent =
-    shadow && shadow.active &&
-    Math.abs(player.x - shadow.x) < 80
-      ? "THE SHADOW CAUGHT YOU..."
-      : "THE TRAPS WON. TRY AGAIN.";
+    "THE TRAPS WON. TRY AGAIN.";
 
   $("retryBtn").classList.remove("hidden");
   $("nextBtn").classList.add("hidden");
@@ -711,18 +560,16 @@ function update(dt) {
 
   player.x = Math.max(
     0,
-    Math.min(world.worldWidth - player.w, player.x)
+    Math.min(
+      world.worldWidth - player.w,
+      player.x
+    )
   );
 
   if (player.y > canvas.height + 100) {
     die();
     return;
   }
-
-  // Shadow update
-  updateShadow(dt);
-
-  if (!running) return;
 
   if (player.x + player.w > world.exit.x) {
     win();
@@ -744,7 +591,9 @@ function update(dt) {
 ============================== */
 
 function drawBackground() {
-  const gradient = ctx.createLinearGradient(0, 0, 0, 540);
+  const gradient = ctx.createLinearGradient(
+    0, 0, 0, 540
+  );
 
   gradient.addColorStop(0, "#100d20");
   gradient.addColorStop(1, "#211019");
@@ -775,7 +624,12 @@ function drawBackground() {
 function drawGround() {
   ctx.fillStyle = "#080709";
 
-  ctx.fillRect(0, world.ground, 960, 200);
+  ctx.fillRect(
+    0,
+    world.ground,
+    960,
+    200
+  );
 
   ctx.strokeStyle = "#6b303b";
   ctx.lineWidth = 4;
@@ -806,7 +660,12 @@ function drawPlatforms() {
 
     ctx.fillStyle = "#bd7373";
 
-    ctx.fillRect(x, platform.y, platform.width, 4);
+    ctx.fillRect(
+      x,
+      platform.y,
+      platform.width,
+      4
+    );
   }
 }
 
@@ -839,25 +698,57 @@ function drawTraps() {
     ) {
       ctx.beginPath();
 
-      ctx.moveTo(x, trap.y + trap.height);
-      ctx.lineTo(x + trap.width / 2, trap.y);
-      ctx.lineTo(x + trap.width, trap.y + trap.height);
+      ctx.moveTo(
+        x,
+        trap.y + trap.height
+      );
+
+      ctx.lineTo(
+        x + trap.width / 2,
+        trap.y
+      );
+
+      ctx.lineTo(
+        x + trap.width,
+        trap.y + trap.height
+      );
 
       ctx.closePath();
       ctx.fill();
     }
 
     else if (trap.type === "boss") {
-      ctx.fillRect(x, trap.y, trap.width, trap.height);
+      ctx.fillRect(
+        x,
+        trap.y,
+        trap.width,
+        trap.height
+      );
 
       ctx.fillStyle = "#f3d9d9";
 
-      ctx.fillRect(x + 22, trap.y + 25, 10, 10);
-      ctx.fillRect(x + 58, trap.y + 25, 10, 10);
+      ctx.fillRect(
+        x + 22,
+        trap.y + 25,
+        10,
+        10
+      );
+
+      ctx.fillRect(
+        x + 58,
+        trap.y + 25,
+        10,
+        10
+      );
     }
 
     else {
-      ctx.fillRect(x, trap.y, trap.width, trap.height);
+      ctx.fillRect(
+        x,
+        trap.y,
+        trap.width,
+        trap.height
+      );
     }
   }
 }
@@ -899,12 +790,28 @@ function drawPlayer() {
 
   ctx.fillStyle = "#f2eeee";
 
-  ctx.fillRect(x, player.y, player.w, player.h);
+  ctx.fillRect(
+    x,
+    player.y,
+    player.w,
+    player.h
+  );
 
   ctx.fillStyle = "#a31331";
 
-  ctx.fillRect(x + 5, player.y + 9, 6, 6);
-  ctx.fillRect(x + 19, player.y + 9, 6, 6);
+  ctx.fillRect(
+    x + 5,
+    player.y + 9,
+    6,
+    6
+  );
+
+  ctx.fillRect(
+    x + 19,
+    player.y + 9,
+    6,
+    6
+  );
 }
 
 
@@ -913,26 +820,28 @@ function drawPlayer() {
 ============================== */
 
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
 
   drawBackground();
   drawGround();
   drawPlatforms();
   drawTraps();
   drawExit();
-
-  // Draw shadow behind player
-  drawShadow();
-
   drawPlayer();
-
-  // Horror warning overlay
-  drawShadowWarning();
 
   ctx.fillStyle = "#ddd";
   ctx.font = "16px Arial";
 
-  ctx.fillText(world.theme, 20, 28);
+  ctx.fillText(
+    world.theme,
+    20,
+    28
+  );
 }
 
 
@@ -1029,10 +938,14 @@ function startMusic() {
   }
 }
 
+
 function stopMusic() {
   musicNodes.forEach(node => {
     try {
-      if (node.stop) node.stop();
+      if (node.stop) {
+        node.stop();
+      }
+
       node.disconnect();
     } catch (error) {
       // Already stopped
@@ -1044,6 +957,7 @@ function stopMusic() {
 
   $("musicBtn").textContent = "♫ MUSIC OFF";
 }
+
 
 function toggleMusic() {
   musicOn = !musicOn;
@@ -1060,35 +974,59 @@ function toggleMusic() {
    BUTTON EVENTS
 ============================== */
 
-$("playBtn").addEventListener("click", showWorld);
+$("playBtn").addEventListener(
+  "click",
+  showWorld
+);
 
-$("modeBackBtn").addEventListener("click", () => {
-  showScreen("main");
-});
-
-$("stageBackBtn").addEventListener("click", showWorld);
-
-$("homeBtn").addEventListener("click", () => {
-  running = false;
-  showWorld();
-});
-
-$("retryBtn").addEventListener("click", () => {
-  startGame(currentLevel);
-});
-
-$("nextBtn").addEventListener("click", () => {
-  if (currentLevel < TOTAL_LEVELS) {
-    startGame(currentLevel + 1);
+$("modeBackBtn").addEventListener(
+  "click",
+  () => {
+    showScreen("main");
   }
-});
+);
 
-$("messageMenuBtn").addEventListener("click", () => {
-  running = false;
-  openStage(currentStage);
-});
+$("stageBackBtn").addEventListener(
+  "click",
+  showWorld
+);
 
-$("musicBtn").addEventListener("click", toggleMusic);
+$("homeBtn").addEventListener(
+  "click",
+  () => {
+    running = false;
+    showWorld();
+  }
+);
+
+$("retryBtn").addEventListener(
+  "click",
+  () => {
+    startGame(currentLevel);
+  }
+);
+
+$("nextBtn").addEventListener(
+  "click",
+  () => {
+    if (currentLevel < TOTAL_LEVELS) {
+      startGame(currentLevel + 1);
+    }
+  }
+);
+
+$("messageMenuBtn").addEventListener(
+  "click",
+  () => {
+    running = false;
+    openStage(currentStage);
+  }
+);
+
+$("musicBtn").addEventListener(
+  "click",
+  toggleMusic
+);
 
 $("musicBtn").textContent = "♫ MUSIC OFF";
 
@@ -1100,60 +1038,85 @@ $("musicBtn").textContent = "♫ MUSIC OFF";
 function bindHold(id, key) {
   const element = $(id);
 
-  element.addEventListener("pointerdown", event => {
-    event.preventDefault();
-    keys[key] = true;
-  });
+  element.addEventListener(
+    "pointerdown",
+    event => {
+      event.preventDefault();
+      keys[key] = true;
+    }
+  );
 
   [
     "pointerup",
     "pointerleave",
     "pointercancel"
   ].forEach(eventName => {
-    element.addEventListener(eventName, () => {
-      keys[key] = false;
-    });
+    element.addEventListener(
+      eventName,
+      () => {
+        keys[key] = false;
+      }
+    );
   });
 }
 
 bindHold("leftBtn", "left");
 bindHold("rightBtn", "right");
 
-$("jumpBtn").addEventListener("pointerdown", event => {
-  event.preventDefault();
-  jumpQueued = true;
-});
+$("jumpBtn").addEventListener(
+  "pointerdown",
+  event => {
+    event.preventDefault();
+    jumpQueued = true;
+  }
+);
 
 
 /* ==============================
    KEYBOARD CONTROLS
 ============================== */
 
-window.addEventListener("keydown", event => {
+window.addEventListener(
+  "keydown",
+  event => {
 
-  if (["ArrowLeft", "a", "A"].includes(event.key)) {
-    keys.left = true;
+    if (
+      ["ArrowLeft", "a", "A"].includes(event.key)
+    ) {
+      keys.left = true;
+    }
+
+    if (
+      ["ArrowRight", "d", "D"].includes(event.key)
+    ) {
+      keys.right = true;
+    }
+
+    if (
+      [" ", "ArrowUp", "w", "W"].includes(event.key)
+    ) {
+      jumpQueued = true;
+    }
   }
+);
 
-  if (["ArrowRight", "d", "D"].includes(event.key)) {
-    keys.right = true;
+window.addEventListener(
+  "keyup",
+  event => {
+
+    if (
+      ["ArrowLeft", "a", "A"].includes(event.key)
+    ) {
+      keys.left = false;
+    }
+
+    if (
+      ["ArrowRight", "d", "D"].includes(event.key)
+    ) {
+      keys.right = false;
+    }
   }
-
-  if ([" ", "ArrowUp", "w", "W"].includes(event.key)) {
-    jumpQueued = true;
-  }
-});
-
-window.addEventListener("keyup", event => {
-
-  if (["ArrowLeft", "a", "A"].includes(event.key)) {
-    keys.left = false;
-  }
-
-  if (["ArrowRight", "d", "D"].includes(event.key)) {
-    keys.right = false;
-  }
-});
+);
 
 
 /* ==============================
