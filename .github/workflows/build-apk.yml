@@ -37,7 +37,8 @@ jobs:
       - name: Setup Web Files
         run: |
           mkdir -p www
-          cp index.html style.css levels.js game.js www/
+          test -f funny.mp3
+          cp index.html style.css levels.js game.js funny.mp3 www/
 
       - name: Create Capacitor Config
         run: npx cap init "MAY RE BAP" "com.mayrebap.game" --web-dir www
