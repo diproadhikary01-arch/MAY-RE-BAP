@@ -12,19 +12,54 @@
 
 <body>
 
-  <!-- MAIN MENU -->
+  <!-- PREMIUM MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
-    <div class="menu-content">
-      <div class="logo-mark">MRB</div>
-      <h1 class="game-title">MAY RE BAP</h1>
-      <p class="subtitle">THINK YOU CAN SURVIVE?</p>
 
-      <button id="playBtn" class="main-btn">
-        PLAY GAME
-      </button>
+    <div class="menu-atmosphere"></div>
+    <div class="menu-vignette"></div>
+    <div class="menu-scanlines"></div>
 
-      <p class="version">OFFLINE EDITION · 3.1</p>
+    <div class="menu-topline">
+      <span>MRB STUDIOS</span>
+      <span class="online-indicator">● OFFLINE GAME</span>
     </div>
+
+    <div class="menu-content">
+
+      <div class="logo-stage">
+        <div class="logo-ring"></div>
+        <div class="logo-mark">MRB</div>
+        <div class="logo-caption">THE NIGHTMARE BEGINS</div>
+      </div>
+
+      <div class="title-wrap">
+        <div class="title-overline">WELCOME TO YOUR WORST NIGHTMARE</div>
+        <h1 class="game-title">MAY RE BAP</h1>
+        <div class="title-underline"></div>
+        <p class="subtitle">THINK YOU CAN SURVIVE?</p>
+      </div>
+
+      <div class="menu-actions">
+        <button id="playBtn" class="main-btn premium-play">
+          <span class="play-symbol">▶</span>
+          <span>PLAY GAME</span>
+          <span class="play-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="menu-bottom">
+        <span class="version">OFFLINE EDITION · 3.1</span>
+        <span class="menu-warning">NO ESCAPE. NO MERCY.</span>
+      </div>
+
+    </div>
+
+    <div class="menu-corner corner-tl"></div>
+    <div class="menu-corner corner-tr"></div>
+    <div class="menu-corner corner-bl"></div>
+    <div class="menu-corner corner-br"></div>
+
+    <div class="menu-bottom-line"></div>
   </main>
 
   <!-- WORLD MAP -->
@@ -41,9 +76,7 @@
         <span id="pageText">25 STAGES</span>
       </div>
 
-      <button id="modeBackBtn" class="back-menu-btn">
-        BACK
-      </button>
+      <button id="modeBackBtn" class="back-menu-btn">BACK</button>
     </header>
 
     <div class="world-title">
@@ -52,11 +85,7 @@
     </div>
 
     <div class="world-map-container">
-      <svg class="world-map-svg"
-           viewBox="0 0 1000 560"
-           preserveAspectRatio="none"
-           aria-hidden="true">
-
+      <svg class="world-map-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <filter id="mapGlow">
             <feGaussianBlur stdDeviation="5" result="b"/>
@@ -67,20 +96,11 @@
           </filter>
         </defs>
 
-        <path class="map-island island-one"
-          d="M25 110 L160 35 L370 65 L430 190 L350 300 L150 290 L35 220 Z"/>
-
-        <path class="map-island island-two"
-          d="M370 300 L450 190 L650 175 L790 260 L760 430 L550 485 L390 420 Z"/>
-
-        <path class="map-island island-three"
-          d="M650 80 L790 25 L950 95 L980 220 L850 270 L700 190 Z"/>
-
-        <path class="map-road"
-          d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
-
-        <path class="map-road-inner"
-          d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
+        <path class="map-island island-one" d="M25 110 L160 35 L370 65 L430 190 L350 300 L150 290 L35 220 Z"/>
+        <path class="map-island island-two" d="M370 300 L450 190 L650 175 L790 260 L760 430 L550 485 L390 420 Z"/>
+        <path class="map-island island-three" d="M650 80 L790 25 L950 95 L980 220 L850 270 L700 190 Z"/>
+        <path class="map-road" d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
+        <path class="map-road-inner" d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"/>
       </svg>
 
       <div id="levelGrid" class="level-grid world-level-grid"></div>
@@ -93,13 +113,10 @@
   </section>
 
   <!-- STAGE LEVEL SELECT -->
-  <section id="stageMenu"
-           class="screen level-screen stage-screen hidden">
+  <section id="stageMenu" class="screen level-screen stage-screen hidden">
 
     <header class="menu-header">
-      <button id="stageBackBtn" class="small-back">
-        ◀ MAP
-      </button>
+      <button id="stageBackBtn" class="small-back">◀ MAP</button>
 
       <div>
         <h2 id="stageHeading">STAGE 1</h2>
@@ -116,9 +133,7 @@
 
     <div id="stageLevelGrid" class="stage-level-grid"></div>
 
-    <p class="boss-note">
-      ⚠ EVERY 5TH STAGE ENDS WITH A BOSS
-    </p>
+    <p class="boss-note">⚠ EVERY 5TH STAGE ENDS WITH A BOSS</p>
   </section>
 
   <!-- GAME SCREEN -->
@@ -128,16 +143,11 @@
       <button id="homeBtn" class="hud-btn">Ⅱ MAP</button>
       <span id="levelNumber">LEVEL 1</span>
       <span id="deathCount">DEATHS: 0</span>
-
-      <button id="musicBtn" class="hud-btn music-btn">
-        ♫ MUSIC ON
-      </button>
+      <button id="musicBtn" class="hud-btn music-btn">♫ MUSIC ON</button>
     </header>
 
     <div class="game-container">
-      <canvas id="gameCanvas"
-              width="960"
-              height="540"></canvas>
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
     </div>
 
     <div class="mobile-controls">
@@ -146,26 +156,16 @@
         <button id="rightBtn" class="control-btn">▶</button>
       </div>
 
-      <button id="jumpBtn" class="control-btn jump-button">
-        JUMP
-      </button>
+      <button id="jumpBtn" class="control-btn jump-button">JUMP</button>
     </div>
 
-    <!-- GAME MESSAGE -->
     <div id="gameMessage" class="game-message hidden">
       <div class="message-card">
         <h2 id="messageTitle">YOU DIED!</h2>
         <p id="messageText">TRY AGAIN!</p>
-
         <button id="retryBtn" class="main-btn">RETRY</button>
-
-        <button id="nextBtn" class="secondary-btn hidden">
-          NEXT LEVEL
-        </button>
-
-        <button id="messageMenuBtn" class="secondary-btn">
-          STAGE MAP
-        </button>
+        <button id="nextBtn" class="secondary-btn hidden">NEXT LEVEL</button>
+        <button id="messageMenuBtn" class="secondary-btn">STAGE MAP</button>
       </div>
     </div>
   </section>
@@ -181,9 +181,7 @@
   <!-- UPDATE NOTICE -->
   <div id="updateNotice" class="update-notice hidden">
     <div class="update-card">
-
       <div class="update-icon">↻</div>
-
       <p class="update-label">NEW UPDATE AVAILABLE</p>
       <h2>UPDATE 3.1</h2>
       <p class="update-subtitle">WHAT'S NEW?</p>
@@ -195,15 +193,11 @@
         <div>◆ <span>Better Gameplay Experience</span></div>
       </div>
 
-      <button id="updateGotIt" class="main-btn">
-        GOT IT
-      </button>
-
+      <button id="updateGotIt" class="main-btn">GOT IT</button>
       <p class="update-footer">THANK YOU FOR PLAYING MAY RE BAP</p>
     </div>
   </div>
 
-  <!-- JAVASCRIPT -->
   <script src="levels.js"></script>
   <script src="game.js"></script>
 
