@@ -34,9 +34,7 @@ button {
   display: none !important;
 }
 
-/* ==============================
-   COMMON SCREEN
-============================== */
+/* COMMON SCREEN */
 
 .screen {
   width: 100%;
@@ -52,9 +50,7 @@ button {
     );
 }
 
-/* ==============================
-   MAIN MENU
-============================== */
+/* MAIN MENU */
 
 .menu-screen {
   display: flex;
@@ -63,9 +59,7 @@ button {
   text-align: center;
 }
 
-/* ==============================
-   PREMIUM CINEMATIC ANIMATION
-============================== */
+/* PREMIUM CINEMATIC ANIMATION */
 
 #mainMenu {
   position: relative;
@@ -80,32 +74,11 @@ button {
   inset: -50%;
   z-index: -2;
   pointer-events: none;
-
   background:
-    radial-gradient(
-      circle at 25% 35%,
-      rgba(255, 0, 45, 0.38),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 75% 65%,
-      rgba(120, 0, 30, 0.42),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(70, 0, 20, 0.3),
-      transparent 55%
-    ),
-    linear-gradient(
-      125deg,
-      #020202,
-      #25000b,
-      #080510,
-      #39000d,
-      #020202
-    );
-
+    radial-gradient(circle at 25% 35%, rgba(255, 0, 45, 0.38), transparent 35%),
+    radial-gradient(circle at 75% 65%, rgba(120, 0, 30, 0.42), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(70, 0, 20, 0.3), transparent 55%),
+    linear-gradient(125deg, #020202, #25000b, #080510, #39000d, #020202);
   background-size: 200% 200%;
   animation: premiumCinematic 12s ease-in-out infinite alternate;
 }
@@ -116,15 +89,8 @@ button {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
   background:
-    linear-gradient(
-      115deg,
-      transparent 25%,
-      rgba(255, 10, 45, 0.18) 45%,
-      transparent 65%
-    );
-
+    linear-gradient(115deg, transparent 25%, rgba(255, 10, 45, 0.18) 45%, transparent 65%);
   background-size: 250% 100%;
   animation: premiumLight 7s linear infinite;
 }
@@ -139,7 +105,6 @@ button {
     background-position: 0% 50%;
     transform: scale(1);
   }
-
   100% {
     background-position: 100% 50%;
     transform: scale(1.08);
@@ -147,18 +112,11 @@ button {
 }
 
 @keyframes premiumLight {
-  0% {
-    background-position: 150% 0;
-  }
-
-  100% {
-    background-position: -150% 0;
-  }
+  0% { background-position: 150% 0; }
+  100% { background-position: -150% 0; }
 }
 
-/* ==============================
-   MENU CONTENT
-============================== */
+/* MENU CONTENT */
 
 .menu-content {
   width: min(92%, 520px);
@@ -226,9 +184,7 @@ button {
   letter-spacing: 2px;
 }
 
-/* ==============================
-   HEADER
-============================== */
+/* HEADER */
 
 .level-screen {
   padding: 14px 3vw 22px;
@@ -266,9 +222,7 @@ button {
   gap: 7px;
 }
 
-/* ==============================
-   WORLD MAP HEADER & BACK BUTTON
-============================== */
+/* WORLD MAP HEADER & BACK BUTTON */
 
 .world-header {
   position: relative;
@@ -280,18 +234,14 @@ button {
   top: 50%;
   right: 12px;
   transform: translateY(-50%);
-
   width: 100px;
   height: 40px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: linear-gradient(135deg, #321923, #170e18);
   border: 1px solid #925064;
   border-radius: 7px;
-
   color: #f2dce4;
   font-size: 12px;
   font-weight: 700;
@@ -302,9 +252,7 @@ button {
   background: #71364c;
 }
 
-/* ==============================
-   WORLD MAP TITLE
-============================== */
+/* WORLD MAP TITLE */
 
 .world-title {
   text-align: center;
@@ -326,9 +274,7 @@ button {
   margin-top: 5px;
 }
 
-/* ==============================
-   WORLD MAP
-============================== */
+/* WORLD MAP */
 
 .world-map-container {
   position: relative;
@@ -338,12 +284,7 @@ button {
   border: 1px solid #57303d;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    #111522,
-    #17101b 60%,
-    #09090e
-  );
+  background: linear-gradient(145deg, #111522, #17101b 60%, #09090e);
   box-shadow: inset 0 0 70px #000;
 }
 
@@ -361,13 +302,8 @@ button {
   stroke-width: 5;
 }
 
-.island-two {
-  fill: #282027;
-}
-
-.island-three {
-  fill: #20272a;
-}
+.island-two { fill: #282027; }
+.island-three { fill: #20272a; }
 
 .map-road {
   fill: none;
@@ -384,9 +320,7 @@ button {
   stroke-linecap: round;
 }
 
-/* ==============================
-   STAGE DOORS
-============================== */
+/* STAGE DOORS */
 
 .level-grid {
   position: absolute;
@@ -405,13 +339,11 @@ button {
   background: #17131a;
   border: 1px solid #5d4650;
   border-radius: 7px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-
   box-shadow: 0 5px 12px #0009;
   transition: .15s;
 }
@@ -439,16 +371,9 @@ button {
   color: #8e7d85;
 }
 
-/* UNLOCKED STAGE */
-
 .world-door.unlocked,
 .stage-level-btn.unlocked {
-  background: linear-gradient(
-    145deg,
-    #532031,
-    #25131f
-  );
-
+  background: linear-gradient(145deg, #532031, #25131f);
   border-color: #f05a72;
   box-shadow: 0 0 18px #e22d4b55;
 }
@@ -458,14 +383,10 @@ button {
   text-shadow: 0 0 12px #ff315a;
 }
 
-/* COMPLETED STAGE */
-
 .world-door.completed,
 .stage-level-btn.completed {
   border-color: #d7b86b;
 }
-
-/* LOCKED STAGE */
 
 .world-door.locked {
   opacity: .62;
@@ -478,16 +399,12 @@ button {
   cursor: not-allowed;
 }
 
-/* BOSS STAGE */
-
 .world-door.boss-door,
 .stage-level-btn.boss-door {
   border-color: #c58c38;
 }
 
-/* ==============================
-   WORLD FOOTER
-============================== */
+/* WORLD FOOTER */
 
 .world-footer {
   display: flex;
@@ -499,9 +416,7 @@ button {
   padding: 10px;
 }
 
-/* ==============================
-   STAGE SELECT SCREEN
-============================== */
+/* STAGE SELECT SCREEN */
 
 .stage-screen {
   justify-content: flex-start;
@@ -520,25 +435,16 @@ button {
   margin: 25px auto;
 }
 
-/* LEVEL BUTTON */
-
 .stage-level-btn {
   min-height: 155px;
   border: 1px solid #59404a;
   border-radius: 8px;
-
-  background: linear-gradient(
-    145deg,
-    #201923,
-    #100d14
-  );
-
+  background: linear-gradient(145deg, #201923, #100d14);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   transition: .15s;
 }
 
@@ -586,9 +492,7 @@ button {
   margin: 8px;
 }
 
-/* ==============================
-   GAME SCREEN
-============================== */
+/* GAME SCREEN */
 
 .game-screen {
   width: 100%;
@@ -598,16 +502,12 @@ button {
   flex-direction: column;
 }
 
-/* GAME HEADER */
-
 .game-header {
   height: 48px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 4px 10px;
   background: #130d16;
   border-bottom: 1px solid #633143;
@@ -628,12 +528,9 @@ button {
   font-size: 10px;
 }
 
-/* GAME CANVAS */
-
 .game-container {
   flex: 1;
   min-height: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -647,18 +544,14 @@ button {
   background: #100d18;
 }
 
-/* ==============================
-   MOBILE CONTROLS
-============================== */
+/* MOBILE CONTROLS */
 
 .mobile-controls {
   height: 76px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 6px 5vw;
   background: #0d0911;
 }
@@ -672,10 +565,8 @@ button {
   width: 64px;
   height: 54px;
   border-radius: 9px;
-
   background: #2b1723;
   border: 1px solid #8d4055;
-
   font-size: 23px;
   touch-action: none;
 }
@@ -691,17 +582,13 @@ button {
   letter-spacing: 2px;
 }
 
-/* ==============================
-   GAME MESSAGE
-============================== */
+/* GAME MESSAGE */
 
 .game-message {
   position: absolute;
   inset: 0;
-
   display: grid;
   place-items: center;
-
   background: #050308c9;
   z-index: 5;
 }
@@ -709,13 +596,10 @@ button {
 .message-card {
   width: min(90%, 380px);
   padding: 25px 18px;
-
   text-align: center;
-
   background: #1b111b;
   border: 1px solid #a13a55;
   border-radius: 9px;
-
   box-shadow: 0 0 40px #000;
 }
 
@@ -736,23 +620,18 @@ button {
   margin: 9px auto;
 }
 
-/* ==============================
-   INTRO ANIMATION
-============================== */
+/* INTRO ANIMATION */
 
 .intro-animation {
   position: absolute;
   inset: 0;
   z-index: 8;
-
   background: #050308;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 15px;
-
   animation: introFade .9s forwards;
 }
 
@@ -782,10 +661,7 @@ button {
 }
 
 @keyframes introFade {
-  0%, 75% {
-    opacity: 1;
-  }
-
+  0%, 75% { opacity: 1; }
   100% {
     opacity: 0;
     visibility: hidden;
@@ -793,11 +669,144 @@ button {
 }
 
 /* ==============================
-   MOBILE RESPONSIVE
+   UPDATE NOTICE - VERSION 3.1
 ============================== */
 
-@media (max-width: 650px) {
+.update-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(9px);
+  animation: updateFadeIn .35s ease;
+}
 
+.update-card {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 28px 22px 22px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid #a52e4c;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 0%, #56202f 0%, transparent 55%),
+    linear-gradient(145deg, #21121e, #0b080f 75%);
+  box-shadow:
+    0 0 25px #d21e4b35,
+    0 0 80px #000;
+  animation: updateCardIn .45s ease;
+}
+
+.update-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff627e, transparent);
+  box-shadow: 0 0 15px #ff315a;
+}
+
+.update-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 13px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d34b63;
+  border-radius: 50%;
+  color: #ff8da4;
+  font-size: 32px;
+  box-shadow: 0 0 22px #e22d4b55;
+}
+
+.update-label {
+  color: #ff718b;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.update-card h2 {
+  margin-top: 8px;
+  color: #fff0f3;
+  font-size: 34px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 18px #d42c50;
+}
+
+.update-subtitle {
+  margin: 12px 0 17px;
+  color: #c59ba6;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.update-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 13px;
+  text-align: left;
+  background: #08060d99;
+  border: 1px solid #54303e;
+  border-radius: 7px;
+}
+
+.update-list div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ff8198;
+  font-size: 15px;
+}
+
+.update-list span {
+  color: #e5d4da;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+.update-card .main-btn {
+  margin: 20px auto 12px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(120deg, #b32648, #64142c);
+  border-color: #ed7188;
+  box-shadow: 0 0 20px #c5214933;
+}
+
+.update-footer {
+  color: #80636e;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+@keyframes updateFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes updateCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
   .level-screen {
     padding: 9px 2vw;
   }
@@ -818,46 +827,23 @@ button {
     gap: 2px;
   }
 
-  .door-number {
-    font-size: 8px;
-  }
-
-  .world-door .door-icon {
-    font-size: 17px;
-  }
-
-  .world-door small {
-    font-size: 7px;
-  }
+  .door-number { font-size: 8px; }
+  .world-door .door-icon { font-size: 17px; }
+  .world-door small { font-size: 7px; }
 
   .stage-level-grid {
     gap: 6px;
     margin: 18px auto;
   }
 
-  .stage-level-btn {
-    min-height: 115px;
-  }
+  .stage-level-btn { min-height: 115px; }
+  .stage-level-btn > span { font-size: 27px; }
+  .stage-level-btn b { font-size: 9px; }
 
-  .stage-level-btn > span {
-    font-size: 27px;
-  }
+  .menu-header h2 { font-size: 15px; }
+  .menu-header span { font-size: 8px; }
 
-  .stage-level-btn b {
-    font-size: 9px;
-  }
-
-  .menu-header h2 {
-    font-size: 15px;
-  }
-
-  .menu-header span {
-    font-size: 8px;
-  }
-
-  .world-header {
-    padding-right: 105px;
-  }
+  .world-header { padding-right: 105px; }
 
   .back-menu-btn {
     right: 5px;
@@ -865,28 +851,26 @@ button {
     height: 36px;
     font-size: 10px;
   }
+
+  .update-card {
+    padding: 24px 17px 19px;
+  }
+
+  .update-card h2 { font-size: 30px; }
+  .update-list { gap: 11px; }
+  .update-list span { font-size: 11px; }
 }
 
-/* ==============================
-   PORTRAIT PHONE
-============================== */
+/* PORTRAIT PHONE */
 
 @media (orientation: portrait) and (max-width: 700px) {
-
-  .game-header {
-    height: 42px;
-  }
-
-  .mobile-controls {
-    height: 70px;
-  }
+  .game-header { height: 42px; }
+  .mobile-controls { height: 70px; }
 
   .control-btn {
     height: 48px;
     width: 58px;
   }
 
-  .jump-button {
-    width: 88px;
-  }
+  .jump-button { width: 88px; }
 }
