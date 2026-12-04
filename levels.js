@@ -1,5 +1,4 @@
-
-/* TRAP OR DIE - 125 LEVELS + UNIQUE TROLL EVENT DATA */
+/* MAY RE BAP - 125 LEVELS + UNIQUE TROLL EVENT DATA */
 
 (() => {
 "use strict";
@@ -28,156 +27,146 @@ const patterns = [
 [{type:"hiddenSpike",x:230,width:48},{type:"spike",x:430,width:48},{type:"hiddenSpike",x:680,width:48},{type:"platform",x:330,y:370,width:105}]
 ];
 
+// FAKE EXIT REMOVED
 const eventTypes = [
-"vanishExit",
-"fakeSpike",
-"vanishingPlatform",
-"surpriseBlock",
-"movingExit",
-"reverseControls",
-"decoyDoor",
-"fallingFloor",
-"teleportDoor",
-"fakePlatform",
-"trapReveal",
-"tinyDetour",
-"doorBlink",
-"baitCoin",
-"shakyPlatform",
-"lateSpike",
-"switchDoor"
+"vanishExit","fakeSpike","vanishingPlatform",
+"surpriseBlock","movingExit","fakeWin","doubleFakeExit",
+"reverseControls","decoyDoor","fallingFloor","teleportDoor",
+"fakePlatform","trapReveal","tinyDetour","doorBlink",
+"baitCoin","shakyPlatform","lateSpike","switchDoor"
 ];
 
 const allLevels = [];
 
 for (let id = 1; id <= 125; id++) {
 
-  const stage = Math.ceil(id / 5);
-  const inStage = ((id - 1) % 5) + 1;
-  const ground = 465;
+const stage = Math.ceil(id / 5);
+const inStage = ((id - 1) % 5) + 1;
+const ground = 465;
 
-  const pattern = patterns[(id - 1) % patterns.length];
+const pattern = patterns[(id - 1) % patterns.length];
 
-  const traps = [];
-  const platforms = [];
+const traps = [];
+const platforms = [];
 
-  pattern.forEach(item => {
-    if (item.type === "platform") {
-      platforms.push({
-        x: item.x,
-        y: item.y,
-        width: item.width,
-        height: 16
-      });
-    } else {
-      traps.push({
-        type: item.type,
-        x: item.x,
-        y: ground - 28,
-        width: item.width,
-        height: 28,
-        active: true,
-        revealed: false
-      });
-    }
-  });
+pattern.forEach(item => {
+if (item.type === "platform") {
+platforms.push({
+x: item.x,
+y: item.y,
+width: item.width,
+height: 16
+});
+} else {
+traps.push({
+type: item.type,
+x: item.x,
+y: ground - 28,
+width: item.width,
+height: 28,
+active: true,
+revealed: false
+});
+}
+});
 
-  const extra = Math.floor(
-    (inStage - 1) * 0.8 + (stage % 4) * 0.35
-  );
+const extra = Math.floor(
+(inStage - 1) * 0.8 + (stage % 4) * 0.35
+);
 
-  for (let i = 0; i < extra; i++) {
-    traps.push({
-      type: i % 2 === 0 ? "spike" : "hiddenSpike",
-      x: 760 + i * 115,
-      y: ground - 28,
-      width: 40,
-      height: 28,
-      active: true,
-      revealed: false
-    });
-  }
+for (let i = 0; i < extra; i++) {
+traps.push({
+type: i % 2 === 0 ? "spike" : "hiddenSpike",
+x: 760 + i * 115,
+y: ground - 28,
+width: 40,
+height: 28,
+active: true,
+revealed: false
+});
+}
 
-  if (id % 4 === 0) {
-    traps.push({
-      type: "fallingBlock",
-      x: 530,
-      y: 80,
-      width: 48,
-      height: 48,
-      active: true,
-      triggerX: 420,
-      vy: 0
-    });
-  }
+if (id % 4 === 0) {
+traps.push({
+type: "fallingBlock",
+x: 530,
+y: 80,
+width: 48,
+height: 48,
+active: true,
+triggerX: 420,
+vy: 0
+});
+}
 
-  if (id % 3 === 0) {
-    traps.push({
-      type: "movingSpike",
-      x: 680,
-      y: ground - 28,
-      width: 48,
-      height: 28,
-      active: true,
-      range: 85,
-      speed: 1.1 + stage * 0.025,
-      direction: 1,
-      originX: 680
-    });
-  }
+if (id % 3 === 0) {
+traps.push({
+type: "movingSpike",
+x: 680,
+y: ground - 28,
+width: 48,
+height: 28,
+active: true,
+range: 85,
+speed: 1.1 + stage * 0.025,
+direction: 1,
+originX: 680
+});
+}
 
-  const isBoss = stage % 5 === 0 && inStage === 5;
+const isBoss = stage % 5 === 0 && inStage === 5;
 
-  if (isBoss) {
-    traps.push({
-      type: "boss",
-      x: 720,
-      y: ground - 112,
-      width: 90,
-      height: 112,
-      active: true,
-      hp: 3,
-      originX: 720
-    });
-  }
+if (isBoss) {
+traps.push({
+type: "boss",
+x: 720,
+y: ground - 112,
+width: 90,
+height: 112,
+active: true,
+hp: 3,
+originX: 720
+});
+}
 
-  allLevels.push({
-    id,
-    stage,
-    inStage,
-    name: `LEVEL ${id}`,
-    theme: themes[stage - 1],
-    ground,
-    worldWidth: 1250 + stage * 12,
+allLevels.push({
+id,
+stage,
+inStage,
+name: LEVEL ${id},
+theme: themes[stage - 1],
+ground,
+worldWidth: 1250 + stage * 12,
 
-    playerStart: {
-      x: 45,
-      y: ground - 42
-    },
+playerStart: {  
+  x: 45,  
+  y: ground - 42  
+},  
 
-    exit: {
-      x: 1120,
-      y: ground - 92,
-      width: 42,
-      height: 92
-    },
+exit: {  
+  x: 1120,  
+  y: ground - 92,  
+  width: 42,  
+  height: 92  
+},  
 
-    traps,
-    platforms,
-    difficulty: inStage,
-    isBoss,
+traps,  
+platforms,  
+difficulty: inStage,  
+isBoss,  
 
-    trollEvent: {
-      id: `MRB-TROLL-${String(id).padStart(3,"0")}`,
-      type: isBoss
-        ? "bossSurprise"
-        : eventTypes[(id - 1) % eventTypes.length],
-      triggerX: 790 + ((id * 23) % 100),
-      amount: 90 + ((id * 19) % 100),
-      duration: 100 + ((id * 13) % 100),
-      used: false
-    }
-  });
+trollEvent: {  
+  id: `MRB-TROLL-${String(id).padStart(3,"0")}`,  
+  type: isBoss  
+    ? "bossSurprise"  
+    : eventTypes[(id - 1) % eventTypes.length],  
+  triggerX: 790 + ((id * 23) % 100),  
+  amount: 90 + ((id * 19) % 100),  
+  duration: 100 + ((id * 13) % 100),  
+  used: false  
+}
+
+});
 }
 
 window.MRB_THEMES = themes;
