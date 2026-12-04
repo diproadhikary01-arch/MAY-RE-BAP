@@ -40,12 +40,7 @@ button {
   min-height: 320px;
   overflow: hidden;
   background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      #25121f,
-      #0c0812 65%,
-      #050408
-    );
+    radial-gradient(ellipse at 50% 30%, #25121f, #0c0812 65%, #050408);
 }
 
 /* =================================
@@ -72,14 +67,7 @@ button {
     radial-gradient(ellipse at 50% 45%, #6b1025aa, transparent 30%),
     radial-gradient(ellipse at 15% 70%, #4b071c88, transparent 35%),
     radial-gradient(ellipse at 85% 25%, #790c2780, transparent 35%),
-    linear-gradient(
-      135deg,
-      #030204,
-      #160610,
-      #080510,
-      #25040e,
-      #030204
-    );
+    linear-gradient(135deg, #030204, #160610, #080510, #25040e, #030204);
   background-size: 180% 180%;
   animation: atmosphereMove 15s ease-in-out infinite alternate;
 }
@@ -91,13 +79,7 @@ button {
   pointer-events: none;
   background:
     radial-gradient(ellipse at center, transparent 20%, #0009 100%),
-    linear-gradient(
-      180deg,
-      #0008,
-      transparent 30%,
-      transparent 70%,
-      #000b
-    );
+    linear-gradient(180deg, #0008, transparent 30%, transparent 70%, #000b);
 }
 
 .menu-scanlines {
@@ -106,12 +88,7 @@ button {
   z-index: -1;
   pointer-events: none;
   opacity: .12;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 3px,
-    #ff5260 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, #ff5260 4px);
 }
 
 @keyframes atmosphereMove {
@@ -119,7 +96,6 @@ button {
     transform: scale(1);
     background-position: 0% 50%;
   }
-
   100% {
     transform: scale(1.12);
     background-position: 100% 50%;
@@ -205,7 +181,6 @@ button {
     opacity: 0;
     transform: translateY(24px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -230,9 +205,7 @@ button {
   height: 115px;
   border: 1px solid #d83c5b;
   transform: rotate(45deg);
-  box-shadow:
-    0 0 18px #e32b4b55,
-    inset 0 0 18px #e32b4b22;
+  box-shadow: 0 0 18px #e32b4b55, inset 0 0 18px #e32b4b22;
   animation: logoPulse 3s ease-in-out infinite;
 }
 
@@ -275,12 +248,10 @@ button {
 }
 
 @keyframes logoPulse {
-  0%,
-  100% {
+  0%, 100% {
     opacity: .65;
     transform: rotate(45deg) scale(.96);
   }
-
   50% {
     opacity: 1;
     transform: rotate(45deg) scale(1.04);
@@ -305,19 +276,14 @@ button {
   font-weight: 1000;
   letter-spacing: clamp(3px, 1vw, 7px);
   color: #fff0f2;
-  text-shadow:
-    0 0 5px #fff,
-    0 0 18px #f52b53,
-    0 0 45px #a20d35;
+  text-shadow: 0 0 5px #fff, 0 0 18px #f52b53, 0 0 45px #a20d35;
   animation: titleGlow 3s ease-in-out infinite;
 }
 
 @keyframes titleGlow {
-  0%,
-  100% {
+  0%, 100% {
     text-shadow: 0 0 10px #a71b3b, 0 0 30px #a71b3b;
   }
-
   50% {
     text-shadow: 0 0 18px #ff526d, 0 0 55px #c51c43;
   }
@@ -327,12 +293,7 @@ button {
   width: 145px;
   height: 2px;
   margin: 15px auto;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ed4968,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, #ed4968, transparent);
   box-shadow: 0 0 12px #ed4968;
 }
 
@@ -360,22 +321,14 @@ button {
   margin: 0 auto;
   padding: 0 20px;
   overflow: hidden;
-  background: linear-gradient(
-    110deg,
-    #a30f31,
-    #510d20 55%,
-    #9d1737
-  );
+  background: linear-gradient(110deg, #a30f31, #510d20 55%, #9d1737);
   border: 1px solid #ff7188;
   border-radius: 5px;
   color: white;
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 4px;
-  box-shadow:
-    0 0 12px #f02d5055,
-    0 8px 28px #000a,
-    inset 0 1px 0 #ffffff44;
+  box-shadow: 0 0 12px #f02d5055, 0 8px 28px #000a, inset 0 1px 0 #ffffff44;
   transition: .25s ease;
 }
 
@@ -386,22 +339,15 @@ button {
   left: -120%;
   width: 80%;
   height: 100%;
-  background: linear-gradient(
-    100deg,
-    transparent,
-    #ffffff35,
-    transparent
-  );
+  background: linear-gradient(100deg, transparent, #ffffff35, transparent);
   transform: skewX(-20deg);
   animation: buttonShine 4s ease-in-out infinite;
 }
 
 @keyframes buttonShine {
-  0%,
-  55% {
+  0%, 55% {
     left: -120%;
   }
-
   100% {
     left: 150%;
   }
@@ -485,12 +431,7 @@ button {
   left: 15%;
   width: 70%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #9e2945,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, #9e2945, transparent);
 }
 
 /* =================================
@@ -536,9 +477,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background:
-    radial-gradient(ellipse at 50% 15%, #321421, transparent 55%),
-    linear-gradient(145deg, #100a13, #08060c 70%);
+  background: radial-gradient(ellipse at 50% 15%, #321421, transparent 55%), linear-gradient(145deg, #100a13, #08060c 70%);
 }
 
 /* HEADER */
@@ -650,12 +589,8 @@ button {
   border: 1px solid #57303d;
   border-radius: 10px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 40%, #24101d, transparent 65%),
-    linear-gradient(145deg, #111522, #17101b 60%, #09090e);
-  box-shadow:
-    inset 0 0 70px #000,
-    0 8px 25px #0008;
+  background: radial-gradient(ellipse at 50% 40%, #24101d, transparent 65%), linear-gradient(145deg, #111522, #17101b 60%, #09090e);
+  box-shadow: inset 0 0 70px #000, 0 8px 25px #0008;
 }
 
 /* LEVEL GRID */
@@ -707,13 +642,8 @@ button {
   background: linear-gradient(145deg, #211923, #100d14);
   border: 1px solid #59404a;
   border-radius: 8px;
-  box-shadow:
-    0 5px 12px #0009,
-    inset 0 1px 0 #ffffff0a;
-  transition:
-    transform .18s ease,
-    border-color .18s ease,
-    box-shadow .18s ease;
+  box-shadow: 0 5px 12px #0009, inset 0 1px 0 #ffffff0a;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
 .level-card::before {
@@ -757,10 +687,7 @@ button {
 .level-card.unlocked {
   background: linear-gradient(145deg, #642039, #2a101e 75%);
   border-color: #e34b68;
-  box-shadow:
-    0 0 15px #e22d4b40,
-    0 5px 14px #0009,
-    inset 0 1px 0 #ffffff15;
+  box-shadow: 0 0 15px #e22d4b40, 0 5px 14px #0009, inset 0 1px 0 #ffffff15;
 }
 
 .level-card.unlocked::before {
@@ -785,9 +712,7 @@ button {
 .level-card.completed {
   background: linear-gradient(145deg, #594421, #21170f);
   border-color: #d7b86b;
-  box-shadow:
-    0 0 14px #d7b86b30,
-    0 5px 12px #0009;
+  box-shadow: 0 0 14px #d7b86b30, 0 5px 12px #0009;
 }
 
 .level-card.completed::before {
@@ -821,6 +746,7 @@ button {
 
 .level-card.locked .level-card-number {
   color: #625660;
+  text-shadow: none;
 }
 
 .level-card.locked b,
@@ -837,9 +763,7 @@ button {
 .level-card.boss-level {
   border-color: #d29b45;
   background: linear-gradient(145deg, #51301d, #211018);
-  box-shadow:
-    0 0 17px #d58b303d,
-    0 5px 14px #0009;
+  box-shadow: 0 0 17px #d58b303d, 0 5px 14px #0009;
 }
 
 .level-card.boss-level::before {
@@ -866,16 +790,39 @@ button {
   background: linear-gradient(145deg, #745024, #2c1912);
 }
 
+/* LOCKED BOSS LEVEL - FIXED */
+
+.level-card.boss-level.locked {
+  background: linear-gradient(145deg, #17141a, #0c0a10);
+  border-color: #39313a;
+  opacity: .65;
+  filter: brightness(.65);
+  cursor: not-allowed;
+  box-shadow: inset 0 0 20px #0008;
+}
+
+.level-card.boss-level.locked::before {
+  background: #373039;
+}
+
+.level-card.boss-level.locked .level-card-number {
+  color: #625660;
+  text-shadow: none;
+}
+
+.level-card.boss-level.locked b,
+.level-card.boss-level.locked small {
+  color: #685b65;
+}
+
 /* LEVEL HOVER */
 
 @media (hover: hover) {
   .level-card.unlocked:hover,
   .level-card.completed:hover,
-  .level-card.boss-level:hover {
+  .level-card.boss-level:not(.locked):hover {
     transform: translateY(-3px);
-    box-shadow:
-      0 0 22px #e83a5c66,
-      0 8px 18px #000a;
+    box-shadow: 0 0 22px #e83a5c66, 0 8px 18px #000a;
   }
 }
 
@@ -1078,11 +1025,9 @@ button {
 }
 
 @keyframes introFade {
-  0%,
-  75% {
+  0%, 75% {
     opacity: 1;
   }
-
   100% {
     opacity: 0;
     visibility: hidden;
@@ -1094,8 +1039,6 @@ button {
 ================================= */
 
 @media (max-width: 650px) {
-
-  /* MAIN MENU */
 
   .menu-content {
     width: 94%;
