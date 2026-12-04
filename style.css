@@ -60,13 +60,35 @@ MAIN MENU
   50% { transform: scale(1.045) translateY(-8px); }
 }
 
+/* FIXED PLAY NOW BUTTON */
 .image-play-button {
-  position: absolute; left: 50%; bottom: 12%;
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
   transform: translateX(-50%);
-  width: min(250px, 65vw); height: 75px;
-  background: transparent; z-index: 2;
+  width: min(320px, 80vw);
+  height: 65px;
+  background: rgba(20, 0, 0, 0.85); /* ট্রান্সপারেন্ট লাল-কালো */
+  border: 2px solid #e50925;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  font-family: Arial, sans-serif;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(229, 9, 37, 0.8); /* লাল গ্লো */
+  transition: 0.2s;
 }
-.image-play-button:active { transform: translateX(-50%) scale(.94); }
+
+.image-play-button:active {
+  transform: translateX(-50%) scale(0.92);
+  background: #e50925;
+}
 
 /* =====================================
 LEVEL SELECT (NEW RED THEME)
@@ -79,7 +101,6 @@ LEVEL SELECT (NEW RED THEME)
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* Add your background image here */
   background: linear-gradient(rgba(10, 0, 0, 0.75), rgba(10, 0, 0, 0.85)), url('level-map-bg.png') center/cover no-repeat !important;
   background-color: #1a0505;
 }
@@ -275,7 +296,7 @@ LEVEL SELECT (NEW RED THEME)
   border-radius: 5px;
   cursor: pointer;
   z-index: 10;
-  display: none; /* Hidden from top-left to avoid overlapping badges */
+  display: none;
 }
 
 /* =====================================
@@ -383,6 +404,7 @@ RESPONSIVE MOBILE
   .jump-button { width: 75px; font-size: 12px; }
   .top-left-badges { transform: scale(0.8); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.8); transform-origin: top right; top: 10px; right: 10px; }
+  .image-play-button { height: 55px; font-size: 16px; }
 }
 
 /* =====================================
@@ -410,4 +432,5 @@ LANDSCAPE MODE
   .map-progress { top: 95px; }
   .top-left-badges { transform: scale(0.7); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.7); transform-origin: top right; top: 10px; right: 10px; }
+  .image-play-button { height: 50px; font-size: 14px; bottom: 10%; }
 }
