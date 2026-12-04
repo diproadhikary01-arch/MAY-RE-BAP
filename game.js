@@ -1,11 +1,11 @@
 
 /* =====================================
-   MAY RE BAP - VERSION 4.2
+   TRAP OR DIE - VERSION 4.2
    DIRECT 125 LEVEL SELECT
    UNIQUE TROLL EVENT SYSTEM
    MP3 BACKGROUND MUSIC
    SETTINGS SYSTEM
-   ===================================== */
+===================================== */
 
 (() => {
 "use strict";
