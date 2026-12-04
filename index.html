@@ -1,334 +1,292 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">    <meta name="theme-color" content="#080510">  
+  <meta name="description" content="MAY RE BAP - Horror Troll Platformer">    <title>MAY RE BAP</title>  
+  <link rel="stylesheet" href="style.css">  
+</head>  <body>    <!-- MAIN MENU -->    <main id="mainMenu" class="screen menu-screen">  <img  
+  src="menu-bg.png"  
+  class="menu-background"  
+  alt="MAY RE BAP"  
+>  
+
+<button  
+  id="playBtn"  
+  class="image-play-button"  
+  type="button"  
+  aria-label="Play Now"  
+></button>
+
+  </main>    <!-- LEVEL SELECT MENU -->    <section id="modeMenu" class="screen level-screen hidden">  <div class="level-map-background">  
+
+  <div class="map-editor">  
+    <span class="map-editor-icon">✎</span>  
+    <span>EDITOR <b>DIPROXXY</b></span>  
+  </div>  
+
+  <div class="map-infinity">  
+    <span>∞</span>  
+    <b>INFINITY<br>LEVELS</b>  
+  </div>  
+
+  <div class="map-game-title">MAY RE BAP</div>  
+
+  <!-- TOP ICONS -->  
+  <div class="map-top-icons">  
+
+    <button  
+      id="settingsBtn"  
+      class="map-icon"  
+      type="button"  
+      aria-label="Open Settings"  
+    >⚙</button>  
+
+    <div class="map-icon" aria-hidden="true">▥</div>  
+
+  </div>  
+
+  <!-- PROGRESS -->  
+  <div class="map-progress">  
+    <span id="progressText">1 / 125 UNLOCKED</span>  
+    <span id="pageText">125 LEVELS</span>  
+  </div>  
+
+  <!-- LEVEL GRID -->  
+  <div class="world-map-container">  
+    <div id="levelGrid" class="level-grid world-level-grid"></div>  
+  </div>  
+
+  <!-- BOTTOM BUTTONS -->  
+  <div class="map-bottom-buttons">  
+
+    <button  
+      id="shopBtn"  
+      class="map-bottom-button"  
+      type="button"  
+    >  
+      <span>♙</span> SHOP  
+    </button>  
+
+    <div class="map-bottom-button">  
+      <span>🏆</span> TROPHY  
+    </div>  
+
+  </div>  
+
+  <!-- BACK BUTTON -->  
+  <button  
+    id="modeBackBtn"  
+    class="back-menu-btn"  
+    type="button"  
+  >BACK</button>  
+
+</div>
+
+  </section>    <!-- SETTINGS PANEL -->    <section  
+    id="settingsPanel"  
+    class="settings-overlay hidden"  
+    role="dialog"  
+    aria-modal="true"  
+    aria-labelledby="settingsTitle"  
+  >  <div class="settings-card">  
+
+  <div class="settings-header">  
+
+    <h2 id="settingsTitle">⚙ SETTINGS</h2>  
+
+    <button  
+      id="closeSettingsBtn"  
+      class="settings-close"  
+      type="button"  
+      aria-label="Close Settings"  
+    >✕</button>  
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  </div>  
 
-  <meta name="theme-color" content="#080510">
-  <meta name="description" content="TRAP OR DIE - Horror Troll Platformer">
+  <!-- MUSIC -->  
+  <div class="setting-row">  
 
-  <title>TRAP OR DIE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
+    <span>Music</span>  
 
-  <!-- MAIN MENU -->
-  <main id="mainMenu" class="screen menu-screen">
+    <button  
+      id="settingMusic"  
+      class="setting-toggle"  
+      type="button"  
+      aria-label="Toggle Music"  
+      aria-pressed="false"  
+    >OFF</button>  
 
-    <img
-      src="menu-bg.png"
-      class="menu-background"
-      alt="TRAP OR DIE"
-    >
+  </div>  
 
-    <button
-      id="playBtn"
-      class="image-play-button"
-      type="button"
-      aria-label="Play Now"
-    ></button>
+  <!-- SOUND EFFECTS -->  
+  <div class="setting-row">  
 
-  </main>
+    <span>Sound Effects</span>  
 
+    <button  
+      id="settingSfx"  
+      class="setting-toggle"  
+      type="button"  
+      aria-label="Toggle Sound Effects"  
+      aria-pressed="true"  
+    >ON</button>  
 
-  <!-- LEVEL SELECT MENU -->
-  <section id="modeMenu" class="screen level-screen hidden">
+  </div>  
 
-    <div class="level-map-background">
+  <!-- VOLUME -->  
+  <div class="setting-row volume-row">  
 
-      <div class="map-editor">
-        <span class="map-editor-icon">✎</span>
-        <span>EDITOR <b>DIPROXXY</b></span>
-      </div>
+    <label for="settingVolume">  
+      Volume <b id="volumeValue">65%</b>  
+    </label>  
 
-      <div class="map-infinity">
-        <span>∞</span>
-        <b>INFINITY<br>LEVELS</b>
-      </div>
+    <input  
+      id="settingVolume"  
+      type="range"  
+      min="0"  
+      max="100"  
+      value="65"  
+      aria-label="Game Volume"  
+    >  
 
-      <div class="map-game-title">TRAP OR DIE</div>
+  </div>  
 
-      <!-- TOP ICONS -->
-      <div class="map-top-icons">
+  <!-- ANIMATION -->  
+  <div class="setting-row">  
 
-        <button
-          id="settingsBtn"
-          class="map-icon"
-          type="button"
-          aria-label="Open Settings"
-        >⚙</button>
+    <span>Animation</span>  
 
-        <div class="map-icon" aria-hidden="true">▥</div>
+    <button  
+      id="settingAnimation"  
+      class="setting-toggle"  
+      type="button"  
+      aria-label="Toggle Animation"  
+      aria-pressed="true"  
+    >ON</button>  
 
-      </div>
+  </div>  
 
-      <!-- PROGRESS -->
-      <div class="map-progress">
-        <span id="progressText">1 / 125 UNLOCKED</span>
-        <span id="pageText">125 LEVELS</span>
-      </div>
+  <!-- GRAPHICS QUALITY -->  
+  <div class="setting-row graphics-row">  
 
-      <!-- LEVEL GRID -->
-      <div class="world-map-container">
-        <div id="levelGrid" class="level-grid world-level-grid"></div>
-      </div>
+    <label for="settingGraphics">Graphics Quality</label>  
 
-      <!-- BOTTOM BUTTONS -->
-      <div class="map-bottom-buttons">
+    <select id="settingGraphics">  
+      <option value="low">LOW</option>  
+      <option value="medium" selected>MEDIUM</option>  
+      <option value="high">HIGH</option>  
+    </select>  
 
-        <button
-          id="shopBtn"
-          class="map-bottom-button"
-          type="button"
-        >
-          <span>♙</span> SHOP
-        </button>
+  </div>  
 
-        <div class="map-bottom-button">
-          <span>🏆</span> TROPHY
-        </div>
+  <p class="settings-footer">  
+    MAY RE BAP • GAME SETTINGS  
+  </p>  
 
-      </div>
+</div>
 
-      <!-- BACK BUTTON -->
-      <button
-        id="modeBackBtn"
-        class="back-menu-btn"
-        type="button"
-      >BACK</button>
+  </section>    <!-- GAME SCREEN -->    <section id="gameScreen" class="game-screen hidden">  <!-- GAME HEADER -->  
+<header class="game-header">  
 
-    </div>
-  </section>
+  <button  
+    id="homeBtn"  
+    class="hud-btn"  
+    type="button"  
+  >Ⅱ LEVELS</button>  
 
+  <span id="levelNumber">LEVEL 01</span>  
 
-  <!-- SETTINGS PANEL -->
-  <section
-    id="settingsPanel"
-    class="settings-overlay hidden"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="settingsTitle"
-  >
+  <span id="deathCount">DEATHS: 0</span>  
 
-    <div class="settings-card">
+  <button  
+    id="musicBtn"  
+    class="hud-btn music-btn"  
+    type="button"  
+  >♫ MUSIC OFF</button>  
 
-      <div class="settings-header">
+</header>  
 
-        <h2 id="settingsTitle">⚙ SETTINGS</h2>
+<!-- GAME CANVAS -->  
+<div class="game-container">  
 
-        <button
-          id="closeSettingsBtn"
-          class="settings-close"
-          type="button"
-          aria-label="Close Settings"
-        >✕</button>
+  <canvas  
+    id="gameCanvas"  
+    width="960"  
+    height="540"  
+    aria-label="MAY RE BAP game area"  
+  ></canvas>  
 
-      </div>
+</div>  
 
-      <!-- MUSIC -->
-      <div class="setting-row">
+<!-- MOBILE CONTROLS -->  
+<div class="mobile-controls">  
 
-        <span>Music</span>
+  <div class="movement-controls">  
 
-        <button
-          id="settingMusic"
-          class="setting-toggle"
-          type="button"
-          aria-label="Toggle Music"
-          aria-pressed="false"
-        >OFF</button>
+    <button  
+      id="leftBtn"  
+      class="control-btn"  
+      type="button"  
+      aria-label="Move Left"  
+    >◀</button>  
 
-      </div>
+    <button  
+      id="rightBtn"  
+      class="control-btn"  
+      type="button"  
+      aria-label="Move Right"  
+    >▶</button>  
 
-      <!-- SOUND EFFECTS -->
-      <div class="setting-row">
+  </div>  
 
-        <span>Sound Effects</span>
+  <button  
+    id="jumpBtn"  
+    class="control-btn jump-button"  
+    type="button"  
+    aria-label="Jump"  
+  >JUMP</button>  
 
-        <button
-          id="settingSfx"
-          class="setting-toggle"
-          type="button"
-          aria-label="Toggle Sound Effects"
-          aria-pressed="true"
-        >ON</button>
+</div>  
 
-      </div>
 
-      <!-- VOLUME -->
-      <div class="setting-row volume-row">
+<!-- GAME MESSAGE -->  
+<div id="gameMessage" class="game-message hidden">  
 
-        <label for="settingVolume">
-          Volume <b id="volumeValue">65%</b>
-        </label>
+  <div class="message-card">  
 
-        <input
-          id="settingVolume"
-          type="range"
-          min="0"
-          max="100"
-          value="65"
-          aria-label="Game Volume"
-        >
+    <h2 id="messageTitle">YOU DIED!</h2>  
 
-      </div>
+    <p id="messageText">TRY AGAIN!</p>  
 
-      <!-- ANIMATION -->
-      <div class="setting-row">
+    <button  
+      id="retryBtn"  
+      class="main-btn"  
+      type="button"  
+    >RETRY</button>  
 
-        <span>Animation</span>
+    <button  
+      id="nextBtn"  
+      class="secondary-btn hidden"  
+      type="button"  
+    >NEXT LEVEL</button>  
 
-        <button
-          id="settingAnimation"
-          class="setting-toggle"
-          type="button"
-          aria-label="Toggle Animation"
-          aria-pressed="true"
-        >ON</button>
+    <button  
+      id="messageMenuBtn"  
+      class="secondary-btn"  
+      type="button"  
+    >LEVEL SELECT</button>  
 
-      </div>
+  </div>  
 
-      <!-- GRAPHICS QUALITY -->
-      <div class="setting-row graphics-row">
+</div>
 
-        <label for="settingGraphics">Graphics Quality</label>
+  </section>    <!-- INTRO ANIMATION -->    <div id="introAnimation" class="intro-animation hidden">  <div class="intro-logo">MAY RE BAP</div>  
 
-        <select id="settingGraphics">
-          <option value="low">LOW</option>
-          <option value="medium" selected>MEDIUM</option>
-          <option value="high">HIGH</option>
-        </select>
+<div id="introLevel">LEVEL 01</div>  
 
-      </div>
+<div id="introMode">THE HAUNTED WORLD</div>  
 
-      <p class="settings-footer">
-        TRAP OR DIE • GAME SETTINGS
-      </p>
+<div class="intro-start">GET READY!</div>
 
-    </div>
-  </section>
-
-
-  <!-- GAME SCREEN -->
-  <section id="gameScreen" class="game-screen hidden">
-
-    <!-- GAME HEADER -->
-    <header class="game-header">
-
-      <button
-        id="homeBtn"
-        class="hud-btn"
-        type="button"
-      >Ⅱ LEVELS</button>
-
-      <span id="levelNumber">LEVEL 01</span>
-
-      <span id="deathCount">DEATHS: 0</span>
-
-      <button
-        id="musicBtn"
-        class="hud-btn music-btn"
-        type="button"
-      >♫ MUSIC OFF</button>
-
-    </header>
-
-    <!-- GAME CANVAS -->
-    <div class="game-container">
-
-      <canvas
-        id="gameCanvas"
-        width="960"
-        height="540"
-        aria-label="TRAP OR DIE game area"
-      ></canvas>
-
-    </div>
-
-    <!-- MOBILE CONTROLS -->
-    <div class="mobile-controls">
-
-      <div class="movement-controls">
-
-        <button
-          id="leftBtn"
-          class="control-btn"
-          type="button"
-          aria-label="Move Left"
-        >◀</button>
-
-        <button
-          id="rightBtn"
-          class="control-btn"
-          type="button"
-          aria-label="Move Right"
-        >▶</button>
-
-      </div>
-
-      <button
-        id="jumpBtn"
-        class="control-btn jump-button"
-        type="button"
-        aria-label="Jump"
-      >JUMP</button>
-
-    </div>
-
-
-    <!-- GAME MESSAGE -->
-    <div id="gameMessage" class="game-message hidden">
-
-      <div class="message-card">
-
-        <h2 id="messageTitle">YOU DIED!</h2>
-
-        <p id="messageText">TRY AGAIN!</p>
-
-        <button
-          id="retryBtn"
-          class="main-btn"
-          type="button"
-        >RETRY</button>
-
-        <button
-          id="nextBtn"
-          class="secondary-btn hidden"
-          type="button"
-        >NEXT LEVEL</button>
-
-        <button
-          id="messageMenuBtn"
-          class="secondary-btn"
-          type="button"
-        >LEVEL SELECT</button>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- INTRO ANIMATION -->
-  <div id="introAnimation" class="intro-animation hidden">
-
-    <div class="intro-logo">TRAP OR DIE</div>
-
-    <div id="introLevel">LEVEL 01</div>
-
-    <div id="introMode">THE HAUNTED WORLD</div>
-
-    <div class="intro-start">GET READY!</div>
-
-  </div>
-
-
-  <!-- GAME SCRIPTS -->
-  <script src="levels.js"></script>
-  <script src="game.js"></script>
-
-</body>
-</html>
+  </div>    <!-- GAME SCRIPTS -->    <script src="levels.js"></script>    <script src="game.js"></script>  </body>  
+</html>  
