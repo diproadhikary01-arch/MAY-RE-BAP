@@ -38,7 +38,8 @@ jobs:
         run: |
           mkdir -p www
           test -f funny.mp3
-          cp index.html style.css levels.js game.js funny.mp3 www/
+          test -f menu-bg.png
+          cp index.html style.css levels.js game.js funny.mp3 menu-bg.png www/
 
       - name: Create Capacitor Config
         run: npx cap init "MAY RE BAP" "com.mayrebap.game" --web-dir www
