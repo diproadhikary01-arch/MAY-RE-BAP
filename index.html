@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,9 +19,7 @@
 
 <body>
 
-  <!-- =================================
-       MAIN MENU
-  ================================== -->
+  <!-- MAIN MENU -->
 
   <main id="mainMenu" class="screen menu-screen">
 
@@ -39,36 +38,84 @@
   </main>
 
 
-  <!-- =================================
-       DIRECT LEVEL SELECT
-       01 - 125 LEVELS
-  ================================== -->
+  <!-- DIRECT LEVEL MAP -->
 
   <section
     id="modeMenu"
     class="screen level-screen hidden"
   >
 
-    <!-- HEADER -->
+    <div class="level-map-background">
 
-    <header class="menu-header world-header">
+      <!-- TOP LEFT INFO -->
 
-      <div class="level-brand">
-        <h2>MAY RE BAP</h2>
-        <span>THE HAUNTED WORLD</span>
+      <div class="map-editor">
+        <span class="map-editor-icon">✎</span>
+        <span>
+          EDITOR
+          <b>DIPROXXY</b>
+        </span>
       </div>
 
-      <div class="world-progress">
+      <div class="map-infinity">
+        <span>∞</span>
+        <b>INFINITY<br>LEVELS</b>
+      </div>
 
-        <span id="progressText">
-          1 / 125 UNLOCKED
-        </span>
 
-        <span id="pageText">
-          125 LEVELS
-        </span>
+      <!-- GAME TITLE -->
+
+      <div class="map-game-title">
+        MAY RE BAP
+      </div>
+
+
+      <!-- TOP RIGHT DECORATION -->
+
+      <div class="map-top-icons">
+        <div class="map-icon">⚙</div>
+        <div class="map-icon">▥</div>
+      </div>
+
+
+      <!-- LEVEL PROGRESS -->
+
+      <div class="map-progress">
+        <span id="progressText">1 / 125 UNLOCKED</span>
+        <span id="pageText">125 LEVELS</span>
+      </div>
+
+
+      <!-- LEVEL PATH -->
+
+      <div class="world-map-container">
+
+        <div
+          id="levelGrid"
+          class="level-grid world-level-grid"
+        ></div>
 
       </div>
+
+
+      <!-- BOTTOM BUTTONS -->
+
+      <div class="map-bottom-buttons">
+
+        <div class="map-bottom-button">
+          <span>♙</span>
+          SHOP
+        </div>
+
+        <div class="map-bottom-button">
+          <span>🏆</span>
+          TROPHY
+        </div>
+
+      </div>
+
+
+      <!-- BACK BUTTON -->
 
       <button
         id="modeBackBtn"
@@ -77,76 +124,27 @@
         BACK
       </button>
 
-    </header>
-
-
-    <!-- LEVEL TITLE -->
-
-    <div class="world-title">
-
-      <h1>CHOOSE YOUR LEVEL</h1>
-
-      <p>
-        125 LEVELS · SURVIVE IF YOU CAN
-      </p>
-
-    </div>
-
-
-    <!-- LEVEL GRID -->
-
-    <div class="world-map-container">
-
-      <div
-        id="levelGrid"
-        class="level-grid world-level-grid"
-      ></div>
-
-    </div>
-
-
-    <!-- LEVEL LEGEND -->
-
-    <div class="world-footer">
-
-      <span>RED = UNLOCKED</span>
-
-      <span>DARK = LOCKED</span>
-
-      <span>GOLD = CLEARED</span>
-
     </div>
 
   </section>
 
 
-  <!-- =================================
-       GAME SCREEN
-  ================================== -->
+  <!-- GAME SCREEN -->
 
   <section
     id="gameScreen"
     class="game-screen hidden"
   >
 
-    <!-- GAME HEADER -->
-
     <header class="game-header">
 
-      <button
-        id="homeBtn"
-        class="hud-btn"
-      >
+      <button id="homeBtn" class="hud-btn">
         Ⅱ LEVELS
       </button>
 
-      <span id="levelNumber">
-        LEVEL 01
-      </span>
+      <span id="levelNumber">LEVEL 01</span>
 
-      <span id="deathCount">
-        DEATHS: 0
-      </span>
+      <span id="deathCount">DEATHS: 0</span>
 
       <button
         id="musicBtn"
@@ -214,14 +212,9 @@
 
       <div class="message-card">
 
-        <h2 id="messageTitle">
-          YOU DIED!
-        </h2>
+        <h2 id="messageTitle">YOU DIED!</h2>
 
-        <p id="messageText">
-          TRY AGAIN!
-        </p>
-
+        <p id="messageText">TRY AGAIN!</p>
 
         <button
           id="retryBtn"
@@ -230,14 +223,12 @@
           RETRY
         </button>
 
-
         <button
           id="nextBtn"
           class="secondary-btn hidden"
         >
           NEXT LEVEL
         </button>
-
 
         <button
           id="messageMenuBtn"
@@ -253,37 +244,25 @@
   </section>
 
 
-  <!-- =================================
-       INTRO ANIMATION
-  ================================== -->
+  <!-- INTRO ANIMATION -->
 
   <div
     id="introAnimation"
     class="intro-animation hidden"
   >
 
-    <div class="intro-logo">
-      MAY RE BAP
-    </div>
+    <div class="intro-logo">MAY RE BAP</div>
 
-    <div id="introLevel">
-      LEVEL 01
-    </div>
+    <div id="introLevel">LEVEL 01</div>
 
-    <div id="introMode">
-      THE HAUNTED WORLD
-    </div>
+    <div id="introMode">THE HAUNTED WORLD</div>
 
-    <div class="intro-start">
-      GET READY!
-    </div>
+    <div class="intro-start">GET READY!</div>
 
   </div>
 
 
-  <!-- =================================
-       GAME SCRIPTS
-  ================================== -->
+  <!-- GAME SCRIPTS -->
 
   <script src="levels.js"></script>
   <script src="game.js"></script>
