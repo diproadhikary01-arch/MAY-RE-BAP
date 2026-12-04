@@ -1,4 +1,3 @@
-
 /* MAY RE BAP - 125 LEVELS + UNIQUE TROLL EVENT DATA */
 
 (() => {
@@ -28,8 +27,9 @@ const patterns = [
 [{type:"hiddenSpike",x:230,width:48},{type:"spike",x:430,width:48},{type:"hiddenSpike",x:680,width:48},{type:"platform",x:330,y:370,width:105}]
 ];
 
+// FAKE EXIT REMOVED
 const eventTypes = [
-"fakeExit","vanishExit","fakeSpike","vanishingPlatform",
+"vanishExit","fakeSpike","vanishingPlatform",
 "surpriseBlock","movingExit","fakeWin","doubleFakeExit",
 "reverseControls","decoyDoor","fallingFloor","teleportDoor",
 "fakePlatform","trapReveal","tinyDetour","doorBlink",
