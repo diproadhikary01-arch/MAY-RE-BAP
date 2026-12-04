@@ -27,13 +27,14 @@ const patterns = [
 [{type:"hiddenSpike",x:230,width:48},{type:"spike",x:430,width:48},{type:"hiddenSpike",x:680,width:48},{type:"platform",x:330,y:370,width:105}]
 ];
 
-// FAKE EXIT REMOVED
+// "doubleFakeExit" এখান থেকে রিমুভ করা হয়েছে
 const eventTypes = [
 "vanishExit","fakeSpike","vanishingPlatform",
-"surpriseBlock","movingExit","fakeWin","doubleFakeExit",
+"surpriseBlock","movingExit","fakeWin", // doubleFakeExit বাদ
 "reverseControls","decoyDoor","fallingFloor","teleportDoor",
 "fakePlatform","trapReveal","tinyDetour","doorBlink",
-"baitCoin","shakyPlatform","lateSpike","switchDoor"
+"baitCoin","shakyPlatform","lateSpike","switchDoor",
+"fallingFloorTrap","fallingCeilingTrap" // নতুন ট্র্যাপ যোগ করা হলো
 ];
 
 const allLevels = [];
@@ -133,7 +134,7 @@ allLevels.push({
 id,
 stage,
 inStage,
-name: LEVEL ${id},
+name: `LEVEL ${id}`,
 theme: themes[stage - 1],
 ground,
 worldWidth: 1250 + stage * 12,
