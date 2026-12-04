@@ -1,4 +1,3 @@
-
 /* =====================================
    MAY RE BAP - VERSION 4.0
    25 STAGES / 125 LEVELS
@@ -66,6 +65,7 @@ let trollFlash=0;
 let trollReverseTime=0;
 let trollShakeTime=0;
 let trollDoorVisible=true;
+let vanishDoorTimer=null;
 
 function showScreen(name){
  Object.values(screens).forEach(s=>s.classList.add("hidden"));
@@ -165,6 +165,11 @@ function startGame(id){
  if(id<1||id>TOTAL_LEVELS||id>unlocked||!levels[id-1])return;
 
  running=false;
+
+ if(vanishDoorTimer!==null){
+  clearTimeout(vanishDoorTimer);
+  vanishDoorTimer=null;
+ }
 
  currentLevel=id;
  currentStage=stageFor(id);
@@ -302,16 +307,31 @@ function triggerTroll(){
 
  switch(e.type){
 
-  // FAKE EXIT REMOVED
+  // FAKE EXIT DOES NOTHING
   case "fakeExit":
   case "none":
    break;
 
-  case "vanishExit":
+  case "vanishExit":{
    trollDoorVisible=false;
    world.exit.x+=a;
    sayTroll("WHERE DID THE DOOR GO?! 👻");
+
+   const eventWorld=world;
+
+   if(vanishDoorTimer!==null){
+    clearTimeout(vanishDoorTimer);
+   }
+
+   vanishDoorTimer=setTimeout(()=>{
+    if(world===eventWorld){
+     trollDoorVisible=true;
+    }
+    vanishDoorTimer=null;
+   },1200);
+
    break;
+  }
 
   case "fakeSpike":
    world.traps.push({
@@ -418,17 +438,20 @@ function triggerTroll(){
    sayTroll("A LITTLE DETOUR! 😂");
    break;
 
-  case "doorBlink":
+  case "doorBlink":{
    trollDoorVisible=false;
 
+   const eventWorld=world;
+
    setTimeout(()=>{
-    if(world&&world.trollEvent&&world.trollEvent.used){
+    if(world===eventWorld){
      trollDoorVisible=true;
     }
    },850);
 
    sayTroll("DID YOUR EYES JUST LIE?");
    break;
+  }
 
   case "baitCoin":
    world.traps.push({
@@ -484,7 +507,6 @@ function triggerTroll(){
    sayTroll("THE BOSS HAS ONE LAST TRICK! 👑");
    break;
 
-  // UNKNOWN EVENTS DO NOTHING
   default:
    break;
  }
