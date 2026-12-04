@@ -44,7 +44,7 @@ button { cursor: pointer; color: var(--white); border: none; outline: none; }
 }
 
 /* =====================================
-MAIN MENU
+MAIN MENU & INVISIBLE PLAY BUTTON
 ===================================== */
 
 .menu-screen { background: #080510; display: flex; align-items: center; justify-content: center; }
@@ -60,34 +60,25 @@ MAIN MENU
   50% { transform: scale(1.045) translateY(-8px); }
 }
 
-/* FIXED PLAY NOW BUTTON */
+/* অদৃশ্য বাটন - ছবির PLAY NOW এর ওপর বসে কাজ করবে */
 .image-play-button {
   position: absolute;
   left: 50%;
-  bottom: 15%;
+  bottom: 22%; /* ছবির বাটনের সাথে মেলানোর জন্য */
   transform: translateX(-50%);
-  width: min(320px, 80vw);
-  height: 65px;
-  background: rgba(20, 0, 0, 0.85); /* ট্রান্সপারেন্ট লাল-কালো */
-  border: 2px solid #e50925;
-  border-radius: 10px;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 900;
-  font-family: Arial, sans-serif;
-  letter-spacing: 2px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: min(300px, 75vw);
+  height: 70px;
+  background: transparent !important;
+  border: none !important;
+  color: transparent !important;
+  box-shadow: none !important;
   cursor: pointer;
-  z-index: 2;
-  box-shadow: 0 0 15px rgba(229, 9, 37, 0.8); /* লাল গ্লো */
-  transition: 0.2s;
+  z-index: 10;
 }
 
 .image-play-button:active {
-  transform: translateX(-50%) scale(0.92);
-  background: #e50925;
+  transform: translateX(-50%) scale(0.95);
+  background: rgba(255, 0, 0, 0.15) !important; /* চাপ দিলে হালকা লাল হবে */
 }
 
 /* =====================================
@@ -404,7 +395,12 @@ RESPONSIVE MOBILE
   .jump-button { width: 75px; font-size: 12px; }
   .top-left-badges { transform: scale(0.8); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.8); transform-origin: top right; top: 10px; right: 10px; }
-  .image-play-button { height: 55px; font-size: 16px; }
+  
+  /* মোবাইলে বাটনের পজিশন */
+  .image-play-button {
+    height: 60px;
+    bottom: 20%;
+  }
 }
 
 /* =====================================
@@ -432,5 +428,10 @@ LANDSCAPE MODE
   .map-progress { top: 95px; }
   .top-left-badges { transform: scale(0.7); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.7); transform-origin: top right; top: 10px; right: 10px; }
-  .image-play-button { height: 50px; font-size: 14px; bottom: 10%; }
+  
+  /* ল্যান্ডস্কেপ মোডে বাটনের পজিশন */
+  .image-play-button {
+    height: 50px;
+    bottom: 15%;
+  }
 }
