@@ -15,8 +15,14 @@
   <main id="mainMenu" class="screen menu-screen">
     <img src="menu-bg.png" class="menu-background" alt="MAY RE BAP">
     
-    <!-- FIXED PLAY BUTTON (এখানে কোনো লেখা থাকবে না) -->
-    <button id="playBtn" class="image-play-button" type="button" aria-label="Play Now"></button>
+    <!-- FIXED PLAY BUTTON WITH ONCLICK -->
+    <button 
+      id="playBtn" 
+      class="image-play-button" 
+      type="button" 
+      aria-label="Play Now"
+      onclick="document.getElementById('mainMenu').classList.add('hidden'); document.getElementById('modeMenu').classList.remove('hidden');"
+    ></button>
   </main>
 
   <!-- LEVEL SELECT MENU -->
