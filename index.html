@@ -3,26 +3,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
   <meta name="theme-color" content="#080510">
   <meta name="description" content="MAY RE BAP - Horror Troll Platformer">
 
   <title>MAY RE BAP</title>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
   <!-- MAIN MENU -->
-
   <main id="mainMenu" class="screen menu-screen">
-
     <img
       src="menu-bg.png"
       class="menu-background"
@@ -32,29 +25,20 @@
     <button
       id="playBtn"
       class="image-play-button"
+      type="button"
       aria-label="Play Now"
     ></button>
-
   </main>
 
 
-  <!-- DIRECT LEVEL MAP -->
-
-  <section
-    id="modeMenu"
-    class="screen level-screen hidden"
-  >
+  <!-- LEVEL SELECT MENU -->
+  <section id="modeMenu" class="screen level-screen hidden">
 
     <div class="level-map-background">
 
-      <!-- TOP LEFT INFO -->
-
       <div class="map-editor">
         <span class="map-editor-icon">✎</span>
-        <span>
-          EDITOR
-          <b>DIPROXXY</b>
-        </span>
+        <span>EDITOR <b>DIPROXXY</b></span>
       </div>
 
       <div class="map-infinity">
@@ -62,85 +46,154 @@
         <b>INFINITY<br>LEVELS</b>
       </div>
 
-
-      <!-- GAME TITLE -->
-
-      <div class="map-game-title">
-        MAY RE BAP
-      </div>
-
-
-      <!-- TOP RIGHT DECORATION -->
+      <div class="map-game-title">MAY RE BAP</div>
 
       <div class="map-top-icons">
-        <div class="map-icon">⚙</div>
-        <div class="map-icon">▥</div>
+        <button
+          id="settingsBtn"
+          class="map-icon"
+          type="button"
+          aria-label="Open Settings"
+        >⚙</button>
+
+        <div class="map-icon" aria-hidden="true">▥</div>
       </div>
-
-
-      <!-- LEVEL PROGRESS -->
 
       <div class="map-progress">
         <span id="progressText">1 / 125 UNLOCKED</span>
         <span id="pageText">125 LEVELS</span>
       </div>
 
-
-      <!-- LEVEL PATH -->
-
       <div class="world-map-container">
-
-        <div
-          id="levelGrid"
-          class="level-grid world-level-grid"
-        ></div>
-
+        <div id="levelGrid" class="level-grid world-level-grid"></div>
       </div>
-
-
-      <!-- BOTTOM BUTTONS -->
 
       <div class="map-bottom-buttons">
-
         <div class="map-bottom-button">
-          <span>♙</span>
-          SHOP
+          <span>♙</span> SHOP
         </div>
 
         <div class="map-bottom-button">
-          <span>🏆</span>
-          TROPHY
+          <span>🏆</span> TROPHY
         </div>
-
       </div>
-
-
-      <!-- BACK BUTTON -->
 
       <button
         id="modeBackBtn"
         class="back-menu-btn"
-      >
-        BACK
-      </button>
+        type="button"
+      >BACK</button>
 
     </div>
+  </section>
 
+
+  <!-- SETTINGS PANEL -->
+  <section
+    id="settingsPanel"
+    class="settings-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsTitle"
+  >
+
+    <div class="settings-card">
+
+      <div class="settings-header">
+        <h2 id="settingsTitle">⚙ SETTINGS</h2>
+
+        <button
+          id="closeSettingsBtn"
+          class="settings-close"
+          type="button"
+          aria-label="Close Settings"
+        >✕</button>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="setting-row">
+        <span>Music</span>
+
+        <button
+          id="settingMusic"
+          class="setting-toggle"
+          type="button"
+          aria-label="Toggle Music"
+          aria-pressed="false"
+        >OFF</button>
+      </div>
+
+      <!-- SOUND EFFECTS -->
+      <div class="setting-row">
+        <span>Sound Effects</span>
+
+        <button
+          id="settingSfx"
+          class="setting-toggle"
+          type="button"
+          aria-label="Toggle Sound Effects"
+          aria-pressed="true"
+        >ON</button>
+      </div>
+
+      <!-- VOLUME -->
+      <div class="setting-row volume-row">
+        <label for="settingVolume">
+          Volume <b id="volumeValue">65%</b>
+        </label>
+
+        <input
+          id="settingVolume"
+          type="range"
+          min="0"
+          max="100"
+          value="65"
+          aria-label="Game Volume"
+        >
+      </div>
+
+      <!-- ANIMATION -->
+      <div class="setting-row">
+        <span>Animation</span>
+
+        <button
+          id="settingAnimation"
+          class="setting-toggle"
+          type="button"
+          aria-label="Toggle Animation"
+          aria-pressed="true"
+        >ON</button>
+      </div>
+
+      <!-- GRAPHICS QUALITY -->
+      <div class="setting-row graphics-row">
+        <label for="settingGraphics">Graphics Quality</label>
+
+        <select id="settingGraphics">
+          <option value="low">LOW</option>
+          <option value="medium" selected>MEDIUM</option>
+          <option value="high">HIGH</option>
+        </select>
+      </div>
+
+      <p class="settings-footer">
+        MAY RE BAP • GAME SETTINGS
+      </p>
+
+    </div>
   </section>
 
 
   <!-- GAME SCREEN -->
-
-  <section
-    id="gameScreen"
-    class="game-screen hidden"
-  >
+  <section id="gameScreen" class="game-screen hidden">
 
     <header class="game-header">
 
-      <button id="homeBtn" class="hud-btn">
-        Ⅱ LEVELS
-      </button>
+      <button
+        id="homeBtn"
+        class="hud-btn"
+        type="button"
+      >Ⅱ LEVELS</button>
 
       <span id="levelNumber">LEVEL 01</span>
 
@@ -149,66 +202,51 @@
       <button
         id="musicBtn"
         class="hud-btn music-btn"
-      >
-        ♫ MUSIC OFF
-      </button>
+        type="button"
+      >♫ MUSIC OFF</button>
 
     </header>
 
-
-    <!-- GAME CANVAS -->
-
     <div class="game-container">
-
       <canvas
         id="gameCanvas"
         width="960"
         height="540"
+        aria-label="MAY RE BAP game area"
       ></canvas>
-
     </div>
 
-
     <!-- MOBILE CONTROLS -->
-
     <div class="mobile-controls">
 
       <div class="movement-controls">
-
         <button
           id="leftBtn"
           class="control-btn"
+          type="button"
           aria-label="Move Left"
-        >
-          ◀
-        </button>
+        >◀</button>
 
         <button
           id="rightBtn"
           class="control-btn"
+          type="button"
           aria-label="Move Right"
-        >
-          ▶
-        </button>
-
+        >▶</button>
       </div>
 
       <button
         id="jumpBtn"
         class="control-btn jump-button"
-      >
-        JUMP
-      </button>
+        type="button"
+        aria-label="Jump"
+      >JUMP</button>
 
     </div>
 
 
     <!-- GAME MESSAGE -->
-
-    <div
-      id="gameMessage"
-      class="game-message hidden"
-    >
+    <div id="gameMessage" class="game-message hidden">
 
       <div class="message-card">
 
@@ -219,37 +257,29 @@
         <button
           id="retryBtn"
           class="main-btn"
-        >
-          RETRY
-        </button>
+          type="button"
+        >RETRY</button>
 
         <button
           id="nextBtn"
           class="secondary-btn hidden"
-        >
-          NEXT LEVEL
-        </button>
+          type="button"
+        >NEXT LEVEL</button>
 
         <button
           id="messageMenuBtn"
           class="secondary-btn"
-        >
-          LEVEL SELECT
-        </button>
+          type="button"
+        >LEVEL SELECT</button>
 
       </div>
-
     </div>
 
   </section>
 
 
   <!-- INTRO ANIMATION -->
-
-  <div
-    id="introAnimation"
-    class="intro-animation hidden"
-  >
+  <div id="introAnimation" class="intro-animation hidden">
 
     <div class="intro-logo">MAY RE BAP</div>
 
@@ -263,7 +293,6 @@
 
 
   <!-- GAME SCRIPTS -->
-
   <script src="levels.js"></script>
   <script src="game.js"></script>
 
