@@ -1,9 +1,11 @@
+
 /* =====================================
    MAY RE BAP - VERSION 4.0
    25 STAGES / 125 LEVELS
    UNIQUE TROLL EVENT SYSTEM
    MP3 BACKGROUND MUSIC
    FAKE EXIT REMOVED
+   UPDATE NOTICE REMOVED
 ===================================== */
 
 (() => {
@@ -953,39 +955,9 @@ window.addEventListener("keyup",e=>{
  }
 });
 
-/* UPDATE NOTICE */
-
-const UPDATE_VERSION="4.0";
-const UPDATE_SAVE_KEY="mrb_seen_update_version";
-
-function showUpdateNotice(){
- const n=$("updateNotice");
-
- if(
-  n&&
-  localStorage.getItem(UPDATE_SAVE_KEY)!==UPDATE_VERSION
- ){
-  n.classList.remove("hidden");
- }
-}
-
-const updateGotIt=$("updateGotIt");
-
-if(updateGotIt){
- updateGotIt.addEventListener("click",()=>{
-  localStorage.setItem(
-   UPDATE_SAVE_KEY,
-   UPDATE_VERSION
-  );
-
-  $("updateNotice").classList.add("hidden");
- });
-}
-
 /* INITIALIZE */
 
 renderWorld();
 showScreen("main");
-showUpdateNotice();
 
 })();
