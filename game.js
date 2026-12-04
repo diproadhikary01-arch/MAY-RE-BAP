@@ -611,8 +611,6 @@ function triggerTroll() {
    trollDoorVisible = false;
    world.exit.x += a;
 
-   sayTroll("WHERE DID THE DOOR GO?! 👻");
-
    const eventWorld = world;
 
    if (vanishDoorTimer !== null) {
@@ -676,12 +674,6 @@ function triggerTroll() {
 
    world.exit.x += a + 90;
    sayTroll("THE EXIT IS RUNNING AWAY!");
-   break;
-
-  case "fakeWin":
-
-   world.exit.x += a;
-   sayTroll("LEVEL CLEARED!... JUST KIDDING! 😂");
    break;
 
   case "doubleFakeExit":
