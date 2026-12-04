@@ -1,7 +1,7 @@
 
 /* =====================================
-   MAY RE BAP - VERSION 4.0
-   25 STAGES / 125 LEVELS
+   MAY RE BAP - VERSION 4.1
+   DIRECT 125 LEVEL SELECT
    UNIQUE TROLL EVENT SYSTEM
    MP3 BACKGROUND MUSIC
    FAKE EXIT REMOVED
@@ -22,7 +22,6 @@ const $ = id => document.getElementById(id);
 const screens = {
  main: $("mainMenu"),
  world: $("modeMenu"),
- stage: $("stageMenu"),
  game: $("gameScreen")
 };
 
@@ -113,92 +112,48 @@ function saveProgress() {
  localStorage.setItem(SAVE_KEY, String(unlocked));
 }
 
-/* WORLD MAP */
+/* DIRECT 125 LEVEL SELECT */
 
 function renderWorld() {
  $("progressText").textContent =
   `${unlocked} / ${TOTAL_LEVELS} UNLOCKED`;
 
  $("pageText").textContent =
-  `${TOTAL_STAGES} STAGES`;
+  `${TOTAL_LEVELS} LEVELS`;
 
  const grid = $("levelGrid");
  grid.innerHTML = "";
 
- for (let s = 1; s <= TOTAL_STAGES; s++) {
-  const first = (s - 1) * 5 + 1;
-  const open = first <= unlocked;
-  const done = unlocked > first + 4;
-  const boss = s % 5 === 0;
-
-  const b = document.createElement("button");
-
-  b.className = "world-door " +
-   (open ? "unlocked " : "locked ") +
-   (done ? "completed " : "") +
-   (boss ? "boss-door" : "");
-
-  b.innerHTML = `
-   <span class="door-icon">${boss ? "♛" : "▣"}</span>
-   <span class="door-number">STAGE ${String(s).padStart(2, "0")}</span>
-   <small>${done ? "CLEARED" : open ? "ENTER" : "LOCKED"}</small>
-  `;
-
-  b.disabled = !open;
-  b.addEventListener("click", () => openStage(s));
-
-  grid.appendChild(b);
- }
-}
-
-/* STAGE LEVEL SELECT */
-
-function openStage(stage) {
- currentStage = stage;
-
- $("stageHeading").textContent = `STAGE ${stage}`;
- $("stageTheme").textContent =
-  themes[stage - 1] || "THE UNKNOWN";
-
- const first = (stage - 1) * 5 + 1;
-
- const cleared = Math.max(
-  0,
-  Math.min(5, unlocked - first)
- );
-
- $("stageProgress").textContent =
-  `${cleared} / 5 CLEARED`;
-
- const grid = $("stageLevelGrid");
- grid.innerHTML = "";
-
- for (let i = 1; i <= 5; i++) {
-  const id = first + i - 1;
+ for (let id = 1; id <= TOTAL_LEVELS; id++) {
   const open = id <= unlocked;
   const done = id < unlocked;
-  const boss = stage % 5 === 0 && i === 5;
+  const boss = id % 25 === 0;
 
   const b = document.createElement("button");
 
-  b.className = "stage-level-btn " +
+  b.className = "level-card " +
    (open ? "unlocked " : "locked ") +
    (done ? "completed " : "") +
-   (boss ? "boss-door" : "");
+   (boss ? "boss-level" : "");
 
   b.innerHTML = `
-   <span>${boss ? "♛" : String(i).padStart(2, "0")}</span>
-   <b>${boss ? "BOSS LEVEL" : `LEVEL ${i}`}</b>
-   <small>${done ? "CLEARED" : open ? "PLAY" : "LOCKED"}</small>
+   <span class="level-card-number">
+    ${String(id).padStart(2, "0")}
+   </span>
+   <b>${boss ? "BOSS" : "LEVEL"}</b>
+   <small>
+    ${done ? "CLEARED" : open ? "PLAY" : "LOCKED"}
+   </small>
   `;
 
   b.disabled = !open;
-  b.addEventListener("click", () => startGame(id));
+
+  b.addEventListener("click", () => {
+   startGame(id);
+  });
 
   grid.appendChild(b);
  }
- 
- showScreen("stage");
 }
 
 function showWorld() {
@@ -265,9 +220,11 @@ function startGame(id) {
  keys.right = false;
  jumpQueued = false;
 
+ const isBossLevel = world.isBoss || id % 25 === 0;
+
  $("levelNumber").textContent =
-  `STAGE ${currentStage} · LEVEL ${world.inStage}` +
-  (world.isBoss ? " · BOSS" : "");
+  `LEVEL ${String(id).padStart(2, "0")}` +
+  (isBossLevel ? " · BOSS" : "");
 
  $("deathCount").textContent = "DEATHS: 0";
  $("gameMessage").classList.add("hidden");
@@ -278,7 +235,8 @@ function startGame(id) {
  const token = ++introToken;
 
  $("introLevel").textContent =
-  `STAGE ${currentStage} · LEVEL ${world.inStage}`;
+  `LEVEL ${String(id).padStart(2, "0")}` +
+  (isBossLevel ? " · BOSS" : "");
 
  $("introMode").textContent = world.theme;
 
@@ -309,7 +267,7 @@ function die() {
  $("retryBtn").classList.remove("hidden");
  $("nextBtn").classList.add("hidden");
 
- $("messageMenuBtn").textContent = "STAGE MAP";
+ $("messageMenuBtn").textContent = "LEVEL SELECT";
  $("gameMessage").classList.remove("hidden");
 }
 
@@ -321,15 +279,15 @@ function win() {
  running = false;
  saveProgress();
 
- const complete = world.inStage === 5;
+ const isBossLevel = world.isBoss || currentLevel % 25 === 0;
 
  $("messageTitle").textContent =
-  world.isBoss ? "BOSS DEFEATED!" : "LEVEL CLEARED!";
+  isBossLevel ? "BOSS DEFEATED!" : "LEVEL CLEARED!";
 
  $("messageText").textContent =
-  complete
-   ? "STAGE CLEARED! THE NEXT STAGE IS UNLOCKED."
-   : "YOU SURVIVED THIS LEVEL.";
+  currentLevel < TOTAL_LEVELS
+   ? `LEVEL ${String(currentLevel + 1).padStart(2, "0")} UNLOCKED!`
+   : "YOU COMPLETED ALL 125 LEVELS!";
 
  $("retryBtn").classList.add("hidden");
 
@@ -337,12 +295,9 @@ function win() {
   $("nextBtn").classList.remove("hidden");
  } else {
   $("nextBtn").classList.add("hidden");
-
-  $("messageText").textContent =
-   "YOU COMPLETED ALL 125 LEVELS!";
  }
 
- $("messageMenuBtn").textContent = "STAGE MAP";
+ $("messageMenuBtn").textContent = "LEVEL SELECT";
  $("gameMessage").classList.remove("hidden");
 }
 
@@ -368,7 +323,6 @@ function triggerTroll() {
 
  switch (e.type) {
 
-  // FAKE EXIT DOES NOTHING
   case "fakeExit":
   case "none":
    break;
@@ -978,29 +932,22 @@ async function toggleMusic() {
 
 /* MENU BUTTONS */
 
-/* PLAY NOW */
+/* PLAY GAME */
 
 $("playBtn").addEventListener("click", showWorld);
 
-$("modeBackBtn").addEventListener(
- "click",
- () => showScreen("main")
-);
-
-$("stageBackBtn").addEventListener(
- "click",
- showWorld
-);
+$("modeBackBtn").addEventListener("click", () => {
+ showScreen("main");
+});
 
 $("homeBtn").addEventListener("click", () => {
  running = false;
  showWorld();
 });
 
-$("retryBtn").addEventListener(
- "click",
- () => startGame(currentLevel)
-);
+$("retryBtn").addEventListener("click", () => {
+ startGame(currentLevel);
+});
 
 $("nextBtn").addEventListener("click", () => {
  if (currentLevel < TOTAL_LEVELS) {
@@ -1010,13 +957,10 @@ $("nextBtn").addEventListener("click", () => {
 
 $("messageMenuBtn").addEventListener("click", () => {
  running = false;
- openStage(currentStage);
+ showWorld();
 });
 
-$("musicBtn").addEventListener(
- "click",
- toggleMusic
-);
+$("musicBtn").addEventListener("click", toggleMusic);
 
 $("musicBtn").textContent = "♫ MUSIC OFF";
 
