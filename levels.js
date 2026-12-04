@@ -1,4 +1,5 @@
-/* MAY RE BAP - 125 LEVELS + UNIQUE TROLL EVENT DATA */
+
+/* TRAP OR DIE - 125 LEVELS + UNIQUE TROLL EVENT DATA */
 
 (() => {
 "use strict";
@@ -27,13 +28,24 @@ const patterns = [
 [{type:"hiddenSpike",x:230,width:48},{type:"spike",x:430,width:48},{type:"hiddenSpike",x:680,width:48},{type:"platform",x:330,y:370,width:105}]
 ];
 
-// FAKE EXIT REMOVED
 const eventTypes = [
-"vanishExit","fakeSpike","vanishingPlatform",
-"surpriseBlock","movingExit","fakeWin","doubleFakeExit",
-"reverseControls","decoyDoor","fallingFloor","teleportDoor",
-"fakePlatform","trapReveal","tinyDetour","doorBlink",
-"baitCoin","shakyPlatform","lateSpike","switchDoor"
+"vanishExit",
+"fakeSpike",
+"vanishingPlatform",
+"surpriseBlock",
+"movingExit",
+"reverseControls",
+"decoyDoor",
+"fallingFloor",
+"teleportDoor",
+"fakePlatform",
+"trapReveal",
+"tinyDetour",
+"doorBlink",
+"baitCoin",
+"shakyPlatform",
+"lateSpike",
+"switchDoor"
 ];
 
 const allLevels = [];
