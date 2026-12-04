@@ -49,12 +49,8 @@ let settings = { ...defaultSettings };
 
 try {
   const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-
   if (saved && typeof saved === "object") {
-    settings = {
-      ...defaultSettings,
-      ...saved
-    };
+    settings = { ...defaultSettings, ...saved };
   }
 } catch (error) {
   console.warn("Settings could not be loaded.");
@@ -63,11 +59,7 @@ try {
 settings.music = Boolean(settings.music);
 settings.sfx = Boolean(settings.sfx);
 settings.animation = Boolean(settings.animation);
-
-settings.volume = Math.max(
-  0,
-  Math.min(100, Number(settings.volume) || 0)
-);
+settings.volume = Math.max(0, Math.min(100, Number(settings.volume) || 0));
 
 if (!["low", "medium", "high"].includes(settings.graphics)) {
   settings.graphics = "medium";
@@ -75,24 +67,20 @@ if (!["low", "medium", "high"].includes(settings.graphics)) {
 
 function saveSettings() {
   try {
-    localStorage.setItem(
-      SETTINGS_KEY,
-      JSON.stringify(settings)
-    );
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch (error) {
     console.warn("Settings could not be saved.");
   }
 }
 
-/* SETTINGS ELEMENTS */
-
 const settingsPanel = $("settingsPanel");
 
 function updateToggle(id, enabled) {
   const button = $(id);
-
-  button.textContent = enabled ? "ON" : "OFF";
-  button.setAttribute("aria-pressed", String(enabled));
+  if(button) {
+    button.textContent = enabled ? "ON" : "OFF";
+    button.setAttribute("aria-pressed", String(enabled));
+  }
 }
 
 function applySettings() {
@@ -100,15 +88,11 @@ function applySettings() {
   updateToggle("settingSfx", settings.sfx);
   updateToggle("settingAnimation", settings.animation);
 
-  $("settingVolume").value = settings.volume;
-  $("volumeValue").textContent = `${settings.volume}%`;
+  if($("settingVolume")) $("settingVolume").value = settings.volume;
+  if($("volumeValue")) $("volumeValue").textContent = `${settings.volume}%`;
+  if($("settingGraphics")) $("settingGraphics").value = settings.graphics;
 
-  $("settingGraphics").value = settings.graphics;
-
-  document.body.classList.toggle(
-    "no-game-animation",
-    !settings.animation
-  );
+  document.body.classList.toggle("no-game-animation", !settings.animation);
 
   funnyMusic.volume = settings.volume / 100;
 
@@ -121,98 +105,73 @@ function applySettings() {
   saveSettings();
 }
 
-/* OPEN SETTINGS */
-
-$("settingsBtn").addEventListener("click", () => {
-  settingsPanel.classList.remove("hidden");
-});
-
-/* CLOSE SETTINGS */
+if($("settingsBtn")) {
+  $("settingsBtn").addEventListener("click", () => {
+    settingsPanel.classList.remove("hidden");
+  });
+}
 
 function closeSettings() {
   settingsPanel.classList.add("hidden");
 }
 
-$("closeSettingsBtn").addEventListener("click", closeSettings);
+if($("closeSettingsBtn")) $("closeSettingsBtn").addEventListener("click", closeSettings);
 
-settingsPanel.addEventListener("click", e => {
-  if (e.target === settingsPanel) {
-    closeSettings();
-  }
-});
-
-/* ESCAPE KEY */
+if(settingsPanel) {
+  settingsPanel.addEventListener("click", e => {
+    if (e.target === settingsPanel) closeSettings();
+  });
+}
 
 window.addEventListener("keydown", e => {
-  if (
-    e.key === "Escape" &&
-    !settingsPanel.classList.contains("hidden")
-  ) {
+  if (e.key === "Escape" && !settingsPanel.classList.contains("hidden")) {
     closeSettings();
   }
 });
 
-/* MUSIC SETTING */
+if($("settingMusic")) {
+  $("settingMusic").addEventListener("click", async () => {
+    settings.music = !settings.music;
+    if (settings.music) await startMusic();
+    else stopMusic();
+    updateToggle("settingMusic", settings.music);
+    saveSettings();
+  });
+}
 
-$("settingMusic").addEventListener("click", async () => {
-  settings.music = !settings.music;
+if($("settingSfx")) {
+  $("settingSfx").addEventListener("click", () => {
+    settings.sfx = !settings.sfx;
+    updateToggle("settingSfx", settings.sfx);
+    saveSettings();
+    if (settings.sfx) playSfx(600, 0.08);
+  });
+}
 
-  if (settings.music) {
-    await startMusic();
-  } else {
-    stopMusic();
-  }
+if($("settingVolume")) {
+  $("settingVolume").addEventListener("input", e => {
+    settings.volume = Number(e.target.value);
+    if($("volumeValue")) $("volumeValue").textContent = `${settings.volume}%`;
+    funnyMusic.volume = settings.volume / 100;
+    saveSettings();
+  });
+}
 
-  updateToggle("settingMusic", settings.music);
-  saveSettings();
-});
+if($("settingAnimation")) {
+  $("settingAnimation").addEventListener("click", () => {
+    settings.animation = !settings.animation;
+    updateToggle("settingAnimation", settings.animation);
+    document.body.classList.toggle("no-game-animation", !settings.animation);
+    saveSettings();
+  });
+}
 
-/* SOUND EFFECT SETTING */
-
-$("settingSfx").addEventListener("click", () => {
-  settings.sfx = !settings.sfx;
-
-  updateToggle("settingSfx", settings.sfx);
-  saveSettings();
-
-  if (settings.sfx) {
-    playSfx(600, 0.08);
-  }
-});
-
-/* VOLUME SETTING */
-
-$("settingVolume").addEventListener("input", e => {
-  settings.volume = Number(e.target.value);
-
-  $("volumeValue").textContent = `${settings.volume}%`;
-
-  funnyMusic.volume = settings.volume / 100;
-
-  saveSettings();
-});
-
-/* ANIMATION SETTING */
-
-$("settingAnimation").addEventListener("click", () => {
-  settings.animation = !settings.animation;
-
-  updateToggle("settingAnimation", settings.animation);
-
-  document.body.classList.toggle(
-    "no-game-animation",
-    !settings.animation
-  );
-
-  saveSettings();
-});
-
-/* GRAPHICS SETTING */
-
-$("settingGraphics").addEventListener("change", e => {
-  settings.graphics = e.target.value;
-  saveSettings();
-});
+if($("settingGraphics")) {
+  $("settingGraphics").addEventListener("change", e => {
+    settings.graphics = e.target.value;
+    saveSettings();
+  });
+}
 
 /* =====================================
 SOUND EFFECT SYSTEM
@@ -222,47 +181,22 @@ let audioContext = null;
 
 function playSfx(frequency = 500, duration = 0.12) {
   if (!settings.sfx || settings.volume <= 0) return;
-
   try {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
-
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
-    }
-
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
+    if (!audioContext) audioContext = new AudioContextClass();
+    if (audioContext.state === "suspended") audioContext.resume();
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
-
     oscillator.type = "sawtooth";
-
-    oscillator.frequency.setValueAtTime(
-      frequency,
-      audioContext.currentTime
-    );
-
-    gain.gain.setValueAtTime(
-      0.08 * (settings.volume / 100),
-      audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.001,
-      audioContext.currentTime + duration
-    );
-
+    oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+    gain.gain.setValueAtTime(0.08 * (settings.volume / 100), audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
-
     oscillator.start();
     oscillator.stop(audioContext.currentTime + duration);
-
   } catch (error) {
     console.warn("Sound effect unavailable.");
   }
@@ -273,21 +207,11 @@ SAVE PROGRESS
 ===================================== */
 
 let unlocked = Number(localStorage.getItem(SAVE_KEY));
-
 if (!Number.isFinite(unlocked) || unlocked < 1) {
   const old = Number(localStorage.getItem(OLD_SAVE_KEY) || 1);
-
-  unlocked = Math.max(
-    1,
-    Math.min(TOTAL_LEVELS, old)
-  );
+  unlocked = Math.max(1, Math.min(TOTAL_LEVELS, old));
 }
-
-unlocked = Math.max(
-  1,
-  Math.min(TOTAL_LEVELS, unlocked)
-);
-
+unlocked = Math.max(1, Math.min(TOTAL_LEVELS, unlocked));
 localStorage.setItem(SAVE_KEY, String(unlocked));
 
 /* =====================================
@@ -297,36 +221,22 @@ GAME VARIABLES
 let currentLevel = 1;
 let currentStage = 1;
 let deaths = 0;
-
 let cameraX = 0;
 let player = null;
 let world = null;
 let running = false;
-
-let keys = {
-  left: false,
-  right: false
-};
-
+let keys = { left: false, right: false };
 let jumpQueued = false;
 let lastTime = 0;
 let introToken = 0;
 
 const gravity = 0.62;
 
-/* =====================================
-BACKGROUND MUSIC
-===================================== */
-
 let musicOn = false;
-
 const funnyMusic = new Audio("funny.mp3");
-
 funnyMusic.loop = true;
 funnyMusic.volume = settings.volume / 100;
 funnyMusic.preload = "auto";
-
-/* TROLL VARIABLES */
 
 let trollMessage = "";
 let trollMessageTime = 0;
@@ -341,25 +251,16 @@ SCREEN CONTROL
 ===================================== */
 
 function showScreen(name) {
-  Object.values(screens).forEach(s => {
-    s.classList.add("hidden");
-  });
-
-  screens[name].classList.remove("hidden");
+  Object.values(screens).forEach(s => { if(s) s.classList.add("hidden"); });
+  if(screens[name]) screens[name].classList.remove("hidden");
 }
 
 function stageFor(level) {
   return Math.ceil(level / LEVELS_PER_STAGE);
 }
 
-/* SAVE PROGRESS */
-
 function saveProgress() {
-  unlocked = Math.max(
-    unlocked,
-    Math.min(TOTAL_LEVELS, currentLevel + 1)
-  );
-
+  unlocked = Math.max(unlocked, Math.min(TOTAL_LEVELS, currentLevel + 1));
   localStorage.setItem(SAVE_KEY, String(unlocked));
 }
 
@@ -368,13 +269,11 @@ DIRECT 125 LEVEL SELECT
 ===================================== */
 
 function renderWorld() {
-  $("progressText").textContent =
-    `${unlocked} / ${TOTAL_LEVELS} UNLOCKED`;
-
-  $("pageText").textContent =
-    `${TOTAL_LEVELS} LEVELS`;
+  if($("progressText")) $("progressText").textContent = `${unlocked} / ${TOTAL_LEVELS} UNLOCKED`;
+  if($("pageText")) $("pageText").textContent = `${TOTAL_LEVELS} LEVELS`;
 
   const grid = $("levelGrid");
+  if(!grid) return;
   grid.innerHTML = "";
 
   for (let id = 1; id <= TOTAL_LEVELS; id++) {
@@ -383,30 +282,14 @@ function renderWorld() {
     const boss = id % 25 === 0;
 
     const b = document.createElement("button");
-
-    b.className =
-      "level-card " +
-      (open ? "unlocked " : "locked ") +
-      (done ? "completed " : "") +
-      (boss ? "boss-level" : "");
-
+    b.className = "level-card " + (open ? "unlocked " : "locked ") + (done ? "completed " : "") + (boss ? "boss-level" : "");
     b.innerHTML = `
-      <span class="level-card-number">
-        ${String(id).padStart(2, "0")}
-      </span>
+      <span class="level-card-number">${String(id).padStart(2, "0")}</span>
       <b>${boss ? "BOSS" : "LEVEL"}</b>
-      <small>
-        ${done ? "CLEARED" : open ? "PLAY" : "LOCKED"}
-      </small>
+      <small>${done ? "CLEARED" : open ? "PLAY" : "LOCKED"}</small>
     `;
-
     b.disabled = !open;
-
-    b.addEventListener("click", () => {
-      playSfx(450, 0.07);
-      startGame(id);
-    });
-
+    b.addEventListener("click", () => { playSfx(450, 0.07); startGame(id); });
     grid.appendChild(b);
   }
 }
@@ -421,17 +304,9 @@ START GAME
 ===================================== */
 
 function startGame(id) {
-  if (
-    id < 1 ||
-    id > TOTAL_LEVELS ||
-    id > unlocked ||
-    !levels[id - 1]
-  ) {
-    return;
-  }
+  if (id < 1 || id > TOTAL_LEVELS || id > unlocked || !levels[id - 1]) return;
 
   running = false;
-
   if (vanishDoorTimer !== null) {
     clearTimeout(vanishDoorTimer);
     vanishDoorTimer = null;
@@ -443,18 +318,10 @@ function startGame(id) {
   cameraX = 0;
 
   world = JSON.parse(JSON.stringify(levels[id - 1]));
-
   world.traps = world.traps || [];
   world.platforms = world.platforms || [];
 
-  world.trollEvent = world.trollEvent || {
-    id: `MRB-TROLL-${id}`,
-    type: "none",
-    triggerX: 850,
-    amount: 120,
-    duration: 120
-  };
-
+  world.trollEvent = world.trollEvent || { id: `MRB-TROLL-${id}`, type: "none", triggerX: 850, amount: 120, duration: 120 };
   world.trollEvent.used = false;
 
   trollMessage = "";
@@ -464,50 +331,30 @@ function startGame(id) {
   trollShakeTime = 0;
   trollDoorVisible = true;
 
-  player = {
-    x: world.playerStart.x,
-    y: world.playerStart.y,
-    vx: 0,
-    vy: 0,
-    w: 30,
-    h: 42,
-    onGround: false
-  };
-
+  player = { x: world.playerStart.x, y: world.playerStart.y, vx: 0, vy: 0, w: 30, h: 42, onGround: false };
   keys.left = false;
   keys.right = false;
   jumpQueued = false;
 
   const isBossLevel = world.isBoss || id % 25 === 0;
 
-  $("levelNumber").textContent =
-    `LEVEL ${String(id).padStart(2, "0")}` +
-    (isBossLevel ? " · BOSS" : "");
-
-  $("deathCount").textContent = "DEATHS: 0";
-  $("gameMessage").classList.add("hidden");
+  if($("levelNumber")) $("levelNumber").textContent = `LEVEL ${String(id).padStart(2, "0")}` + (isBossLevel ? " · BOSS" : "");
+  if($("deathCount")) $("deathCount").textContent = "DEATHS: 0";
+  if($("gameMessage")) $("gameMessage").classList.add("hidden");
 
   showScreen("game");
   running = true;
 
   const token = ++introToken;
+  if($("introLevel")) $("introLevel").textContent = `LEVEL ${String(id).padStart(2, "0")}` + (isBossLevel ? " · BOSS" : "");
+  if($("introMode")) $("introMode").textContent = world.theme;
 
-  $("introLevel").textContent =
-    `LEVEL ${String(id).padStart(2, "0")}` +
-    (isBossLevel ? " · BOSS" : "");
-
-  $("introMode").textContent = world.theme;
-
-  if (settings.animation) {
+  if (settings.animation && $("introAnimation")) {
     $("introAnimation").classList.remove("hidden");
-
     setTimeout(() => {
-      if (token === introToken) {
-        $("introAnimation").classList.add("hidden");
-      }
+      if (token === introToken && $("introAnimation")) $("introAnimation").classList.add("hidden");
     }, 900);
-
-  } else {
+  } else if($("introAnimation")) {
     $("introAnimation").classList.add("hidden");
   }
 
@@ -516,40 +363,509 @@ function startGame(id) {
 }
 
 /* =====================================
-PLAYER DEATH
+PLAYER DEATH & WIN
 ===================================== */
 
 function die() {
   if (!running) return;
-
   running = false;
   deaths++;
-
   playSfx(120, 0.35);
 
-  $("deathCount").textContent = `DEATHS: ${deaths}`;
-  $("messageTitle").textContent = "YOU DIED!";
-  $("messageText").textContent = "THE TRAPS WON. TRY AGAIN.";
-
-  $("retryBtn").classList.remove("hidden");
-  $("nextBtn").classList.add("hidden");
-
-  $("messageMenuBtn").textContent = "LEVEL SELECT";
-  $("gameMessage").classList.remove("hidden");
+  if($("deathCount")) $("deathCount").textContent = `DEATHS: ${deaths}`;
+  if($("messageTitle")) $("messageTitle").textContent = "YOU DIED!";
+  if($("messageText")) $("messageText").textContent = "THE TRAPS WON. TRY AGAIN.";
+  if($("retryBtn")) $("retryBtn").classList.remove("hidden");
+  if($("nextBtn")) $("nextBtn").classList.add("hidden");
+  if($("messageMenuBtn")) $("messageMenuBtn").textContent = "LEVEL SELECT";
+  if($("gameMessage")) $("gameMessage").classList.remove("hidden");
 }
-
-/* =====================================
-LEVEL WIN
-===================================== */
 
 function win() {
   if (!running) return;
-
   running = false;
   saveProgress();
-
   playSfx(850, 0.2);
 
   const isBossLevel = world.isBoss || currentLevel % 25 === 0;
 
-  $("message
+  if($("messageTitle")) $("messageTitle").textContent = isBossLevel ? "BOSS DEFEATED!" : "LEVEL CLEARED!";
+  if($("messageText")) $("messageText").textContent = currentLevel < TOTAL_LEVELS ? `LEVEL ${String(currentLevel + 1).padStart(2, "0")} UNLOCKED!` : "YOU COMPLETED ALL 125 LEVELS!";
+  if($("retryBtn")) $("retryBtn").classList.add("hidden");
+  
+  if($("nextBtn")) {
+    if (currentLevel < TOTAL_LEVELS) $("nextBtn").classList.remove("hidden");
+    else $("nextBtn").classList.add("hidden");
+  }
+
+  if($("messageMenuBtn")) $("messageMenuBtn").textContent = "LEVEL SELECT";
+  if($("gameMessage")) $("gameMessage").classList.remove("hidden");
+}
+
+/* =====================================
+TROLL MESSAGE & EVENT SYSTEM
+===================================== */
+
+function sayTroll(text) {
+  trollMessage = text;
+  trollMessageTime = 145;
+  trollFlash = 18;
+  playSfx(320, 0.1);
+}
+
+function triggerTroll() {
+  const e = world.trollEvent;
+  if (!e || e.used || player.x < e.triggerX) return;
+  e.used = true;
+
+  const a = e.amount || 120;
+  const d = e.duration || 120;
+
+  switch (e.type) {
+    case "fakeExit":
+    case "fakeWin":
+    case "none":
+      break;
+
+    case "vanishExit": {
+      trollDoorVisible = false;
+      world.exit.x += a;
+      const eventWorld = world;
+      if (vanishDoorTimer !== null) clearTimeout(vanishDoorTimer);
+      vanishDoorTimer = setTimeout(() => {
+        if (world === eventWorld) trollDoorVisible = true;
+        vanishDoorTimer = null;
+      }, 1200);
+      break;
+    }
+
+    case "fakeSpike":
+      world.traps.push({ type: "hiddenSpike", x: player.x + 100, y: world.ground - 28, width: 46, height: 28, active: true, revealed: true });
+      sayTroll("SAFE PATH? THINK AGAIN! 😈");
+      break;
+
+    case "vanishingPlatform":
+      if (world.platforms.length) world.platforms.pop();
+      sayTroll("THAT PLATFORM WAS NOT REAL!");
+      break;
+
+    case "surpriseBlock":
+      world.traps.push({ type: "fallingBlock", x: player.x + 150, y: 65, width: 48, height: 48, active: true, triggerX: player.x + 70, vy: 0 });
+      sayTroll("LOOK UP! 😱");
+      break;
+
+    case "movingExit":
+      world.exit.x += a + 90;
+      sayTroll("THE EXIT IS RUNNING AWAY!");
+      break;
+
+    // Double Exit Removed
+    
+    case "reverseControls":
+      trollReverseTime = d;
+      sayTroll("CONTROLS REVERSED! 🙃");
+      break;
+
+    case "decoyDoor":
+      world.traps.push({ type: "spike", x: player.x + 105, y: world.ground - 28, width: 42, height: 28, active: true });
+      sayTroll("THAT DOOR IS A DECOY!");
+      break;
+
+    case "fallingFloor":
+      world.traps.push({ type: "hiddenSpike", x: player.x + 110, y: world.ground - 28, width: 55, height: 28, active: true, revealed: true });
+      sayTroll("THE FLOOR IS NOT YOUR FRIEND!");
+      break;
+
+    case "teleportDoor":
+      world.exit.x += a + 170;
+      sayTroll("THE EXIT TELEPORTED!");
+      break;
+
+    case "fakePlatform":
+      world.platforms.push({ x: player.x + 100, y: world.ground - 75, width: 95, height: 16, isFake: true });
+      sayTroll("DON'T TRUST EVERYTHING!");
+      break;
+
+    case "trapReveal":
+      world.traps.forEach(t => { if (t.type === "hiddenSpike") t.revealed = true; });
+      sayTroll("SURPRISE! SPIKES REVEALED!");
+      break;
+
+    case "tinyDetour":
+      world.exit.x += a + 230;
+      sayTroll("A LITTLE DETOUR! 😂");
+      break;
+
+    case "doorBlink": {
+      trollDoorVisible = false;
+      const eventWorld = world;
+      setTimeout(() => { if (world === eventWorld) trollDoorVisible = true; }, 850);
+      sayTroll("DID YOUR EYES JUST LIE?");
+      break;
+    }
+
+    case "baitCoin":
+      world.traps.push({ type: "spike", x: player.x + 85, y: world.ground - 28, width: 42, height: 28, active: true });
+      sayTroll("FREE REWARD? NOPE! 😂");
+      break;
+
+    case "shakyPlatform":
+      trollShakeTime = d;
+      sayTroll("EARTHQUAKE MODE!");
+      break;
+
+    case "lateSpike":
+      world.traps.push({ type: "hiddenSpike", x: player.x + 165, y: world.ground - 28, width: 48, height: 28, active: true, revealed: false });
+      sayTroll("KEEP YOUR EYES OPEN!");
+      break;
+
+    case "switchDoor":
+      world.exit.x += a + 130;
+      sayTroll("WRONG EXIT! TRY AGAIN!");
+      break;
+      
+    case "fallingFloorTrap":
+      world.traps.push({ type: "fallingFloor", x: player.x + 50, y: world.ground, width: 80, height: 20, active: true, vy: 0 });
+      sayTroll("FLOOR IS A LIE! 😈");
+      break;
+
+    case "fallingCeilingTrap":
+      world.traps.push({ type: "fallingBlock", x: player.x + 10, y: -100, width: 60, height: 60, active: true, triggerX: player.x - 50, vy: 0 });
+      sayTroll("LOOK UP! 💀");
+      break;
+
+    case "bossSurprise":
+      world.exit.x += a + 140;
+      world.traps.push({ type: "movingSpike", x: player.x + 180, y: world.ground - 28, width: 50, height: 28, active: true, range: 90, speed: 2, direction: 1, originX: player.x + 180 });
+      sayTroll("THE BOSS HAS ONE LAST TRICK! 👑");
+      break;
+  }
+
+  world.worldWidth = Math.max(world.worldWidth, world.exit.x + 180, player.x + canvas.width);
+}
+
+/* =====================================
+TRAP MOVEMENT & COLLISION
+===================================== */
+
+function moveTraps(dt) {
+  for (const t of world.traps) {
+    if (t.type === "movingSpike") {
+      t.x += t.speed * t.direction * dt;
+      const dist = t.x - t.originX;
+      if (Math.abs(dist) >= t.range) {
+        t.x = t.originX + Math.sign(dist) * t.range;
+        t.direction *= -1;
+      }
+    }
+    if (t.type === "fallingBlock" && player.x > t.triggerX) {
+      t.vy = Math.min(9, (t.vy || 0) + 0.25 * dt);
+      t.y += t.vy * dt;
+    }
+    if (t.type === "fallingFloor" && t.vy !== undefined) {
+      if (player.x + player.w > t.x && player.x < t.x + t.width && player.y + player.h >= t.y - 10) {
+        t.vy += 0.5 * dt;
+        t.y += t.vy * dt;
+      }
+    }
+    if (t.type === "boss") {
+      t.x = t.originX + Math.sin(performance.now() / 450) * 70;
+    }
+  }
+}
+
+function rectHit(a, b) {
+  return a.x < b.x + b.width && a.x + a.w > b.x && a.y < b.y + b.height && a.y + a.h > b.y;
+}
+
+/* =====================================
+GAME UPDATE
+===================================== */
+
+function update(dt) {
+  const speed = 4.2;
+  const reverse = trollReverseTime > 0;
+
+  player.vx = ((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * speed * (reverse ? -1 : 1);
+  player.x += player.vx * dt;
+
+  if (jumpQueued && player.onGround) {
+    player.vy = -12.5;
+    player.onGround = false;
+    playSfx(700, 0.07);
+  }
+  jumpQueued = false;
+
+  player.vy = Math.min(14, player.vy + gravity * dt);
+  const oldY = player.y;
+  player.y += player.vy * dt;
+  player.onGround = false;
+
+  if (player.vy >= 0 && player.y + player.h >= world.ground && oldY + player.h <= world.ground + 20) {
+    player.y = world.ground - player.h;
+    player.vy = 0;
+    player.onGround = true;
+  }
+
+  for (const p of world.platforms) {
+    if (player.vy >= 0 && player.x + player.w > p.x && player.x < p.x + p.width && oldY + player.h <= p.y + 8 && player.y + player.h >= p.y) {
+      if (p.isFake) player.vy = 2;
+      else {
+        player.y = p.y - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+    }
+  }
+
+  moveTraps(dt);
+
+  for (const t of world.traps) {
+    if (t.type === "hiddenSpike" && Math.abs(player.x - t.x) < 65) t.revealed = true;
+
+    if (!["spike", "hiddenSpike", "movingSpike", "fallingBlock", "boss"].includes(t.type)) continue;
+    if (t.type === "hiddenSpike" && !t.revealed) continue;
+
+    if (rectHit(player, t)) { die(); return; }
+  }
+
+  player.x = Math.max(0, Math.min(world.worldWidth - player.w, player.x));
+  if (player.y > canvas.height + 100) { die(); return; }
+
+  triggerTroll();
+
+  if (trollMessageTime > 0) trollMessageTime -= dt;
+  if (trollFlash > 0) trollFlash -= dt;
+  if (trollReverseTime > 0) trollReverseTime -= dt;
+  if (trollShakeTime > 0) trollShakeTime -= dt;
+
+  if (player.x + player.w > world.exit.x && trollDoorVisible) { win(); return; }
+
+  cameraX = Math.max(0, Math.min(world.worldWidth - canvas.width, player.x - canvas.width * 0.35));
+}
+
+/* =====================================
+DRAWING FUNCTIONS
+===================================== */
+
+function drawBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, 540);
+  g.addColorStop(0, "#100d20");
+  g.addColorStop(1, "#211019");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 960, 540);
+
+  const detailCount = { low: 5, medium: 9, high: 14 }[settings.graphics];
+  ctx.fillStyle = "#241b2a";
+  for (let i = 0; i < detailCount; i++) {
+    const x = ((i * 113 - cameraX * 0.25) % 1100 + 1100) % 1100;
+    ctx.fillRect(x, 100 + (i % 4) * 30, 35, 300);
+  }
+}
+
+function drawGround() {
+  ctx.fillStyle = "#080709";
+  ctx.fillRect(0, world.ground, 960, 200);
+  ctx.strokeStyle = "#6b303b";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(0, world.ground);
+  ctx.lineTo(960, world.ground);
+  ctx.stroke();
+}
+
+function drawPlatforms() {
+  for (const p of world.platforms) {
+    const x = p.x - cameraX;
+    ctx.fillStyle = p.isFake ? "#b04a66" : "#6c4a50";
+    ctx.fillRect(x, p.y, p.width, p.height);
+    ctx.fillStyle = "#bd7373";
+    ctx.fillRect(x, p.y, p.width, 4);
+  }
+}
+
+function drawTraps() {
+  for (const t of world.traps) {
+    if (t.type === "hiddenSpike" && !t.revealed) continue;
+    if (t.type === "fallingFloor") {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(t.x - cameraX, t.y, t.width, canvas.height - t.y);
+      continue;
+    }
+
+    const x = t.x - cameraX;
+    ctx.fillStyle = t.type === "boss" ? "#a20e2b" : "#d33b4c";
+
+    if (["spike", "hiddenSpike", "movingSpike"].includes(t.type)) {
+      ctx.beginPath();
+      ctx.moveTo(x, t.y + t.height);
+      ctx.lineTo(x + t.width / 2, t.y);
+      ctx.lineTo(x + t.width, t.y + t.height);
+      ctx.closePath();
+      ctx.fill();
+    } else if (t.type === "boss") {
+      ctx.fillRect(x, t.y, t.width, t.height);
+      ctx.fillStyle = "#f3d9d9";
+      ctx.fillRect(x + 22, t.y + 25, 10, 10);
+      ctx.fillRect(x + 58, t.y + 25, 10, 10);
+    } else {
+      ctx.fillRect(x, t.y, t.width, t.height);
+    }
+  }
+}
+
+function drawExit() {
+  if (!trollDoorVisible) return;
+  const x = world.exit.x - cameraX;
+  ctx.fillStyle = "#f0d2a1";
+  ctx.fillRect(x, world.exit.y, world.exit.width, world.exit.height);
+  ctx.fillStyle = "#471c2c";
+  ctx.fillRect(x + 8, world.exit.y + 10, 26, 82);
+}
+
+function drawPlayer() {
+  const x = player.x - cameraX;
+  ctx.fillStyle = "#f2eeee";
+  ctx.fillRect(x, player.y, player.w, player.h);
+  ctx.fillStyle = "#a31331";
+  ctx.fillRect(x + 5, player.y + 9, 6, 6);
+  ctx.fillRect(x + 19, player.y + 9, 6, 6);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBackground();
+  drawGround();
+  drawPlatforms();
+  drawTraps();
+  drawExit();
+  drawPlayer();
+
+  ctx.fillStyle = "#ddd";
+  ctx.font = "16px Arial";
+  ctx.fillText(world.theme, 20, 28);
+
+  if (trollMessageTime > 0) {
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.font = "bold 23px Arial";
+    ctx.fillStyle = trollFlash > 0 ? "#ff4242" : "#ffdf45";
+    ctx.fillText(trollMessage, canvas.width / 2, 85);
+    ctx.restore();
+  }
+}
+
+/* =====================================
+GAME LOOP
+===================================== */
+
+function gameLoop(now) {
+  if (!running) return;
+  const dt = Math.min(2, (now - lastTime) / 16.67 || 1);
+  lastTime = now;
+  update(dt);
+  draw();
+  if (running) requestAnimationFrame(gameLoop);
+}
+
+/* =====================================
+MUSIC & MENU BUTTONS
+===================================== */
+
+async function startMusic() {
+  if (!settings.music) return;
+  try {
+    funnyMusic.volume = settings.volume / 100;
+    await funnyMusic.play();
+    musicOn = true;
+    if($("musicBtn")) $("musicBtn").textContent = "♫ MUSIC ON";
+  } catch (error) {
+    console.warn("MP3 playback error:", error);
+    musicOn = false;
+    if($("musicBtn")) $("musicBtn").textContent = "♫ TAP TO PLAY";
+  }
+}
+
+function stopMusic() {
+  funnyMusic.pause();
+  funnyMusic.currentTime = 0;
+  musicOn = false;
+  if($("musicBtn")) $("musicBtn").textContent = "♫ MUSIC OFF";
+}
+
+async function toggleMusic() {
+  settings.music = !settings.music;
+  if (settings.music) await startMusic();
+  else stopMusic();
+  updateToggle("settingMusic", settings.music);
+  saveSettings();
+}
+
+if($("playBtn")) $("playBtn").addEventListener("click", showWorld);
+
+if($("modeBackBtn")) {
+  $("modeBackBtn").addEventListener("click", () => { showScreen("main"); });
+}
+
+if($("homeBtn")) {
+  $("homeBtn").addEventListener("click", () => {
+    running = false;
+    introToken++;
+    if($("introAnimation")) $("introAnimation").classList.add("hidden");
+    showWorld();
+  });
+}
+
+if($("retryBtn")) $("retryBtn").addEventListener("click", () => { startGame(currentLevel); });
+if($("nextBtn")) $("nextBtn").addEventListener("click", () => { if (currentLevel < TOTAL_LEVELS) startGame(currentLevel + 1); });
+if($("messageMenuBtn")) $("messageMenuBtn").addEventListener("click", () => { running = false; showWorld(); });
+if($("musicBtn")) $("musicBtn").addEventListener("click", toggleMusic);
+
+/* =====================================
+MOBILE & KEYBOARD CONTROLS
+===================================== */
+
+function bindHold(id, key) {
+  const el = $(id);
+  if(!el) return;
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    keys[key] = true;
+    if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+  });
+  ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(n => {
+    el.addEventListener(n, () => { keys[key] = false; });
+  });
+}
+
+bindHold("leftBtn", "left");
+bindHold("rightBtn", "right");
+
+if($("jumpBtn")) {
+  $("jumpBtn").addEventListener("pointerdown", e => {
+    e.preventDefault();
+    jumpQueued = true;
+  });
+}
+
+window.addEventListener("keydown", e => {
+  if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = true;
+  if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = true;
+  if ([" ", "ArrowUp", "w", "W"].includes(e.key)) jumpQueued = true;
+});
+
+window.addEventListener("keyup", e => {
+  if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
+  if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = false;
+});
+
+/* =====================================
+INITIALIZE
+===================================== */
+
+applySettings();
+if($("musicBtn")) $("musicBtn").textContent = "♫ MUSIC OFF";
+renderWorld();
+showScreen("main");
+
+})();
