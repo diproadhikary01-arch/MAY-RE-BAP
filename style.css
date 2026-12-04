@@ -64,7 +64,7 @@ MAIN MENU & INVISIBLE PLAY BUTTON
 .image-play-button {
   position: absolute;
   left: 50%;
-  bottom: 22%; /* ছবির বাটনের সাথে মেলানোর জন্য */
+  bottom: 22%; 
   transform: translateX(-50%);
   width: min(300px, 75vw);
   height: 70px;
@@ -76,9 +76,11 @@ MAIN MENU & INVISIBLE PLAY BUTTON
   z-index: 10;
 }
 
+/* চাপ দিলে যাতে কোনো লাল বক্স না আসে */
 .image-play-button:active {
   transform: translateX(-50%) scale(0.95);
-  background: rgba(255, 0, 0, 0.15) !important; /* চাপ দিলে হালকা লাল হবে */
+  background: transparent !important;
+  border: none !important;
 }
 
 /* =====================================
@@ -396,7 +398,6 @@ RESPONSIVE MOBILE
   .top-left-badges { transform: scale(0.8); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.8); transform-origin: top right; top: 10px; right: 10px; }
   
-  /* মোবাইলে বাটনের পজিশন */
   .image-play-button {
     height: 60px;
     bottom: 20%;
@@ -429,9 +430,8 @@ LANDSCAPE MODE
   .top-left-badges { transform: scale(0.7); transform-origin: top left; top: 10px; left: 10px; }
   .map-top-icons { transform: scale(0.7); transform-origin: top right; top: 10px; right: 10px; }
   
-  /* ল্যান্ডস্কেপ মোডে বাটনের পজিশন */
   .image-play-button {
     height: 50px;
     bottom: 15%;
   }
-}
+             }
