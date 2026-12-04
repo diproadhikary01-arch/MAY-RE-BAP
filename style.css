@@ -301,9 +301,7 @@ button {
   box-shadow: 0 0 28px #f02d50aa;
 }
 
-.play-symbol {
-  font-size: 13px;
-}
+.play-symbol { font-size: 13px; }
 
 .play-arrow {
   font-size: 19px;
@@ -373,9 +371,7 @@ button {
   background: linear-gradient(90deg, transparent, #9e2945, transparent);
 }
 
-/* =================================
-   COMMON BUTTONS
-================================= */
+/* COMMON BUTTONS */
 
 .main-btn,
 .secondary-btn {
@@ -400,9 +396,7 @@ button {
   color: #d6bdc3;
 }
 
-/* =================================
-   WORLD MAP
-================================= */
+/* WORLD MAP */
 
 .level-screen {
   padding: 14px 3vw 22px;
@@ -621,9 +615,7 @@ button {
   padding: 10px;
 }
 
-/* =================================
-   STAGE SELECT
-================================= */
+/* STAGE SELECT */
 
 .stage-screen { justify-content: flex-start; }
 
@@ -685,9 +677,7 @@ button {
   margin: 8px;
 }
 
-/* =================================
-   GAME SCREEN
-================================= */
+/* GAME SCREEN */
 
 .game-screen {
   width: 100%;
@@ -924,9 +914,7 @@ button {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 650px) {
   .menu-content { width: 94%; padding: 25px 8px; }
@@ -1005,9 +993,7 @@ button {
   .jump-button { width: 88px; }
 }
 
-/* =================================
-   LEVEL SELECT - FIXED SCREEN
-================================= */
+/* LEVEL SELECT - FIXED SCREEN */
 
 #stageMenu {
   width: 100%;
@@ -1051,4 +1037,23 @@ button {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* =================================
+   FIX: MUSIC BUTTON POSITION STABILITY
+================================= */
+
+#musicBtn {
+  width: 100px !important;
+  min-width: 100px !important;
+  max-width: 100px !important;
+  height: 38px;
+  flex: 0 0 100px !important;
+  padding: 8px 4px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
 }
