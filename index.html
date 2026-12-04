@@ -16,6 +16,7 @@
 
   <!-- MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
+
     <img
       src="menu-bg.png"
       class="menu-background"
@@ -28,6 +29,7 @@
       type="button"
       aria-label="Play Now"
     ></button>
+
   </main>
 
 
@@ -48,7 +50,9 @@
 
       <div class="map-game-title">MAY RE BAP</div>
 
+      <!-- TOP ICONS -->
       <div class="map-top-icons">
+
         <button
           id="settingsBtn"
           class="map-icon"
@@ -57,27 +61,38 @@
         >⚙</button>
 
         <div class="map-icon" aria-hidden="true">▥</div>
+
       </div>
 
+      <!-- PROGRESS -->
       <div class="map-progress">
         <span id="progressText">1 / 125 UNLOCKED</span>
         <span id="pageText">125 LEVELS</span>
       </div>
 
+      <!-- LEVEL GRID -->
       <div class="world-map-container">
         <div id="levelGrid" class="level-grid world-level-grid"></div>
       </div>
 
+      <!-- BOTTOM BUTTONS -->
       <div class="map-bottom-buttons">
-        <div class="map-bottom-button">
+
+        <button
+          id="shopBtn"
+          class="map-bottom-button"
+          type="button"
+        >
           <span>♙</span> SHOP
-        </div>
+        </button>
 
         <div class="map-bottom-button">
           <span>🏆</span> TROPHY
         </div>
+
       </div>
 
+      <!-- BACK BUTTON -->
       <button
         id="modeBackBtn"
         class="back-menu-btn"
@@ -100,6 +115,7 @@
     <div class="settings-card">
 
       <div class="settings-header">
+
         <h2 id="settingsTitle">⚙ SETTINGS</h2>
 
         <button
@@ -108,10 +124,12 @@
           type="button"
           aria-label="Close Settings"
         >✕</button>
+
       </div>
 
       <!-- MUSIC -->
       <div class="setting-row">
+
         <span>Music</span>
 
         <button
@@ -121,10 +139,12 @@
           aria-label="Toggle Music"
           aria-pressed="false"
         >OFF</button>
+
       </div>
 
       <!-- SOUND EFFECTS -->
       <div class="setting-row">
+
         <span>Sound Effects</span>
 
         <button
@@ -134,10 +154,12 @@
           aria-label="Toggle Sound Effects"
           aria-pressed="true"
         >ON</button>
+
       </div>
 
       <!-- VOLUME -->
       <div class="setting-row volume-row">
+
         <label for="settingVolume">
           Volume <b id="volumeValue">65%</b>
         </label>
@@ -150,10 +172,12 @@
           value="65"
           aria-label="Game Volume"
         >
+
       </div>
 
       <!-- ANIMATION -->
       <div class="setting-row">
+
         <span>Animation</span>
 
         <button
@@ -163,10 +187,12 @@
           aria-label="Toggle Animation"
           aria-pressed="true"
         >ON</button>
+
       </div>
 
       <!-- GRAPHICS QUALITY -->
       <div class="setting-row graphics-row">
+
         <label for="settingGraphics">Graphics Quality</label>
 
         <select id="settingGraphics">
@@ -174,6 +200,7 @@
           <option value="medium" selected>MEDIUM</option>
           <option value="high">HIGH</option>
         </select>
+
       </div>
 
       <p class="settings-footer">
@@ -187,6 +214,7 @@
   <!-- GAME SCREEN -->
   <section id="gameScreen" class="game-screen hidden">
 
+    <!-- GAME HEADER -->
     <header class="game-header">
 
       <button
@@ -207,19 +235,23 @@
 
     </header>
 
+    <!-- GAME CANVAS -->
     <div class="game-container">
+
       <canvas
         id="gameCanvas"
         width="960"
         height="540"
         aria-label="MAY RE BAP game area"
       ></canvas>
+
     </div>
 
     <!-- MOBILE CONTROLS -->
     <div class="mobile-controls">
 
       <div class="movement-controls">
+
         <button
           id="leftBtn"
           class="control-btn"
@@ -233,6 +265,7 @@
           type="button"
           aria-label="Move Right"
         >▶</button>
+
       </div>
 
       <button
@@ -273,6 +306,7 @@
         >LEVEL SELECT</button>
 
       </div>
+
     </div>
 
   </section>
