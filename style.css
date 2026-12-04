@@ -1,7 +1,7 @@
 
 /* =================================
    MAY RE BAP - PREMIUM HORROR UI
-   MAIN MENU DESIGN UPDATE
+   COMPLETE STYLE SHEET
 ================================= */
 
 * {
@@ -11,7 +11,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -37,8 +38,14 @@ button {
   width: 100%;
   height: 100dvh;
   min-height: 320px;
-  overflow: auto;
-  background: radial-gradient(ellipse at 50% 30%, #25121f, #0c0812 65%, #050408);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      #25121f,
+      #0c0812 65%,
+      #050408
+    );
 }
 
 /* =================================
@@ -65,7 +72,14 @@ button {
     radial-gradient(ellipse at 50% 45%, #6b1025aa, transparent 30%),
     radial-gradient(ellipse at 15% 70%, #4b071c88, transparent 35%),
     radial-gradient(ellipse at 85% 25%, #790c2780, transparent 35%),
-    linear-gradient(135deg, #030204, #160610, #080510, #25040e, #030204);
+    linear-gradient(
+      135deg,
+      #030204,
+      #160610,
+      #080510,
+      #25040e,
+      #030204
+    );
   background-size: 180% 180%;
   animation: atmosphereMove 15s ease-in-out infinite alternate;
 }
@@ -77,7 +91,13 @@ button {
   pointer-events: none;
   background:
     radial-gradient(ellipse at center, transparent 20%, #0009 100%),
-    linear-gradient(180deg, #0008, transparent 30%, transparent 70%, #000b);
+    linear-gradient(
+      180deg,
+      #0008,
+      transparent 30%,
+      transparent 70%,
+      #000b
+    );
 }
 
 .menu-scanlines {
@@ -88,7 +108,7 @@ button {
   opacity: .12;
   background: repeating-linear-gradient(
     0deg,
-    transparent 0px,
+    transparent 0,
     transparent 3px,
     #ff5260 4px
   );
@@ -99,6 +119,7 @@ button {
     transform: scale(1);
     background-position: 0% 50%;
   }
+
   100% {
     transform: scale(1.12);
     background-position: 100% 50%;
@@ -120,7 +141,7 @@ button {
   pointer-events: none;
 }
 
-/* PLAY NOW CLICK AREA - POSITION FIX */
+/* PLAY BUTTON CLICK AREA */
 
 #mainMenu .image-play-button {
   position: absolute;
@@ -146,9 +167,7 @@ button {
   transform: translate(-50%, -50%) scale(.97);
 }
 
-/* =================================
-   OLD MENU DESIGN ELEMENTS
-================================= */
+/* OLD MENU ELEMENTS */
 
 .menu-topline {
   position: absolute;
@@ -186,6 +205,7 @@ button {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -255,10 +275,12 @@ button {
 }
 
 @keyframes logoPulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: .65;
     transform: rotate(45deg) scale(.96);
   }
+
   50% {
     opacity: 1;
     transform: rotate(45deg) scale(1.04);
@@ -291,9 +313,11 @@ button {
 }
 
 @keyframes titleGlow {
-  0%, 100% {
+  0%,
+  100% {
     text-shadow: 0 0 10px #a71b3b, 0 0 30px #a71b3b;
   }
+
   50% {
     text-shadow: 0 0 18px #ff526d, 0 0 55px #c51c43;
   }
@@ -303,7 +327,12 @@ button {
   width: 145px;
   height: 2px;
   margin: 15px auto;
-  background: linear-gradient(90deg, transparent, #ed4968, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ed4968,
+    transparent
+  );
   box-shadow: 0 0 12px #ed4968;
 }
 
@@ -331,7 +360,12 @@ button {
   margin: 0 auto;
   padding: 0 20px;
   overflow: hidden;
-  background: linear-gradient(110deg, #a30f31, #510d20 55%, #9d1737);
+  background: linear-gradient(
+    110deg,
+    #a30f31,
+    #510d20 55%,
+    #9d1737
+  );
   border: 1px solid #ff7188;
   border-radius: 5px;
   color: white;
@@ -352,14 +386,25 @@ button {
   left: -120%;
   width: 80%;
   height: 100%;
-  background: linear-gradient(100deg, transparent, #ffffff35, transparent);
+  background: linear-gradient(
+    100deg,
+    transparent,
+    #ffffff35,
+    transparent
+  );
   transform: skewX(-20deg);
   animation: buttonShine 4s ease-in-out infinite;
 }
 
 @keyframes buttonShine {
-  0%, 55% { left: -120%; }
-  100% { left: 150%; }
+  0%,
+  55% {
+    left: -120%;
+  }
+
+  100% {
+    left: 150%;
+  }
 }
 
 .premium-play:active {
@@ -440,10 +485,17 @@ button {
   left: 15%;
   width: 70%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #9e2945, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9e2945,
+    transparent
+  );
 }
 
-/* COMMON BUTTONS */
+/* =================================
+   COMMON BUTTONS
+================================= */
 
 .main-btn,
 .secondary-btn {
@@ -471,15 +523,25 @@ button {
 }
 
 /* =================================
-   WORLD MAP
+   DIRECT LEVEL SELECT
+   125 LEVELS
 ================================= */
 
-.level-screen {
-  padding: 14px 3vw 22px;
+#modeMenu {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 3vw 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 15%, #321421, transparent 55%),
+    linear-gradient(145deg, #100a13, #08060c 70%);
 }
+
+/* HEADER */
 
 .menu-header {
   width: min(1100px, 100%);
@@ -489,6 +551,7 @@ button {
   gap: 12px;
   border-bottom: 1px solid #56313d;
   padding: 8px 4px 13px;
+  flex-shrink: 0;
 }
 
 .menu-header h2 {
@@ -503,12 +566,29 @@ button {
   letter-spacing: 2px;
 }
 
+.level-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .world-progress {
   display: flex;
   flex-direction: column;
   text-align: right;
   gap: 7px;
 }
+
+.world-progress span:first-child {
+  color: #ff9cac;
+  font-weight: bold;
+}
+
+.world-progress span:last-child {
+  color: #9b7c87;
+}
+
+/* BACK BUTTON */
 
 .world-header {
   position: relative;
@@ -538,71 +618,47 @@ button {
   background: #71364c;
 }
 
+/* LEVEL TITLE */
+
 .world-title {
+  flex-shrink: 0;
   text-align: center;
-  padding: 12px 0 8px;
+  padding: 17px 0 14px;
 }
 
-.world-title h1,
-.stage-intro h1 {
+.world-title h1 {
   font-size: clamp(19px, 3vw, 28px);
   letter-spacing: 4px;
   color: #e9cbd2;
+  text-shadow: 0 0 18px #a51c3c66;
 }
 
-.world-title p,
-.stage-intro p {
+.world-title p {
   font-size: 10px;
   letter-spacing: 2px;
   color: #98727e;
-  margin-top: 5px;
+  margin-top: 7px;
 }
+
+/* LEVEL CONTAINER */
 
 .world-map-container {
   position: relative;
   width: min(1100px, 100%);
-  height: min(61vh, 550px);
-  min-height: 300px;
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
   border: 1px solid #57303d;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(145deg, #111522, #17101b 60%, #09090e);
-  box-shadow: inset 0 0 70px #000;
+  background:
+    radial-gradient(ellipse at 50% 40%, #24101d, transparent 65%),
+    linear-gradient(145deg, #111522, #17101b 60%, #09090e);
+  box-shadow:
+    inset 0 0 70px #000,
+    0 8px 25px #0008;
 }
 
-.world-map-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .85;
-  pointer-events: none;
-}
-
-.map-island {
-  fill: #252b2d;
-  stroke: #53605a;
-  stroke-width: 5;
-}
-
-.island-two { fill: #282027; }
-.island-three { fill: #20272a; }
-
-.map-road {
-  fill: none;
-  stroke: #3b202d;
-  stroke-width: 24;
-  stroke-linecap: round;
-}
-
-.map-road-inner {
-  fill: none;
-  stroke: #927078;
-  stroke-width: 4;
-  stroke-dasharray: 8 15;
-  stroke-linecap: round;
-}
+/* LEVEL GRID */
 
 .level-grid {
   position: absolute;
@@ -610,11 +666,11 @@ button {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-auto-rows: 100px;
-  gap: 12px 7px;
+  gap: 12px 9px;
   align-content: start;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 5px 3px 15px;
+  padding: 8px 5px 18px;
   touch-action: pan-y;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
@@ -635,165 +691,211 @@ button {
   border-radius: 10px;
 }
 
-.world-door {
-  justify-self: center;
-  align-self: center;
-  width: min(100%, 118px);
-  height: 75px;
-  background: #17131a;
-  border: 1px solid #5d4650;
-  border-radius: 7px;
+/* LEVEL CARD */
+
+.level-card {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: 88px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  box-shadow: 0 5px 12px #0009;
-  transition: .15s;
+  gap: 5px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #211923, #100d14);
+  border: 1px solid #59404a;
+  border-radius: 8px;
+  box-shadow:
+    0 5px 12px #0009,
+    inset 0 1px 0 #ffffff0a;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
 }
 
-.world-door:nth-child(5n+1),
-.world-door:nth-child(5n+3) {
-  transform: translateY(8px);
+.level-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #49313b;
 }
 
-.world-door .door-icon {
-  font-size: 22px;
-  color: #81717a;
-}
-
-.door-number {
-  font-size: 10px;
-  font-weight: bold;
+.level-card-number {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(18px, 3vw, 27px);
+  font-weight: 1000;
   letter-spacing: 1px;
+  color: #8f7d86;
 }
 
-.world-door small,
-.stage-level-btn small {
-  font-size: 8px;
+.level-card b {
+  position: relative;
+  z-index: 1;
+  font-size: 9px;
   letter-spacing: 2px;
-  color: #8e7d85;
+  color: #a58c96;
 }
 
-.world-door.unlocked,
-.stage-level-btn.unlocked {
-  background: linear-gradient(145deg, #532031, #25131f);
-  border-color: #f05a72;
-  box-shadow: 0 0 18px #e22d4b55;
+.level-card small {
+  position: relative;
+  z-index: 1;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #88717c;
 }
 
-.world-door.unlocked .door-icon {
-  color: #ffb7c3;
-  text-shadow: 0 0 12px #ff315a;
+/* UNLOCKED LEVEL */
+
+.level-card.unlocked {
+  background: linear-gradient(145deg, #642039, #2a101e 75%);
+  border-color: #e34b68;
+  box-shadow:
+    0 0 15px #e22d4b40,
+    0 5px 14px #0009,
+    inset 0 1px 0 #ffffff15;
 }
 
-.world-door.completed,
-.stage-level-btn.completed {
+.level-card.unlocked::before {
+  background: linear-gradient(90deg, #ff8399, #e52e55);
+}
+
+.level-card.unlocked .level-card-number {
+  color: #fff0f3;
+  text-shadow: 0 0 14px #ff315a;
+}
+
+.level-card.unlocked b {
+  color: #f5bdc9;
+}
+
+.level-card.unlocked small {
+  color: #ff9bad;
+}
+
+/* COMPLETED LEVEL */
+
+.level-card.completed {
+  background: linear-gradient(145deg, #594421, #21170f);
   border-color: #d7b86b;
+  box-shadow:
+    0 0 14px #d7b86b30,
+    0 5px 12px #0009;
 }
 
-.world-door.locked {
-  opacity: .62;
-  filter: brightness(.45);
+.level-card.completed::before {
+  background: linear-gradient(90deg, #ffe29a, #c99a42);
+}
+
+.level-card.completed .level-card-number {
+  color: #ffe3a0;
+  text-shadow: 0 0 12px #e9bd5d88;
+}
+
+.level-card.completed b,
+.level-card.completed small {
+  color: #e8c984;
+}
+
+/* LOCKED LEVEL */
+
+.level-card.locked {
+  background: linear-gradient(145deg, #17141a, #0c0a10);
+  border-color: #39313a;
+  opacity: .65;
+  filter: brightness(.65);
+  cursor: not-allowed;
+  box-shadow: inset 0 0 20px #0008;
+}
+
+.level-card.locked::before {
+  background: #373039;
+}
+
+.level-card.locked .level-card-number {
+  color: #625660;
+}
+
+.level-card.locked b,
+.level-card.locked small {
+  color: #685b65;
+}
+
+.level-card:disabled {
   cursor: not-allowed;
 }
 
-.world-door:disabled,
-.stage-level-btn:disabled {
-  cursor: not-allowed;
+/* BOSS LEVEL */
+
+.level-card.boss-level {
+  border-color: #d29b45;
+  background: linear-gradient(145deg, #51301d, #211018);
+  box-shadow:
+    0 0 17px #d58b303d,
+    0 5px 14px #0009;
 }
 
-.world-door.boss-door,
-.stage-level-btn.boss-door {
-  border-color: #c58c38;
+.level-card.boss-level::before {
+  background: linear-gradient(90deg, #ffe3a1, #c37a27);
 }
+
+.level-card.boss-level .level-card-number {
+  color: #ffe0a0;
+  text-shadow: 0 0 14px #d48a32;
+}
+
+.level-card.boss-level b {
+  color: #ffda9a;
+}
+
+.level-card.boss-level small {
+  color: #e4b66c;
+}
+
+/* BOSS + COMPLETED */
+
+.level-card.boss-level.completed {
+  border-color: #f2cf78;
+  background: linear-gradient(145deg, #745024, #2c1912);
+}
+
+/* LEVEL HOVER */
+
+@media (hover: hover) {
+  .level-card.unlocked:hover,
+  .level-card.completed:hover,
+  .level-card.boss-level:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 22px #e83a5c66,
+      0 8px 18px #000a;
+  }
+}
+
+.level-card:active:not(:disabled) {
+  transform: scale(.95);
+}
+
+/* LEVEL FOOTER */
 
 .world-footer {
+  flex-shrink: 0;
   display: flex;
   justify-content: center;
-  gap: 25px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
   color: #987b83;
   font-size: 9px;
   letter-spacing: 2px;
-  padding: 10px;
-}
-
-/* =================================
-   STAGE SELECT
-================================= */
-
-.stage-screen {
-  justify-content: flex-start;
-}
-
-.stage-intro {
-  text-align: center;
-  padding: 30px 0 18px;
-}
-
-.stage-level-grid {
-  width: min(850px, 100%);
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin: 25px auto;
-}
-
-.stage-level-btn {
-  min-height: 155px;
-  border: 1px solid #59404a;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #201923, #100d14);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: .15s;
-}
-
-.stage-level-btn:active {
-  transform: scale(.96);
-}
-
-.stage-level-btn > span {
-  font-size: 34px;
-  color: #8c7a82;
-}
-
-.stage-level-btn b {
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.stage-level-btn.unlocked > span {
-  color: #ff9eaf;
-  text-shadow: 0 0 12px #f23b5d;
-}
-
-.stage-level-btn.boss-door {
-  border-color: #bd873b;
-}
-
-.stage-level-btn.locked {
-  opacity: .4;
-  filter: brightness(.5);
-}
-
-.small-back {
-  padding: 9px 12px;
-  background: #24151f;
-  border: 1px solid #70404e;
-  border-radius: 4px;
-  font-size: 11px;
-}
-
-.boss-note {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #c69a61;
-  text-align: center;
-  margin: 8px;
+  padding: 12px 5px 3px;
 }
 
 /* =================================
@@ -801,12 +903,16 @@ button {
 ================================= */
 
 .game-screen {
+  position: relative;
   width: 100%;
   height: 100dvh;
+  overflow: hidden;
   background: #08060c;
   display: flex;
   flex-direction: column;
 }
+
+/* GAME HEADER */
 
 .game-header {
   height: 48px;
@@ -832,7 +938,10 @@ button {
   border: 1px solid #704052;
   border-radius: 4px;
   font-size: 10px;
+  white-space: nowrap;
 }
+
+/* GAME CANVAS */
 
 .game-container {
   flex: 1;
@@ -926,7 +1035,9 @@ button {
   margin: 9px auto;
 }
 
-/* INTRO ANIMATION */
+/* =================================
+   INTRO ANIMATION
+================================= */
 
 .intro-animation {
   position: absolute;
@@ -967,9 +1078,11 @@ button {
 }
 
 @keyframes introFade {
-  0%, 75% {
+  0%,
+  75% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
     visibility: hidden;
@@ -981,6 +1094,9 @@ button {
 ================================= */
 
 @media (max-width: 650px) {
+
+  /* MAIN MENU */
+
   .menu-content {
     width: 94%;
     padding: 25px 8px;
@@ -1034,56 +1150,10 @@ button {
     margin-top: 28px;
   }
 
-  .level-screen {
+  /* LEVEL SELECT */
+
+  #modeMenu {
     padding: 9px 2vw;
-  }
-
-  .world-map-container {
-    height: 58vh;
-    min-height: 280px;
-  }
-
-  .level-grid {
-    inset: 7px;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-auto-rows: 75px;
-    gap: 5px 3px;
-    padding: 4px 2px 12px;
-  }
-
-  .world-door {
-    height: 58px;
-    width: 100%;
-    gap: 2px;
-  }
-
-  .door-number {
-    font-size: 8px;
-  }
-
-  .world-door .door-icon {
-    font-size: 17px;
-  }
-
-  .world-door small {
-    font-size: 7px;
-  }
-
-  .stage-level-grid {
-    gap: 6px;
-    margin: 18px auto;
-  }
-
-  .stage-level-btn {
-    min-height: 115px;
-  }
-
-  .stage-level-btn > span {
-    font-size: 27px;
-  }
-
-  .stage-level-btn b {
-    font-size: 9px;
   }
 
   .menu-header h2 {
@@ -1095,20 +1165,104 @@ button {
   }
 
   .world-header {
-    padding-right: 105px;
+    padding-right: 100px;
   }
 
   .back-menu-btn {
     right: 5px;
-    width: 88px;
+    width: 82px;
     height: 36px;
     font-size: 10px;
   }
+
+  .world-title {
+    padding: 12px 0 10px;
+  }
+
+  .world-title h1 {
+    font-size: clamp(17px, 4vw, 23px);
+    letter-spacing: 3px;
+  }
+
+  .world-title p {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .world-map-container {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .level-grid {
+    inset: 7px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 75px;
+    gap: 7px 5px;
+    padding: 5px 3px 12px;
+  }
+
+  .level-card {
+    height: 68px;
+    gap: 4px;
+    border-radius: 6px;
+  }
+
+  .level-card-number {
+    font-size: clamp(16px, 4vw, 22px);
+  }
+
+  .level-card b {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .level-card small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .world-footer {
+    gap: 12px;
+    font-size: 7px;
+    padding: 9px 2px 2px;
+  }
+
+  /* GAME */
+
+  .game-header {
+    height: 42px;
+  }
+
+  .game-header span {
+    font-size: 9px;
+  }
+
+  .hud-btn {
+    padding: 7px 6px;
+    font-size: 9px;
+  }
+
+  .mobile-controls {
+    height: 70px;
+  }
+
+  .control-btn {
+    height: 48px;
+    width: 58px;
+  }
+
+  .jump-button {
+    width: 88px;
+  }
 }
 
-/* SHORT PHONE SUPPORT */
+/* =================================
+   SHORT PHONE SUPPORT
+================================= */
 
 @media (max-height: 600px) {
+
   .menu-content {
     padding: 12px 8px;
   }
@@ -1153,11 +1307,50 @@ button {
   .menu-bottom {
     margin-top: 16px;
   }
+
+  /* LEVEL SELECT */
+
+  #modeMenu {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .world-title {
+    padding: 7px 0;
+  }
+
+  .level-grid {
+    grid-auto-rows: 66px;
+    gap: 5px;
+  }
+
+  .level-card {
+    height: 60px;
+  }
+
+  .world-footer {
+    padding-top: 6px;
+  }
+
+  /* GAME */
+
+  .game-header {
+    height: 38px;
+  }
+
+  .mobile-controls {
+    height: 60px;
+  }
+
+  .control-btn {
+    height: 44px;
+  }
 }
 
 /* PORTRAIT PHONE */
 
 @media (orientation: portrait) and (max-width: 700px) {
+
   .game-header {
     height: 42px;
   }
@@ -1177,71 +1370,7 @@ button {
 }
 
 /* =================================
-   LEVEL SELECT - FIXED SCREEN
-================================= */
-
-#stageMenu {
-  width: 100%;
-  height: 100dvh;
-  min-height: 0 !important;
-  overflow: hidden !important;
-  overscroll-behavior: none;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-#stageMenu .menu-header,
-#stageMenu .stage-intro,
-#stageMenu .boss-note {
-  flex-shrink: 0;
-}
-
-#stageMenu .stage-intro {
-  padding: 20px 0 10px;
-}
-
-#stageMenu .stage-level-grid {
-  flex-shrink: 0;
-  overflow: hidden !important;
-  margin: 12px auto;
-}
-
-#stageMenu .stage-level-btn {
-  min-height: clamp(80px, 18vh, 155px);
-}
-
-@media (max-width: 650px) {
-  #stageMenu {
-    padding: 9px 2vw;
-  }
-
-  #stageMenu .stage-intro {
-    padding: 16px 0 8px;
-  }
-
-  #stageMenu .stage-level-grid {
-    gap: 6px;
-    margin: 10px auto;
-  }
-
-  #stageMenu .stage-level-btn {
-    min-height: clamp(75px, 16vh, 115px);
-  }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  #mainMenu *,
-  #mainMenu *::before,
-  #mainMenu *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* =================================
-   FIX: MUSIC BUTTON POSITION STABILITY
+   MUSIC BUTTON POSITION STABILITY
 ================================= */
 
 #musicBtn {
@@ -1257,4 +1386,20 @@ button {
   white-space: nowrap;
   text-align: center;
   box-sizing: border-box;
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #mainMenu *,
+  #mainMenu *::before,
+  #mainMenu *::after,
+  .level-card {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
