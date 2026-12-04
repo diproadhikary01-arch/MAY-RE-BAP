@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
   >
+
   <meta name="theme-color" content="#080510">
   <meta name="description" content="MAY RE BAP - Horror Troll Platformer">
 
@@ -17,7 +18,10 @@
 
 <body>
 
-  <!-- MAIN MENU -->
+  <!-- =================================
+       MAIN MENU
+  ================================== -->
+
   <main id="mainMenu" class="screen menu-screen">
 
     <img
@@ -35,181 +39,211 @@
   </main>
 
 
-  <!-- WORLD MAP -->
-  <section id="modeMenu" class="screen level-screen hidden">
+  <!-- =================================
+       DIRECT LEVEL SELECT
+       01 - 125 LEVELS
+  ================================== -->
+
+  <section
+    id="modeMenu"
+    class="screen level-screen hidden"
+  >
+
+    <!-- HEADER -->
 
     <header class="menu-header world-header">
 
-      <div>
+      <div class="level-brand">
         <h2>MAY RE BAP</h2>
         <span>THE HAUNTED WORLD</span>
       </div>
 
       <div class="world-progress">
-        <span id="progressText">1 / 125 UNLOCKED</span>
-        <span id="pageText">25 STAGES</span>
+
+        <span id="progressText">
+          1 / 125 UNLOCKED
+        </span>
+
+        <span id="pageText">
+          125 LEVELS
+        </span>
+
       </div>
 
-      <button id="modeBackBtn" class="back-menu-btn">
+      <button
+        id="modeBackBtn"
+        class="back-menu-btn"
+      >
         BACK
       </button>
 
     </header>
 
 
+    <!-- LEVEL TITLE -->
+
     <div class="world-title">
-      <h1>THE FORBIDDEN LAND</h1>
-      <p>25 STAGES · 125 LEVELS · SURVIVE IF YOU CAN</p>
+
+      <h1>CHOOSE YOUR LEVEL</h1>
+
+      <p>
+        125 LEVELS · SURVIVE IF YOU CAN
+      </p>
+
     </div>
 
+
+    <!-- LEVEL GRID -->
 
     <div class="world-map-container">
 
-      <svg
-        class="world-map-svg"
-        viewBox="0 0 1000 560"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-
-        <defs>
-          <filter id="mapGlow">
-            <feGaussianBlur stdDeviation="5" result="b"/>
-            <feMerge>
-              <feMergeNode in="b"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-
-        <path
-          class="map-island island-one"
-          d="M25 110 L160 35 L370 65 L430 190 L350 300 L150 290 L35 220 Z"
-        />
-
-        <path
-          class="map-island island-two"
-          d="M370 300 L450 190 L650 175 L790 260 L760 430 L550 485 L390 420 Z"
-        />
-
-        <path
-          class="map-island island-three"
-          d="M650 80 L790 25 L950 95 L980 220 L850 270 L700 190 Z"
-        />
-
-        <path
-          class="map-road"
-          d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"
-        />
-
-        <path
-          class="map-road-inner"
-          d="M80 170 C180 60 270 270 370 170 S520 100 540 300 S700 440 750 300 S850 110 930 150"
-        />
-
-      </svg>
-
-      <div id="levelGrid" class="level-grid world-level-grid"></div>
+      <div
+        id="levelGrid"
+        class="level-grid world-level-grid"
+      ></div>
 
     </div>
 
+
+    <!-- LEVEL LEGEND -->
 
     <div class="world-footer">
-      <span>BRIGHT = UNLOCKED</span>
+
+      <span>RED = UNLOCKED</span>
+
       <span>DARK = LOCKED</span>
+
+      <span>GOLD = CLEARED</span>
+
     </div>
 
   </section>
 
 
-  <!-- STAGE LEVEL SELECT -->
-  <section id="stageMenu" class="screen level-screen stage-screen hidden">
+  <!-- =================================
+       GAME SCREEN
+  ================================== -->
 
-    <header class="menu-header">
+  <section
+    id="gameScreen"
+    class="game-screen hidden"
+  >
 
-      <button id="stageBackBtn" class="small-back">
-        ◀ MAP
-      </button>
-
-      <div>
-        <h2 id="stageHeading">STAGE 1</h2>
-        <span id="stageTheme">THE ABANDONED CHURCH</span>
-      </div>
-
-      <span id="stageProgress">0 / 5 CLEARED</span>
-
-    </header>
-
-
-    <div class="stage-intro">
-      <h1>CHOOSE YOUR DOOR</h1>
-      <p>FIVE LEVELS. ONE WAY OUT.</p>
-    </div>
-
-    <div id="stageLevelGrid" class="stage-level-grid"></div>
-
-    <p class="boss-note">
-      ⚠ EVERY 5TH STAGE ENDS WITH A BOSS
-    </p>
-
-  </section>
-
-
-  <!-- GAME SCREEN -->
-  <section id="gameScreen" class="game-screen hidden">
+    <!-- GAME HEADER -->
 
     <header class="game-header">
 
-      <button id="homeBtn" class="hud-btn">Ⅱ MAP</button>
+      <button
+        id="homeBtn"
+        class="hud-btn"
+      >
+        Ⅱ LEVELS
+      </button>
 
-      <span id="levelNumber">LEVEL 1</span>
+      <span id="levelNumber">
+        LEVEL 01
+      </span>
 
-      <span id="deathCount">DEATHS: 0</span>
+      <span id="deathCount">
+        DEATHS: 0
+      </span>
 
-      <button id="musicBtn" class="hud-btn music-btn">
-        ♫ MUSIC ON
+      <button
+        id="musicBtn"
+        class="hud-btn music-btn"
+      >
+        ♫ MUSIC OFF
       </button>
 
     </header>
 
 
+    <!-- GAME CANVAS -->
+
     <div class="game-container">
-      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <canvas
+        id="gameCanvas"
+        width="960"
+        height="540"
+      ></canvas>
+
     </div>
 
+
+    <!-- MOBILE CONTROLS -->
 
     <div class="mobile-controls">
 
       <div class="movement-controls">
-        <button id="leftBtn" class="control-btn">◀</button>
-        <button id="rightBtn" class="control-btn">▶</button>
+
+        <button
+          id="leftBtn"
+          class="control-btn"
+          aria-label="Move Left"
+        >
+          ◀
+        </button>
+
+        <button
+          id="rightBtn"
+          class="control-btn"
+          aria-label="Move Right"
+        >
+          ▶
+        </button>
+
       </div>
 
-      <button id="jumpBtn" class="control-btn jump-button">
+      <button
+        id="jumpBtn"
+        class="control-btn jump-button"
+      >
         JUMP
       </button>
 
     </div>
 
 
-    <div id="gameMessage" class="game-message hidden">
+    <!-- GAME MESSAGE -->
+
+    <div
+      id="gameMessage"
+      class="game-message hidden"
+    >
 
       <div class="message-card">
 
-        <h2 id="messageTitle">YOU DIED!</h2>
+        <h2 id="messageTitle">
+          YOU DIED!
+        </h2>
 
-        <p id="messageText">TRY AGAIN!</p>
+        <p id="messageText">
+          TRY AGAIN!
+        </p>
 
-        <button id="retryBtn" class="main-btn">
+
+        <button
+          id="retryBtn"
+          class="main-btn"
+        >
           RETRY
         </button>
 
-        <button id="nextBtn" class="secondary-btn hidden">
+
+        <button
+          id="nextBtn"
+          class="secondary-btn hidden"
+        >
           NEXT LEVEL
         </button>
 
-        <button id="messageMenuBtn" class="secondary-btn">
-          STAGE MAP
+
+        <button
+          id="messageMenuBtn"
+          class="secondary-btn"
+        >
+          LEVEL SELECT
         </button>
 
       </div>
@@ -219,21 +253,38 @@
   </section>
 
 
-  <!-- INTRO ANIMATION -->
-  <div id="introAnimation" class="intro-animation hidden">
+  <!-- =================================
+       INTRO ANIMATION
+  ================================== -->
 
-    <div class="intro-logo">MAY RE BAP</div>
+  <div
+    id="introAnimation"
+    class="intro-animation hidden"
+  >
 
-    <div id="introLevel">LEVEL 1</div>
+    <div class="intro-logo">
+      MAY RE BAP
+    </div>
 
-    <div id="introMode">THE HAUNTED WORLD</div>
+    <div id="introLevel">
+      LEVEL 01
+    </div>
 
-    <div class="intro-start">GET READY!</div>
+    <div id="introMode">
+      THE HAUNTED WORLD
+    </div>
+
+    <div class="intro-start">
+      GET READY!
+    </div>
 
   </div>
 
 
-  <!-- GAME SCRIPTS -->
+  <!-- =================================
+       GAME SCRIPTS
+  ================================== -->
+
   <script src="levels.js"></script>
   <script src="game.js"></script>
 
