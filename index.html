@@ -14,8 +14,6 @@
   <!-- MAIN MENU -->
   <main id="mainMenu" class="screen menu-screen">
     <img src="menu-bg.png" class="menu-background" alt="MAY RE BAP">
-    
-    <!-- FIXED PLAY BUTTON WITH ONCLICK -->
     <button 
       id="playBtn" 
       class="image-play-button" 
@@ -29,55 +27,45 @@
   <section id="modeMenu" class="screen level-screen hidden">
     <div class="level-map-background">
       
-      <!-- TOP LEFT BADGES -->
-      <div class="top-left-badges">
+      <!-- TOP LEFT BADGES (Hidden) -->
+      <div class="top-left-badges" style="display: none !important;">
         <div class="map-badge">
           <span class="badge-icon">✎</span>
-          <div class="badge-text">
-            <span>EDITOR</span>
-            <b>DIPROXXY</b>
-          </div>
+          <div class="badge-text"><span>EDITOR</span><b>DIPROXXY</b></div>
         </div>
         <div class="map-badge">
           <span class="badge-icon">∞</span>
-          <div class="badge-text">
-            <span>INFINITY</span>
-            <b>LEVELS</b>
-          </div>
+          <div class="badge-text"><span>INFINITY</span><b>LEVELS</b></div>
         </div>
       </div>
 
-      <!-- TOP RIGHT ICONS -->
-      <div class="map-top-icons">
-        <button id="settingsBtn" class="map-icon-btn" type="button" aria-label="Open Settings">⚙</button>
-        <div class="map-icon-btn" aria-hidden="true">📊</div>
+      <!-- TOP RIGHT ICONS (Hidden) -->
+      <div class="map-top-icons" style="display: none !important;">
+        <button id="settingsBtn" class="map-icon-btn" type="button">⚙</button>
+        <div class="map-icon-btn">📊</div>
       </div>
 
-      <!-- GAME TITLE -->
-      <div class="map-game-title">MAY RE BAP</div>
+      <!-- GAME TITLE (Hidden) -->
+      <div class="map-game-title" style="display: none !important;">MAY RE BAP</div>
 
-      <!-- PROGRESS -->
-      <div class="map-progress">
+      <!-- PROGRESS (Hidden) -->
+      <div class="map-progress" style="display: none !important;">
         <span id="progressText">1 / 125 UNLOCKED</span>
       </div>
 
-      <!-- LEVEL GRID -->
+      <!-- LEVEL GRID (Invisible Buttons) -->
       <div class="world-map-container">
         <div id="levelGrid" class="level-grid world-level-grid"></div>
       </div>
 
-      <!-- BOTTOM BUTTONS -->
-      <div class="map-bottom-buttons">
-        <button id="shopBtn" class="map-bottom-button" type="button">
-          <span>🛒</span> SHOP
-        </button>
-        <button class="map-bottom-button">
-          <span>🏆</span> TROPHY
-        </button>
+      <!-- BOTTOM BUTTONS (Hidden) -->
+      <div class="map-bottom-buttons" style="display: none !important;">
+        <button id="shopBtn" class="map-bottom-button" type="button"><span>🛒</span> SHOP</button>
+        <button class="map-bottom-button"><span>🏆</span> TROPHY</button>
       </div>
 
-      <!-- BACK BUTTON -->
-      <button id="modeBackBtn" class="back-menu-btn" type="button">BACK</button>
+      <!-- BACK BUTTON (Hidden) -->
+      <button id="modeBackBtn" class="back-menu-btn" type="button" style="display: none !important;">BACK</button>
     </div>
   </section>
 
@@ -90,19 +78,19 @@
       </div>
       <div class="setting-row">
         <span>Music</span>
-        <button id="settingMusic" class="setting-toggle" type="button" aria-label="Toggle Music" aria-pressed="false">OFF</button>
+        <button id="settingMusic" class="setting-toggle" type="button" aria-pressed="false">OFF</button>
       </div>
       <div class="setting-row">
         <span>Sound Effects</span>
-        <button id="settingSfx" class="setting-toggle" type="button" aria-label="Toggle Sound Effects" aria-pressed="true">ON</button>
+        <button id="settingSfx" class="setting-toggle" type="button" aria-pressed="true">ON</button>
       </div>
       <div class="setting-row volume-row">
         <label for="settingVolume">Volume <b id="volumeValue">65%</b></label>
-        <input id="settingVolume" type="range" min="0" max="100" value="65" aria-label="Game Volume">
+        <input id="settingVolume" type="range" min="0" max="100" value="65">
       </div>
       <div class="setting-row">
         <span>Animation</span>
-        <button id="settingAnimation" class="setting-toggle" type="button" aria-label="Toggle Animation" aria-pressed="true">ON</button>
+        <button id="settingAnimation" class="setting-toggle" type="button" aria-pressed="true">ON</button>
       </div>
       <div class="setting-row graphics-row">
         <label for="settingGraphics">Graphics Quality</label>
@@ -124,19 +112,16 @@
       <span id="deathCount">DEATHS: 0</span>
       <button id="musicBtn" class="hud-btn music-btn" type="button">♫ MUSIC OFF</button>
     </header>
-
     <div class="game-container">
-      <canvas id="gameCanvas" width="960" height="540" aria-label="MAY RE BAP game area"></canvas>
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
     </div>
-
     <div class="mobile-controls">
       <div class="movement-controls">
-        <button id="leftBtn" class="control-btn" type="button" aria-label="Move Left">◀</button>
-        <button id="rightBtn" class="control-btn" type="button" aria-label="Move Right">▶</button>
+        <button id="leftBtn" class="control-btn" type="button">◀</button>
+        <button id="rightBtn" class="control-btn" type="button">▶</button>
       </div>
-      <button id="jumpBtn" class="control-btn jump-button" type="button" aria-label="Jump">JUMP</button>
+      <button id="jumpBtn" class="control-btn jump-button" type="button">JUMP</button>
     </div>
-
     <div id="gameMessage" class="game-message hidden">
       <div class="message-card">
         <h2 id="messageTitle">YOU DIED!</h2>
