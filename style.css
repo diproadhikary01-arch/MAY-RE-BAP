@@ -76,7 +76,6 @@ MAIN MENU & INVISIBLE PLAY BUTTON
   z-index: 10;
 }
 
-/* চাপ দিলে যাতে কোনো লাল বক্স না আসে */
 .image-play-button:active {
   transform: translateX(-50%) scale(0.95);
   background: transparent !important;
@@ -84,7 +83,7 @@ MAIN MENU & INVISIBLE PLAY BUTTON
 }
 
 /* =====================================
-LEVEL SELECT (NEW RED THEME)
+LEVEL SELECT (MAP IMAGE OVERLAY)
 ===================================== */
 
 .level-screen { background: #080510; }
@@ -94,202 +93,69 @@ LEVEL SELECT (NEW RED THEME)
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(rgba(10, 0, 0, 0.75), rgba(10, 0, 0, 0.85)), url('level-map-bg.png') center/cover no-repeat !important;
+  /* ব্যাকগ্রাউন্ড ছবিটা পুরো স্ক্রিনে ফিট হবে */
+  background: url('level-map-bg.png') center/cover no-repeat !important;
+  background-size: 100% 100% !important;
   background-color: #1a0505;
 }
 
-/* Top Left Badges */
-.top-left-badges {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  z-index: 5;
+/* কোডের সব লেখা এবং আইকন লুকানো হলো যাতে ছবির লেখার সাথে মিশে না যায় */
+.top-left-badges,
+.map-top-icons,
+.map-game-title,
+.map-progress,
+.map-bottom-buttons {
+  display: none !important;
 }
 
-.map-badge {
-  display: flex;
-  align-items: center;
-  background: rgba(20, 0, 0, 0.7);
-  border: 2px solid #cc1a1a;
-  border-radius: 8px;
-  padding: 8px 15px;
-  color: #fff;
-  box-shadow: 0 0 10px rgba(204, 26, 26, 0.5);
-}
-
-.badge-icon { font-size: 24px; color: #cc1a1a; margin-right: 10px; }
-.badge-text { display: flex; flex-direction: column; font-family: sans-serif; font-size: 12px; line-height: 1.2; }
-.badge-text b { color: #cc1a1a; }
-
-/* Top Right Icons */
-.map-top-icons {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  z-index: 5;
-}
-
-.map-icon-btn {
-  background: rgba(20, 0, 0, 0.7);
-  border: 2px solid #cc1a1a;
-  border-radius: 8px;
-  width: 45px; height: 45px;
-  color: #cc1a1a;
-  font-size: 24px;
-  display: flex; justify-content: center; align-items: center;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(204, 26, 26, 0.5);
-}
-
-/* Center Title */
-.map-game-title {
-  position: absolute;
-  top: 30px;
-  width: 100%;
-  text-align: center;
-  font-size: 48px;
-  font-family: Impact, sans-serif;
-  color: #fff;
-  text-shadow: 0 0 10px #cc1a1a, 0 0 20px #cc1a1a;
-  letter-spacing: 2px;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* Progress Text */
-.map-progress {
-  position: absolute;
-  top: 90px;
-  width: 100%;
-  text-align: center;
-  color: #ff9999;
-  font-family: sans-serif;
-  font-size: 14px;
-  font-weight: bold;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* Level Grid (Hexagon style) */
+/* Level Grid (অদৃশ্য বাটন যা ছবির ওপর বসবে) */
 .world-map-container {
   position: absolute;
-  top: 130px;
-  bottom: 100px;
+  top: 0;
   left: 0;
-  right: 0;
-  overflow-y: auto;
-  padding: 20px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 15%; /* বাটনগুলো একটু নিচে নামানো হলো যাতে ছবির বাটনের সাথে মেলে */
   z-index: 4;
 }
-.world-map-container::-webkit-scrollbar { display: none; }
-.world-map-container { -ms-overflow-style: none; scrollbar-width: none; }
 
 .level-grid {
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 15px 25px !important;
-  max-width: 700px !important;
-  margin: 0 auto !important;
-  padding-bottom: 50px;
+  gap: 35px 40px !important; /* বাটনগুলোর মাঝে ফাঁকা */
+  width: 90%;
+  max-width: 800px;
 }
 
-/* Individual Level Buttons */
+/* লেভেল বাটন সম্পূর্ণ অদৃশ্য (কিন্তু ক্লিক হবে) */
 .level-card {
-  width: 70px !important;
-  height: 80px !important;
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%) !important;
-  border-radius: 0 !important;
-  background: #111 !important;
-  border: 2px solid #444 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-  transition: 0.2s !important;
+  width: 65px !important;
+  height: 70px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  clip-path: none !important;
   cursor: pointer;
+  color: transparent !important;
   position: relative;
 }
 
-.level-card.unlocked {
-  background: #1a0505 !important;
-  border-color: #cc1a1a !important;
-  box-shadow: 0 0 15px rgba(204, 26, 26, 0.8) !important;
-  color: white !important;
-}
-.level-card.unlocked:active { transform: scale(0.9) !important; }
-
-.level-card.locked {
-  background: #080808 !important;
-  border-color: #222 !important;
-  opacity: 0.8 !important;
-  cursor: not-allowed !important;
+/* বাটনের ভেতরের সংখ্যা বা লেখা লুকানো হলো */
+.level-card * {
+  display: none !important;
 }
 .level-card.locked::after {
-  content: "🔒" !important;
-  font-size: 22px !important;
-  position: absolute !important;
-}
-.level-card.locked .level-card-number,
-.level-card.locked b,
-.level-card.locked small { display: none !important; }
-
-.level-card-number {
-  font-size: 20px !important;
-  font-weight: bold !important;
-  color: #fff !important;
-  text-shadow: 0 0 5px #cc1a1a !important;
-}
-.level-card b { font-size: 8px !important; color: #ff9999 !important; margin-top: 3px !important; }
-.level-card small { font-size: 7px !important; color: #666 !important; margin-top: 2px !important; }
-
-/* Bottom Buttons */
-.map-bottom-buttons {
-  position: absolute;
-  bottom: 20px;
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  justify-content: center;
-  z-index: 5;
+  display: none !important;
 }
 
-.map-bottom-button {
-  background: rgba(20, 0, 0, 0.8);
-  border: 2px solid #cc1a1a;
-  border-radius: 10px;
-  color: #fff;
-  padding: 10px 30px;
-  font-size: 16px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(204, 26, 26, 0.5);
-}
-.map-bottom-button:hover { background: #cc1a1a; }
-
-/* Back Button */
-.back-menu-btn {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  background: transparent;
-  color: #cc1a1a;
-  border: 1px solid #cc1a1a;
-  padding: 5px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  z-index: 10;
-  display: none;
+/* লক করা লেভেলে ক্লিক করলে কিছুই হবে না */
+.level-card.locked {
+  cursor: not-allowed !important;
 }
 
 /* =====================================
@@ -380,14 +246,10 @@ RESPONSIVE MOBILE
 ===================================== */
 
 @media (max-width: 600px) {
-  .map-game-title { top: 75px; font-size: 25px; }
-  .map-progress { top: 125px; font-size: 10px; }
-  .world-map-container { top: 150px; bottom: 90px; padding: 15px 10px; }
-  .level-card { width: 55px !important; height: 65px !important; }
-  .level-card-number { font-size: 16px !important; }
-  .level-grid { gap: 10px 15px !important; }
-  .map-bottom-button { min-width: 95px; padding: 10px; font-size: 10px; }
-  .back-menu-btn { left: 10px; bottom: 16px; padding: 10px 13px; font-size: 11px; }
+  .world-map-container { padding-top: 18%; } /* মোবাইলে লেভেলগুলো একটু নিচে নামানো হলো */
+  .level-grid { gap: 25px 25px !important; width: 95%; }
+  .level-card { width: 45px !important; height: 50px !important; }
+  
   .settings-card { padding: 18px; }
   .game-header { min-height: 48px; padding: 6px; gap: 5px; }
   .game-header span { font-size: 10px; }
@@ -395,8 +257,6 @@ RESPONSIVE MOBILE
   .mobile-controls { min-height: 85px; padding: 8px 15px; }
   .control-btn { width: 55px; height: 55px; }
   .jump-button { width: 75px; font-size: 12px; }
-  .top-left-badges { transform: scale(0.8); transform-origin: top left; top: 10px; left: 10px; }
-  .map-top-icons { transform: scale(0.8); transform-origin: top right; top: 10px; right: 10px; }
   
   .image-play-button {
     height: 60px;
@@ -413,6 +273,8 @@ SMALL PHONES
   .settings-header h2 { font-size: 18px; }
   .game-header span { font-size: 9px; }
   .hud-btn { padding: 7px 5px; font-size: 8px; }
+  .level-card { width: 40px !important; height: 45px !important; }
+  .level-grid { gap: 20px 20px !important; }
 }
 
 /* =====================================
@@ -420,18 +282,17 @@ LANDSCAPE MODE
 ===================================== */
 
 @media (orientation: landscape) and (max-height: 500px) {
+  .world-map-container { padding-top: 10%; }
+  .level-grid { gap: 30px 35px !important; }
+  .level-card { width: 55px !important; height: 60px !important; }
+  
   .mobile-controls { min-height: 65px; padding: 5px 20px; }
   .control-btn { width: 48px; height: 48px; }
   .jump-button { width: 65px; }
   .game-header { min-height: 42px; }
-  .world-map-container { top: 115px; bottom: 75px; }
-  .map-game-title { top: 48px; font-size: 30px; }
-  .map-progress { top: 95px; }
-  .top-left-badges { transform: scale(0.7); transform-origin: top left; top: 10px; left: 10px; }
-  .map-top-icons { transform: scale(0.7); transform-origin: top right; top: 10px; right: 10px; }
   
   .image-play-button {
     height: 50px;
     bottom: 15%;
   }
-             }
+}
