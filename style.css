@@ -73,20 +73,18 @@ LEVEL SELECT (MAP IMAGE)
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* ব্যাকগ্রাউন্ড ছবিটা পুরো স্ক্রিনে ফিট হবে */
-  background: url('level-map-bg.png') center/cover no-repeat !important;
-  background-size: 100% 100% !important;
-  background-color: #1a0505;
+  background-color: #1a0505; /* Fallback color */
 }
 
-/* কোডের সব লেখা এবং আইকন লুকানো হলো যাতে ছবির লেখার সাথে মিশে না যায় */
-.top-left-badges,
-.map-top-icons,
-.map-game-title,
-.map-progress,
-.map-bottom-buttons,
-.back-menu-btn {
-  display: none !important;
+/* ACTUAL IMAGE TAG STYLING */
+.map-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ছবিটা পুরো স্ক্রিনে ফিট হবে */
+  z-index: 1;
 }
 
 /* Level Grid (অদৃশ্য বাটন যা ছবির ওপর বসবে) */
@@ -227,7 +225,7 @@ RESPONSIVE MOBILE
 ===================================== */
 
 @media (max-width: 600px) {
-  .world-map-container { padding-top: 18%; } /* মোবাইলে লেভেলগুলো একটু নিচে নামানো হলো */
+  .world-map-container { padding-top: 18%; }
   .level-grid { gap: 25px 25px !important; width: 95%; }
   .level-card { width: 45px !important; height: 50px !important; }
   
@@ -276,4 +274,4 @@ LANDSCAPE MODE
     height: 50px;
     bottom: 15%;
   }
-}
+  }
